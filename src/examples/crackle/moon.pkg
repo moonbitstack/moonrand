@@ -2,12 +2,8 @@
 // functions exported to JavaScript. The page mixes its own entropy (clock,
 // screen, pointer, user agent) into two 64-bit words, hands them to `open`,
 // and from then on every number it draws comes from ChaCha12 inside here.
-pkgtype(kind: "executable")
+pkgtype(kind: "foreign_library")
 
 import {
   "moonbitstack/moonrand",
 }
-
-options(
-  link: { "wasm-gc": { "exports": [ "open", "unit" ] } },
-)

@@ -21,6 +21,7 @@ fn put_u64(seed : FixedArray[Byte], at : Int32, v : UInt64) -> Unit {
 /// that nobody else can repeat: the clock at load, the screen, the pointer,
 /// a fresh draw from the platform. Mixing happens on the page side; this side
 /// only insists on 32 bytes of seed.
+#export_name("open")
 pub fn open(hi : UInt64, lo : UInt64) -> Unit {
   let seed = FixedArray::make(32, (0).to_byte())
   put_u64(seed, 0, hi)
@@ -34,15 +35,11 @@ pub fn open(hi : UInt64, lo : UInt64) -> Unit {
 ///|
 /// The next number in [0, 1). The page calls this in a loop: one crack network
 /// is a few hundred of these.
+#export_name("unit")
 pub fn unit() -> Double {
   if cell.length() == 0 {
     0.5
   } else {
     @moonrand.random(cell[cell.length() - 1])
   }
-}
-
-///|
-fn main {
-  ignore(unit)
 }
