@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonrand/laws"
+
+// Values
+pub fn law_counter_window_nonneg(Int32, Int32) -> Bool
+
+pub fn law_fold_distinct_tags(Int32, Int32) -> Bool
+
+pub fn law_index_offset_monotone(Int32, Int32) -> Bool
+
+pub fn law_split_count_nonneg(Int32) -> Bool
+
+pub fn law_uniform_scaled_bound(Int32) -> Bool
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

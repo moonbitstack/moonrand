@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonrand/key"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Key {
+  k0 : UInt64
+  k1 : UInt64
+}
+pub fn Key::fold_in(Self, UInt64) -> Self
+pub fn Key::hash_at(Self, UInt64) -> UInt64
+pub fn Key::new(UInt64) -> Self
+pub fn Key::split(Self) -> (Self, Self)
+pub fn Key::split_n(Self, Int32) -> Array[Self]
+pub fn Key::uniform_f64(Self, UInt64) -> Double
+
+// Type aliases
+
+// Traits
