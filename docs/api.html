@@ -40,6 +40,8 @@
         <li><a href="#pkg-classic"><span>classic</span><i>40</i></a></li>
         <li><a href="#pkg-fib"><span>fib</span><i>48</i></a></li>
         <li><a href="#pkg-jsf"><span>jsf</span><i>8</i></a></li>
+        <li><a href="#pkg-key"><span>key</span><i>6</i></a></li>
+        <li><a href="#pkg-laws"><span>laws</span><i>5</i></a></li>
         <li><a href="#pkg-lcg"><span>lcg</span><i>50</i></a></li>
         <li><a href="#pkg-lfsr"><span>lfsr</span><i>40</i></a></li>
         <li><a href="#pkg-lxm"><span>lxm</span><i>18</i></a></li>
@@ -60,7 +62,7 @@
       <div class="ref__top">
         <p class="kicker">reference</p>
         <h1 class="ref__t">Every public item<small>the compiler's own list</small></h1>
-        <p class="ref__lede">This page is generated from the interfaces <code>moon info</code> writes and the <code>///</code> prose above each declaration: 592 items over 23 packages, of which 63 are generator types. The signature is the compiler's; the paragraph under it is the source's.</p>
+        <p class="ref__lede">This page is generated from the interfaces <code>moon info</code> writes and the <code>///</code> prose above each declaration: 603 items over 25 packages, of which 63 are generator types. The signature is the compiler's; the paragraph under it is the source's.</p>
       </div>
   <section class="ref__pkg" id="pkg-root">
     <header class="ref__pkgh">
@@ -1093,9 +1095,73 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
       </div>
     </article>
   </section>
+  <section class="ref__pkg" id="pkg-key">
+    <header class="ref__pkgh">
+      <p class="kicker">10 / splittable keys</p>
+      <h2><code>moonbitstack/moonrand/key</code><small>6 items</small></h2>
+      <p class="ref__intro">Stateless Threefry-backed splittable parallel RNG keys.</p>
+    </header>
+    <p class="ref__label">functions</p>
+    <div class="ref__list">
+      <div class="ref__item" id="i-key-key-fold_in" data-item="moonbitstack/moonrand/key::Key::fold_in">
+        <div class="ref__sig"><code><span class="nw">fold_in(self : Key</span><wbr>, <span class="nw">data : UInt64) -&gt; Key</span></code></div>
+        <div class="ref__doc"><p>Part of the generator&#x27;s surface.</p></div>
+      </div>
+      <div class="ref__item" id="i-key-key-hash_at" data-item="moonbitstack/moonrand/key::Key::hash_at">
+        <div class="ref__sig"><code><span class="nw">hash_at(self : Key</span><wbr>, <span class="nw">index : UInt64) -&gt; UInt64</span></code></div>
+        <div class="ref__doc"><p>Part of the generator&#x27;s surface.</p></div>
+      </div>
+      <div class="ref__item" id="i-key-key-new" data-item="moonbitstack/moonrand/key::Key::new">
+        <div class="ref__sig"><code><span class="nw">new(seed : UInt64) -&gt; Key</span></code></div>
+        <div class="ref__doc"><p>Seed it: the bytes go through SplitMix64, a short seed padded.</p></div>
+      </div>
+      <div class="ref__item" id="i-key-key-split" data-item="moonbitstack/moonrand/key::Key::split">
+        <div class="ref__sig"><code><span class="nw">split(self : Key) -&gt; (Key</span><wbr>, <span class="nw">Key)</span></code></div>
+        <div class="ref__doc"><p>Part of the generator&#x27;s surface.</p></div>
+      </div>
+      <div class="ref__item" id="i-key-key-split_n" data-item="moonbitstack/moonrand/key::Key::split_n">
+        <div class="ref__sig"><code><span class="nw">split_n(self : Key</span><wbr>, <span class="nw">n : Int32) -&gt; Array[Key]</span></code></div>
+        <div class="ref__doc"><p>Part of the generator&#x27;s surface.</p></div>
+      </div>
+      <div class="ref__item" id="i-key-key-uniform_f64" data-item="moonbitstack/moonrand/key::Key::uniform_f64">
+        <div class="ref__sig"><code><span class="nw">uniform_f64(self : Key</span><wbr>, <span class="nw">index : UInt64) -&gt; Double</span></code></div>
+        <div class="ref__doc"><p>Part of the generator&#x27;s surface.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="ref__pkg" id="pkg-laws">
+    <header class="ref__pkgh">
+      <p class="kicker">11 / formal laws</p>
+      <h2><code>moonbitstack/moonrand/laws</code><small>5 items</small></h2>
+      <p class="ref__intro">Machine-checked Z3 invariants for splittable key arithmetic.</p>
+    </header>
+    <p class="ref__label">functions</p>
+    <div class="ref__list">
+      <div class="ref__item" id="i-laws-law_counter_window_nonneg" data-item="moonbitstack/moonrand/laws::law_counter_window_nonneg">
+        <div class="ref__sig"><code><span class="nw">pub fn law_counter_window_nonneg(start : Int32</span><wbr>, <span class="nw">count : Int32) -&gt; Bool where</span></code></div>
+        <div class="ref__doc"><p>Part of the package&#x27;s surface.</p></div>
+      </div>
+      <div class="ref__item" id="i-laws-law_fold_distinct_tags" data-item="moonbitstack/moonrand/laws::law_fold_distinct_tags">
+        <div class="ref__sig"><code><span class="nw">pub fn law_fold_distinct_tags(t1 : Int32</span><wbr>, <span class="nw">t2 : Int32) -&gt; Bool where</span></code></div>
+        <div class="ref__doc"><p>Part of the package&#x27;s surface.</p></div>
+      </div>
+      <div class="ref__item" id="i-laws-law_index_offset_monotone" data-item="moonbitstack/moonrand/laws::law_index_offset_monotone">
+        <div class="ref__sig"><code><span class="nw">pub fn law_index_offset_monotone(base : Int32</span><wbr>, <span class="nw">idx : Int32) -&gt; Bool where</span></code></div>
+        <div class="ref__doc"><p>Part of the package&#x27;s surface.</p></div>
+      </div>
+      <div class="ref__item" id="i-laws-law_split_count_nonneg" data-item="moonbitstack/moonrand/laws::law_split_count_nonneg">
+        <div class="ref__sig"><code><span class="nw">pub fn law_split_count_nonneg(n : Int32) -&gt; Bool where</span></code></div>
+        <div class="ref__doc"><p>Part of the package&#x27;s surface.</p></div>
+      </div>
+      <div class="ref__item" id="i-laws-law_uniform_scaled_bound" data-item="moonbitstack/moonrand/laws::law_uniform_scaled_bound">
+        <div class="ref__sig"><code><span class="nw">pub fn law_uniform_scaled_bound(u : Int32) -&gt; Bool where</span></code></div>
+        <div class="ref__doc"><p>Part of the package&#x27;s surface.</p></div>
+      </div>
+    </div>
+  </section>
   <section class="ref__pkg" id="pkg-lcg">
     <header class="ref__pkgh">
-      <p class="kicker">10 / linear and quadratic</p>
+      <p class="kicker">12 / linear and quadratic</p>
       <h2><code>moonbitstack/moonrand/lcg</code><small>50 items</small></h2>
       <p class="ref__intro">Congruential recurrences: linear, quadratic, cubic, inversive.</p>
     </header>
@@ -1339,7 +1405,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
   </section>
   <section class="ref__pkg" id="pkg-lfsr">
     <header class="ref__pkgh">
-      <p class="kicker">11 / LFSR</p>
+      <p class="kicker">13 / LFSR</p>
       <h2><code>moonbitstack/moonrand/lfsr</code><small>40 items</small></h2>
       <p class="ref__intro">Galois and Tausworthe registers, and L&#x27;Ecuyer&#x27;s combined forms.</p>
     </header>
@@ -1537,7 +1603,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
   </section>
   <section class="ref__pkg" id="pkg-lxm">
     <header class="ref__pkgh">
-      <p class="kicker">12 / LXM</p>
+      <p class="kicker">14 / LXM</p>
       <h2><code>moonbitstack/moonrand/lxm</code><small>18 items</small></h2>
       <p class="ref__intro">A congruential generator added to a xoshiro one, as Blackman and Vigna mix them.</p>
     </header>
@@ -1629,7 +1695,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
   </section>
   <section class="ref__pkg" id="pkg-mrg">
     <header class="ref__pkgh">
-      <p class="kicker">13 / multiple recurrences</p>
+      <p class="kicker">15 / multiple recurrences</p>
       <h2><code>moonbitstack/moonrand/mrg</code><small>9 items</small></h2>
       <p class="ref__intro">L&#x27;Ecuyer&#x27;s MRG32k3a: two cubic recurrences over primes.</p>
     </header>
@@ -1679,7 +1745,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
   </section>
   <section class="ref__pkg" id="pkg-mt">
     <header class="ref__pkgh">
-      <p class="kicker">14 / Mersenne Twister</p>
+      <p class="kicker">16 / Mersenne Twister</p>
       <h2><code>moonbitstack/moonrand/mt</code><small>27 items</small></h2>
       <p class="ref__intro">The 19937 pair and its SIMD-oriented form.</p>
     </header>
@@ -1813,7 +1879,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
   </section>
   <section class="ref__pkg" id="pkg-pcg">
     <header class="ref__pkgh">
-      <p class="kicker">15 / PCG</p>
+      <p class="kicker">17 / PCG</p>
       <h2><code>moonbitstack/moonrand/pcg</code><small>27 items</small></h2>
       <p class="ref__intro">O&#x27;Neill&#x27;s permuted congruential generators, 32 and 64 bits of output.</p>
     </header>
@@ -1947,7 +2013,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
   </section>
   <section class="ref__pkg" id="pkg-philox">
     <header class="ref__pkgh">
-      <p class="kicker">16 / counter based</p>
+      <p class="kicker">18 / counter based</p>
       <h2><code>moonbitstack/moonrand/philox</code><small>18 items</small></h2>
       <p class="ref__intro">Random123&#x27;s Philox: a bijection over counter words, no state to carry.</p>
     </header>
@@ -2039,7 +2105,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
   </section>
   <section class="ref__pkg" id="pkg-sfc">
     <header class="ref__pkgh">
-      <p class="kicker">17 / SFC</p>
+      <p class="kicker">19 / SFC</p>
       <h2><code>moonbitstack/moonrand/sfc</code><small>8 items</small></h2>
       <p class="ref__intro">Chris Doty-Humphrey&#x27;s chaotic generator: three words, a counter, a carry.</p>
     </header>
@@ -2085,7 +2151,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
   </section>
   <section class="ref__pkg" id="pkg-splitmix">
     <header class="ref__pkgh">
-      <p class="kicker">18 / SplitMix</p>
+      <p class="kicker">20 / SplitMix</p>
       <h2><code>moonbitstack/moonrand/splitmix</code><small>9 items</small></h2>
       <p class="ref__intro">A counter through a finalizer: the seed expander, as a generator.</p>
     </header>
@@ -2135,7 +2201,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
   </section>
   <section class="ref__pkg" id="pkg-squares">
     <header class="ref__pkgh">
-      <p class="kicker">19 / squares</p>
+      <p class="kicker">21 / squares</p>
       <h2><code>moonbitstack/moonrand/squares</code><small>9 items</small></h2>
       <p class="ref__intro">Widynski&#x27;s Squares, and the middle-square family it descends from.</p>
     </header>
@@ -2185,7 +2251,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
   </section>
   <section class="ref__pkg" id="pkg-threefry">
     <header class="ref__pkgh">
-      <p class="kicker">20 / counter based</p>
+      <p class="kicker">22 / counter based</p>
       <h2><code>moonbitstack/moonrand/threefry</code><small>27 items</small></h2>
       <p class="ref__intro">Random123&#x27;s Threefry: the same idea without a multiply.</p>
     </header>
@@ -2319,7 +2385,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
   </section>
   <section class="ref__pkg" id="pkg-well">
     <header class="ref__pkgh">
-      <p class="kicker">21 / WELL</p>
+      <p class="kicker">23 / WELL</p>
       <h2><code>moonbitstack/moonrand/well</code><small>16 items</small></h2>
       <p class="ref__intro">Well-equidistributed long-period registers, 512 and 1024 bits.</p>
     </header>
@@ -2403,7 +2469,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
   </section>
   <section class="ref__pkg" id="pkg-xorshift">
     <header class="ref__pkgh">
-      <p class="kicker">22 / xorshift</p>
+      <p class="kicker">24 / xorshift</p>
       <h2><code>moonbitstack/moonrand/xorshift</code><small>40 items</small></h2>
       <p class="ref__intro">Marsaglia&#x27;s shifts, from 32 bits of state to XORWOW.</p>
     </header>
@@ -2601,7 +2667,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
   </section>
   <section class="ref__pkg" id="pkg-xoshiro">
     <header class="ref__pkgh">
-      <p class="kicker">23 / xoshiro</p>
+      <p class="kicker">25 / xoshiro</p>
       <h2><code>moonbitstack/moonrand/xoshiro</code><small>90 items</small></h2>
       <p class="ref__intro">Vigna&#x27;s shift-register family, 128 and 256 and 512 bits of state.</p>
     </header>

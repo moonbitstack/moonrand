@@ -65,6 +65,8 @@ PKG_TITLE = {
     "moonbitstack/moonrand/threefry": ("counter based", "Random123's Threefry: the same idea without a multiply."),
     "moonbitstack/moonrand/squares": ("squares", "Widynski's Squares, and the middle-square family it descends from."),
     "moonbitstack/moonrand/classic": ("the old ones", "Middle square and its descendants, up to Blum Blum Shub."),
+    "moonbitstack/moonrand/key": ("splittable keys", "Stateless Threefry-backed splittable parallel RNG keys."),
+    "moonbitstack/moonrand/laws": ("formal laws", "Machine-checked Z3 invariants for splittable key arithmetic."),
 }
 
 TYPE_DOC = {
