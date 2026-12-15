@@ -1,0 +1,5 @@
+import {
+  "moonbitstack/moonrand/key",
+}
+
+pkgtype(kind: "executable")

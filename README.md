@@ -190,6 +190,27 @@ test {
 }
 ```
 
+## Splittable keys
+
+`moonrand/key` provides stateless, counter-indexed Threefry2x64 keys (`Key`).
+Unlike stateful `Rng` handles, a `Key` is immutable: `split`, `split_n`, and
+`fold_in` derive independent child keys, while `hash_at` and `uniform_f64`
+evaluate deterministically at any `UInt64` index.
+
+```moonbit
+test {
+  let root = @key.Key::new(42UL)
+  let (left, right) = root.split()
+  let child = left.fold_in(7UL)
+  assert_true(left.hash_at(0UL) != right.hash_at(0UL))
+  assert_eq(child.hash_at(3UL), left.fold_in(7UL).hash_at(3UL))
+  let u = root.uniform_f64(0UL)
+  assert_true(u >= 0.0 && u < 1.0)
+}
+```
+
+See [`src/examples/key-rng`](src/examples/key-rng/main.mbt) for a runnable example.
+
 ## Writing your own generator
 
 The contract is three methods, one of which has a body:

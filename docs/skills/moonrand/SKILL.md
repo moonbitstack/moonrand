@@ -83,6 +83,26 @@ test {
 Import the subpackage you named: `"moonbitstack/moonrand/xoshiro"` for
 `@xoshiro`, `"moonbitstack/moonrand/pcg"` for `@pcg`, and so on.
 
+## Splittable keys
+
+For stateless, parallel, or order-independent streams (JAX-style PRNG keys),
+import `"moonbitstack/moonrand/key"`. `Key` is immutable: `Key::new(seed)`
+creates a root key, `split` / `split_n` / `fold_in` derive independent child
+keys, and `hash_at(index)` / `uniform_f64(index)` evaluate at any counter
+without mutating state.
+
+```moonbit
+test {
+  let root = @key.Key::new(42UL)
+  let (left, right) = root.split()
+  let workers = root.split_n(4)
+  assert_eq(workers.length(), 4)
+  assert_true(left.hash_at(0UL) != right.hash_at(0UL))
+  let u = left.fold_in(99UL).uniform_f64(0UL)
+  assert_true(u >= 0.0 && u < 1.0)
+}
+```
+
 ## Rules that catch people out
 
 - A draw advances the generator you pass, even though the functions take it by
