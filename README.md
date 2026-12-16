@@ -253,6 +253,10 @@ Philox and PCG pass statistical tests and are not, so they do not carry it.
 - `poisson` and `binomialvariate` are exact for any mean or trial count, and
   cost time in proportion to the smaller of successes and failures.
 
+## Conformance
+
+Distribution bounds and PRNG state invariants are formally proved via `moon prove src/laws` in the parallel `conformance` CI job.
+
 ## Licence
 
 Apache-2.0.
