@@ -1,6 +1,6 @@
 name = "moonbitstack/moonrand"
 
-version = "0.2.3"
+version = "0.3.0"
 
 readme = "README.md"
 
@@ -49,7 +49,9 @@ keywords = [
   "shuffle",
   "reproducible",
   "seed",
-  "moonbit",
+  "rand-rs",
+  "numpy-random",
+  "pcg-random",
 ]
 
 description = "Reproducible pseudo-random generators, unbiased sampling and the common distributions for MoonBit."
