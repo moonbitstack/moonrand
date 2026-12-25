@@ -13,11 +13,14 @@ import {
 type Philox4x32
 pub fn Philox4x32::advance(Self, UInt64) -> Unit
 pub fn Philox4x32::fill(Self, FixedArray[Byte]) -> Unit
+pub fn Philox4x32::fold_in(Self, UInt64) -> Self
 pub fn Philox4x32::from_seed(BytesView) -> Self
 pub fn Philox4x32::new(BytesView) -> Self
 pub fn Philox4x32::next_u32(Self) -> UInt32
 pub fn Philox4x32::next_u64(Self) -> UInt64
 pub fn Philox4x32::seed_size() -> Int32
+pub fn Philox4x32::split(Self) -> (Self, Self)
+pub fn Philox4x32::stream(Self, UInt64) -> Self
 pub fn Philox4x32::with_key(UInt32, UInt32) -> Self
 pub impl @contract.Rng for Philox4x32
 pub impl @contract.Seeded for Philox4x32
@@ -25,11 +28,14 @@ pub impl @contract.Seeded for Philox4x32
 type Philox4x64
 pub fn Philox4x64::advance(Self, UInt64) -> Unit
 pub fn Philox4x64::fill(Self, FixedArray[Byte]) -> Unit
+pub fn Philox4x64::fold_in(Self, UInt64) -> Self
 pub fn Philox4x64::from_seed(BytesView) -> Self
 pub fn Philox4x64::new(BytesView) -> Self
 pub fn Philox4x64::next_u32(Self) -> UInt32
 pub fn Philox4x64::next_u64(Self) -> UInt64
 pub fn Philox4x64::seed_size() -> Int32
+pub fn Philox4x64::split(Self) -> (Self, Self)
+pub fn Philox4x64::stream(Self, UInt64) -> Self
 pub fn Philox4x64::with_key(UInt64, UInt64) -> Self
 pub impl @contract.Rng for Philox4x64
 pub impl @contract.Seeded for Philox4x64

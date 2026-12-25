@@ -25,10 +25,40 @@ pub fn Philox4x32::with_key(k0 : UInt32, k1 : UInt32) -> Philox4x32 {
 }
 
 ///|
+fn mix64(z0 : UInt64) -> UInt64 {
+  let mut z = z0 + 0x9E3779B97F4A7C15UL
+  z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9UL
+  z = (z ^ (z >> 27)) * 0x94D049BB133111EBUL
+  z ^ (z >> 31)
+}
+
+///|
 /// A generator keyed from eight bytes.
 pub fn Philox4x32::new(seed : BytesView) -> Philox4x32 {
   let w = @bits.seed_words(seed, 1)[0]
   Philox4x32::with_key(w.to_uint(), (w >> 32).to_uint())
+}
+
+///|
+/// Derive an independent parallel substream indexed by `stream_id` without
+/// mutating `self`.
+pub fn Philox4x32::stream(self : Philox4x32, stream_id : UInt64) -> Philox4x32 {
+  let base = (self.key[0].to_uint64() | (self.key[1].to_uint64() << 32)) ^
+    (self.ctr[0].to_uint64() | (self.ctr[1].to_uint64() << 32))
+  let mixed = mix64(base ^ mix64(stream_id))
+  Philox4x32::with_key(mixed.to_uint(), (mixed >> 32).to_uint())
+}
+
+///|
+/// Fold integer `data` into the stream key, producing a new independent stream.
+pub fn Philox4x32::fold_in(self : Philox4x32, data : UInt64) -> Philox4x32 {
+  self.stream(data)
+}
+
+///|
+/// Split `self` into two statistically independent parallel streams.
+pub fn Philox4x32::split(self : Philox4x32) -> (Philox4x32, Philox4x32) {
+  (self.stream(0x243F6A8885A308D3UL), self.stream(0x13198A2E03707344UL))
 }
 
 ///|
@@ -158,6 +188,29 @@ pub fn Philox4x64::with_key(k0 : UInt64, k1 : UInt64) -> Philox4x64 {
 pub fn Philox4x64::new(seed : BytesView) -> Philox4x64 {
   let w = @bits.seed_words(seed, 2)
   Philox4x64::with_key(w[0], w[1])
+}
+
+///|
+/// Derive an independent parallel substream indexed by `stream_id` without
+/// mutating `self`.
+pub fn Philox4x64::stream(self : Philox4x64, stream_id : UInt64) -> Philox4x64 {
+  let k0 = mix64(self.key[0] ^ self.ctr[0] ^ mix64(stream_id))
+  let k1 = mix64(
+    self.key[1] ^ self.ctr[1] ^ mix64(stream_id ^ 0xA4093822299F31D0UL),
+  )
+  Philox4x64::with_key(k0, k1)
+}
+
+///|
+/// Fold integer `data` into the stream key, producing a new independent stream.
+pub fn Philox4x64::fold_in(self : Philox4x64, data : UInt64) -> Philox4x64 {
+  self.stream(data)
+}
+
+///|
+/// Split `self` into two statistically independent parallel streams.
+pub fn Philox4x64::split(self : Philox4x64) -> (Philox4x64, Philox4x64) {
+  (self.stream(0x243F6A8885A308D3UL), self.stream(0x13198A2E03707344UL))
 }
 
 ///|

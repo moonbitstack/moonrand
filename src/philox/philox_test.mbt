@@ -33,3 +33,20 @@ test "philox_advance_seeks_the_counter" {
   }
   assert_eq(@philox.Philox4x32::seed_size(), 8)
 }
+
+///|
+test "philox parallel streams are deterministic and distinct across split/fold_in" {
+  let g32 = @philox.Philox4x32::with_key(11U, 22U)
+  let (l32, r32) = g32.split()
+  let a32 = l32.next_u64()
+  let b32 = r32.next_u64()
+  assert_not_eq(a32, b32)
+  assert_eq(g32.stream(7UL).next_u64(), g32.fold_in(7UL).next_u64())
+  assert_not_eq(g32.stream(7UL).next_u64(), g32.stream(8UL).next_u64())
+
+  let g64 = @philox.Philox4x64::with_key(101UL, 202UL)
+  let (l64, r64) = g64.split()
+  assert_not_eq(l64.next_u64(), r64.next_u64())
+  assert_eq(g64.stream(3UL).next_u64(), g64.fold_in(3UL).next_u64())
+  assert_not_eq(g64.stream(3UL).next_u64(), g64.stream(4UL).next_u64())
+}

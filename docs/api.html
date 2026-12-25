@@ -12,7 +12,7 @@
 <div class="sheet">
 
   <header class="bar">
-    <div><b>moonrand</b> <span class="bar__v"><span id="rev-value">0.3.1</span> · Apache-2.0</span></div>
+    <div><b>moonrand</b> <span class="bar__v"><span id="rev-value">0.4.0</span> · Apache-2.0</span></div>
     <div class="r">
       <a href="https://moonbitstack.github.io/moonseed/">moonseed · entropy</a>
       <a href="index.html">overview</a>
@@ -48,11 +48,11 @@
         <li><a href="#pkg-mrg"><span>mrg</span><i>8</i></a></li>
         <li><a href="#pkg-mt"><span>mt</span><i>24</i></a></li>
         <li><a href="#pkg-pcg"><span>pcg</span><i>24</i></a></li>
-        <li><a href="#pkg-philox"><span>philox</span><i>16</i></a></li>
+        <li><a href="#pkg-philox"><span>philox</span><i>22</i></a></li>
         <li><a href="#pkg-sfc"><span>sfc</span><i>7</i></a></li>
         <li><a href="#pkg-splitmix"><span>splitmix</span><i>8</i></a></li>
         <li><a href="#pkg-squares"><span>squares</span><i>8</i></a></li>
-        <li><a href="#pkg-threefry"><span>threefry</span><i>24</i></a></li>
+        <li><a href="#pkg-threefry"><span>threefry</span><i>33</i></a></li>
         <li><a href="#pkg-well"><span>well</span><i>14</i></a></li>
         <li><a href="#pkg-xorshift"><span>xorshift</span><i>35</i></a></li>
         <li><a href="#pkg-xoshiro"><span>xoshiro</span><i>81</i></a></li>
@@ -62,7 +62,7 @@
       <div class="ref__top">
         <p class="kicker">reference</p>
         <h1 class="ref__t">Every public item<small>the compiler's own list</small></h1>
-        <p class="ref__lede">This page is generated from the interfaces <code>moon info</code> writes and the <code>///</code> prose above each declaration: 540 items over 25 packages, of which 0 are generator types. The signature is the compiler's; the paragraph under it is the source's.</p>
+        <p class="ref__lede">This page is generated from the interfaces <code>moon info</code> writes and the <code>///</code> prose above each declaration: 555 items over 25 packages, of which 0 are generator types. The signature is the compiler's; the paragraph under it is the source's.</p>
       </div>
   <section class="ref__pkg" id="pkg-root">
     <header class="ref__pkgh">
@@ -1646,7 +1646,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
   <section class="ref__pkg" id="pkg-philox">
     <header class="ref__pkgh">
       <p class="kicker">18 / counter based</p>
-      <h2><code>moonbitstack/moonrand/philox</code><small>16 items</small></h2>
+      <h2><code>moonbitstack/moonrand/philox</code><small>22 items</small></h2>
       <p class="ref__intro">Random123&#x27;s Philox: a bijection over counter words, no state to carry.</p>
     </header>
     <p class="ref__label">functions</p>
@@ -1658,6 +1658,10 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
       <div class="ref__item" id="i-philox-philox4x32-fill" data-item="moonbitstack/moonrand/philox::Philox4x32::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
+      </div>
+      <div class="ref__item" id="i-philox-philox4x32-fold_in" data-item="moonbitstack/moonrand/philox::Philox4x32::fold_in">
+        <div class="ref__sig"><code><span class="nw">fold_in(self : Philox4x32</span><wbr>, <span class="nw">data : UInt64) -&gt; Philox4x32</span></code></div>
+        <div class="ref__doc"><p>Fold integer <code>data</code> into the stream key, producing a new independent stream.</p></div>
       </div>
       <div class="ref__item" id="i-philox-philox4x32-from_seed" data-item="moonbitstack/moonrand/philox::Philox4x32::from_seed">
         <div class="ref__sig"><code><span class="nw">from_seed(seed : BytesView) -&gt; Philox4x32</span></code></div>
@@ -1679,6 +1683,14 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
         <div class="ref__doc"><p>How many bytes a seed is.</p></div>
       </div>
+      <div class="ref__item" id="i-philox-philox4x32-split" data-item="moonbitstack/moonrand/philox::Philox4x32::split">
+        <div class="ref__sig"><code><span class="nw">split(self : Philox4x32) -&gt; (Philox4x32</span><wbr>, <span class="nw">Philox4x32)</span></code></div>
+        <div class="ref__doc"><p>Split <code>self</code> into two statistically independent parallel streams.</p></div>
+      </div>
+      <div class="ref__item" id="i-philox-philox4x32-stream" data-item="moonbitstack/moonrand/philox::Philox4x32::stream">
+        <div class="ref__sig"><code><span class="nw">stream(self : Philox4x32</span><wbr>, <span class="nw">stream_id : UInt64) -&gt; Philox4x32</span></code></div>
+        <div class="ref__doc"><p>Derive an independent parallel substream indexed by <code>stream_id</code> without mutating <code>self</code>.</p></div>
+      </div>
       <div class="ref__item" id="i-philox-philox4x32-with_key" data-item="moonbitstack/moonrand/philox::Philox4x32::with_key">
         <div class="ref__sig"><code><span class="nw">with_key(k0 : UInt32</span><wbr>, <span class="nw">k1 : UInt32) -&gt; Philox4x32</span></code></div>
         <div class="ref__doc"><p>A generator with the key <code>k0</code>, <code>k1</code> and a zero counter.</p></div>
@@ -1690,6 +1702,10 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
       <div class="ref__item" id="i-philox-philox4x64-fill" data-item="moonbitstack/moonrand/philox::Philox4x64::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
+      </div>
+      <div class="ref__item" id="i-philox-philox4x64-fold_in" data-item="moonbitstack/moonrand/philox::Philox4x64::fold_in">
+        <div class="ref__sig"><code><span class="nw">fold_in(self : Philox4x64</span><wbr>, <span class="nw">data : UInt64) -&gt; Philox4x64</span></code></div>
+        <div class="ref__doc"><p>Fold integer <code>data</code> into the stream key, producing a new independent stream.</p></div>
       </div>
       <div class="ref__item" id="i-philox-philox4x64-from_seed" data-item="moonbitstack/moonrand/philox::Philox4x64::from_seed">
         <div class="ref__sig"><code><span class="nw">from_seed(seed : BytesView) -&gt; Philox4x64</span></code></div>
@@ -1710,6 +1726,14 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
       <div class="ref__item" id="i-philox-philox4x64-seed_size" data-item="moonbitstack/moonrand/philox::Philox4x64::seed_size">
         <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
         <div class="ref__doc"><p>How many bytes a seed is.</p></div>
+      </div>
+      <div class="ref__item" id="i-philox-philox4x64-split" data-item="moonbitstack/moonrand/philox::Philox4x64::split">
+        <div class="ref__sig"><code><span class="nw">split(self : Philox4x64) -&gt; (Philox4x64</span><wbr>, <span class="nw">Philox4x64)</span></code></div>
+        <div class="ref__doc"><p>Split <code>self</code> into two statistically independent parallel streams.</p></div>
+      </div>
+      <div class="ref__item" id="i-philox-philox4x64-stream" data-item="moonbitstack/moonrand/philox::Philox4x64::stream">
+        <div class="ref__sig"><code><span class="nw">stream(self : Philox4x64</span><wbr>, <span class="nw">stream_id : UInt64) -&gt; Philox4x64</span></code></div>
+        <div class="ref__doc"><p>Derive an independent parallel substream indexed by <code>stream_id</code> without mutating <code>self</code>.</p></div>
       </div>
       <div class="ref__item" id="i-philox-philox4x64-with_key" data-item="moonbitstack/moonrand/philox::Philox4x64::with_key">
         <div class="ref__sig"><code><span class="nw">with_key(k0 : UInt64</span><wbr>, <span class="nw">k1 : UInt64) -&gt; Philox4x64</span></code></div>
@@ -1842,7 +1866,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
   <section class="ref__pkg" id="pkg-threefry">
     <header class="ref__pkgh">
       <p class="kicker">22 / counter based</p>
-      <h2><code>moonbitstack/moonrand/threefry</code><small>24 items</small></h2>
+      <h2><code>moonbitstack/moonrand/threefry</code><small>33 items</small></h2>
       <p class="ref__intro">Random123&#x27;s Threefry: the same idea without a multiply.</p>
     </header>
     <p class="ref__label">functions</p>
@@ -1854,6 +1878,10 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
       <div class="ref__item" id="i-threefry-threefry2x64-fill" data-item="moonbitstack/moonrand/threefry::Threefry2x64::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
+      </div>
+      <div class="ref__item" id="i-threefry-threefry2x64-fold_in" data-item="moonbitstack/moonrand/threefry::Threefry2x64::fold_in">
+        <div class="ref__sig"><code><span class="nw">fold_in(self : Threefry2x64</span><wbr>, <span class="nw">data : UInt64) -&gt; Threefry2x64</span></code></div>
+        <div class="ref__doc"><p>Fold integer <code>data</code> into the stream key, producing a new independent stream.</p></div>
       </div>
       <div class="ref__item" id="i-threefry-threefry2x64-from_seed" data-item="moonbitstack/moonrand/threefry::Threefry2x64::from_seed">
         <div class="ref__sig"><code><span class="nw">from_seed(seed : BytesView) -&gt; Threefry2x64</span></code></div>
@@ -1875,6 +1903,14 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
         <div class="ref__doc"><p>How many bytes a seed is.</p></div>
       </div>
+      <div class="ref__item" id="i-threefry-threefry2x64-split" data-item="moonbitstack/moonrand/threefry::Threefry2x64::split">
+        <div class="ref__sig"><code><span class="nw">split(self : Threefry2x64) -&gt; (Threefry2x64</span><wbr>, <span class="nw">Threefry2x64)</span></code></div>
+        <div class="ref__doc"><p>Split <code>self</code> into two statistically independent parallel streams.</p></div>
+      </div>
+      <div class="ref__item" id="i-threefry-threefry2x64-stream" data-item="moonbitstack/moonrand/threefry::Threefry2x64::stream">
+        <div class="ref__sig"><code><span class="nw">stream(self : Threefry2x64</span><wbr>, <span class="nw">stream_id : UInt64) -&gt; Threefry2x64</span></code></div>
+        <div class="ref__doc"><p>Derive an independent parallel substream indexed by <code>stream_id</code>.</p></div>
+      </div>
       <div class="ref__item" id="i-threefry-threefry2x64-with_key" data-item="moonbitstack/moonrand/threefry::Threefry2x64::with_key">
         <div class="ref__sig"><code><span class="nw">with_key(k0 : UInt64</span><wbr>, <span class="nw">k1 : UInt64) -&gt; Threefry2x64</span></code></div>
         <div class="ref__doc"><p>A generator with the key <code>k0</code>, <code>k1</code> and a zero counter.</p></div>
@@ -1886,6 +1922,10 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
       <div class="ref__item" id="i-threefry-threefry4x32-fill" data-item="moonbitstack/moonrand/threefry::Threefry4x32::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
+      </div>
+      <div class="ref__item" id="i-threefry-threefry4x32-fold_in" data-item="moonbitstack/moonrand/threefry::Threefry4x32::fold_in">
+        <div class="ref__sig"><code><span class="nw">fold_in(self : Threefry4x32</span><wbr>, <span class="nw">data : UInt64) -&gt; Threefry4x32</span></code></div>
+        <div class="ref__doc"><p>Fold integer <code>data</code> into the stream key, producing a new independent stream.</p></div>
       </div>
       <div class="ref__item" id="i-threefry-threefry4x32-from_seed" data-item="moonbitstack/moonrand/threefry::Threefry4x32::from_seed">
         <div class="ref__sig"><code><span class="nw">from_seed(seed : BytesView) -&gt; Threefry4x32</span></code></div>
@@ -1907,6 +1947,14 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
         <div class="ref__doc"><p>How many bytes a seed is.</p></div>
       </div>
+      <div class="ref__item" id="i-threefry-threefry4x32-split" data-item="moonbitstack/moonrand/threefry::Threefry4x32::split">
+        <div class="ref__sig"><code><span class="nw">split(self : Threefry4x32) -&gt; (Threefry4x32</span><wbr>, <span class="nw">Threefry4x32)</span></code></div>
+        <div class="ref__doc"><p>Split <code>self</code> into two statistically independent parallel streams.</p></div>
+      </div>
+      <div class="ref__item" id="i-threefry-threefry4x32-stream" data-item="moonbitstack/moonrand/threefry::Threefry4x32::stream">
+        <div class="ref__sig"><code><span class="nw">stream(self : Threefry4x32</span><wbr>, <span class="nw">stream_id : UInt64) -&gt; Threefry4x32</span></code></div>
+        <div class="ref__doc"><p>Derive an independent parallel substream indexed by <code>stream_id</code>.</p></div>
+      </div>
       <div class="ref__item" id="i-threefry-threefry4x32-with_key" data-item="moonbitstack/moonrand/threefry::Threefry4x32::with_key">
         <div class="ref__sig"><code><span class="nw">with_key(k0 : UInt32</span><wbr>, <span class="nw">k1 : UInt32) -&gt; Threefry4x32</span></code></div>
         <div class="ref__doc"><p>A generator with the key <code>k0</code>, <code>k1</code> and a zero counter.</p></div>
@@ -1918,6 +1966,10 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
       <div class="ref__item" id="i-threefry-threefry4x64-fill" data-item="moonbitstack/moonrand/threefry::Threefry4x64::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
+      </div>
+      <div class="ref__item" id="i-threefry-threefry4x64-fold_in" data-item="moonbitstack/moonrand/threefry::Threefry4x64::fold_in">
+        <div class="ref__sig"><code><span class="nw">fold_in(self : Threefry4x64</span><wbr>, <span class="nw">data : UInt64) -&gt; Threefry4x64</span></code></div>
+        <div class="ref__doc"><p>Fold integer <code>data</code> into the stream key, producing a new independent stream.</p></div>
       </div>
       <div class="ref__item" id="i-threefry-threefry4x64-from_seed" data-item="moonbitstack/moonrand/threefry::Threefry4x64::from_seed">
         <div class="ref__sig"><code><span class="nw">from_seed(seed : BytesView) -&gt; Threefry4x64</span></code></div>
@@ -1938,6 +1990,14 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
       <div class="ref__item" id="i-threefry-threefry4x64-seed_size" data-item="moonbitstack/moonrand/threefry::Threefry4x64::seed_size">
         <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
         <div class="ref__doc"><p>How many bytes a seed is.</p></div>
+      </div>
+      <div class="ref__item" id="i-threefry-threefry4x64-split" data-item="moonbitstack/moonrand/threefry::Threefry4x64::split">
+        <div class="ref__sig"><code><span class="nw">split(self : Threefry4x64) -&gt; (Threefry4x64</span><wbr>, <span class="nw">Threefry4x64)</span></code></div>
+        <div class="ref__doc"><p>Split <code>self</code> into two statistically independent parallel streams.</p></div>
+      </div>
+      <div class="ref__item" id="i-threefry-threefry4x64-stream" data-item="moonbitstack/moonrand/threefry::Threefry4x64::stream">
+        <div class="ref__sig"><code><span class="nw">stream(self : Threefry4x64</span><wbr>, <span class="nw">stream_id : UInt64) -&gt; Threefry4x64</span></code></div>
+        <div class="ref__doc"><p>Derive an independent parallel substream indexed by <code>stream_id</code>.</p></div>
       </div>
       <div class="ref__item" id="i-threefry-threefry4x64-with_key" data-item="moonbitstack/moonrand/threefry::Threefry4x64::with_key">
         <div class="ref__sig"><code><span class="nw">with_key(k0 : UInt64</span><wbr>, <span class="nw">k1 : UInt64) -&gt; Threefry4x64</span></code></div>

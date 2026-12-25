@@ -41,3 +41,22 @@ test "threefry_advance_seeks_the_counter" {
   }
   assert_eq(@threefry.Threefry4x64::seed_size(), 16)
 }
+
+///|
+test "threefry parallel streams are deterministic and distinct across split/fold_in" {
+  let g64 = @threefry.Threefry4x64::with_key(1UL, 2UL)
+  let (l64, r64) = g64.split()
+  assert_not_eq(l64.next_u64(), r64.next_u64())
+  assert_eq(g64.stream(5UL).next_u64(), g64.fold_in(5UL).next_u64())
+  assert_not_eq(g64.stream(5UL).next_u64(), g64.stream(6UL).next_u64())
+
+  let g32 = @threefry.Threefry4x32::with_key(3U, 4U)
+  let (l32, r32) = g32.split()
+  assert_not_eq(l32.next_u64(), r32.next_u64())
+  assert_not_eq(g32.stream(1UL).next_u64(), g32.stream(2UL).next_u64())
+
+  let g2 = @threefry.Threefry2x64::with_key(9UL, 10UL)
+  let (l2, r2) = g2.split()
+  assert_not_eq(l2.next_u64(), r2.next_u64())
+  assert_not_eq(g2.stream(9UL).next_u64(), g2.stream(10UL).next_u64())
+}
