@@ -6,11 +6,11 @@
 ///
 /// The round constants and the key schedule are the ones in the reference
 /// implementation the algorithm was published with.
-pub struct Philox4x32 {
-  priv ctr : FixedArray[UInt32]
-  priv key : FixedArray[UInt32]
-  priv out : FixedArray[UInt32]
-  priv pos : FixedArray[Int32]
+struct Philox4x32 {
+  ctr : FixedArray[UInt32]
+  key : FixedArray[UInt32]
+  out : FixedArray[UInt32]
+  pos : FixedArray[Int32]
 }
 
 ///|
@@ -135,11 +135,11 @@ pub impl @contract.Seeded for Philox4x32 with fn seed_size() -> Int32 {
 ///|
 /// Philox4x64: the same round over 64-bit words, with the 128-bit multiplier
 /// split into its two halves.
-pub struct Philox4x64 {
-  priv ctr : FixedArray[UInt64]
-  priv key : FixedArray[UInt64]
-  priv out : FixedArray[UInt64]
-  priv pos : FixedArray[Int32]
+struct Philox4x64 {
+  ctr : FixedArray[UInt64]
+  key : FixedArray[UInt64]
+  out : FixedArray[UInt64]
+  pos : FixedArray[Int32]
 }
 
 ///|

@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonrand/mrg"
 
 import {
@@ -10,9 +10,7 @@ import {
 // Errors
 
 // Types and methods
-pub struct Mrg32k3a {
-  // private fields
-}
+type Mrg32k3a
 pub fn Mrg32k3a::advance(Self, UInt64) -> Unit
 pub fn Mrg32k3a::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Mrg32k3a::from_seed(BytesView) -> Self

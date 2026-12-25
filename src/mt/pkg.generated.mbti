@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonrand/mt"
 
 import {
@@ -10,9 +10,7 @@ import {
 // Errors
 
 // Types and methods
-pub struct MT19937 {
-  // private fields
-}
+type MT19937
 pub fn MT19937::fill(Self, FixedArray[Byte]) -> Unit
 pub fn MT19937::from_array(FixedArray[UInt32]) -> Self
 pub fn MT19937::from_seed(BytesView) -> Self
@@ -24,9 +22,7 @@ pub fn MT19937::with_word(UInt32) -> Self
 pub impl @contract.Rng for MT19937
 pub impl @contract.Seeded for MT19937
 
-pub struct MT19937_64 {
-  // private fields
-}
+type MT19937_64
 pub fn MT19937_64::fill(Self, FixedArray[Byte]) -> Unit
 pub fn MT19937_64::from_array(FixedArray[UInt64]) -> Self
 pub fn MT19937_64::from_seed(BytesView) -> Self
@@ -38,9 +34,7 @@ pub fn MT19937_64::with_word(UInt64) -> Self
 pub impl @contract.Rng for MT19937_64
 pub impl @contract.Seeded for MT19937_64
 
-pub struct Sfmt19937 {
-  // private fields
-}
+type Sfmt19937
 pub fn Sfmt19937::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Sfmt19937::from_array(FixedArray[UInt32]) -> Self
 pub fn Sfmt19937::from_seed(BytesView) -> Self

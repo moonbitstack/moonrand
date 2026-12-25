@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonrand/fib"
 
 import {
@@ -10,9 +10,7 @@ import {
 // Errors
 
 // Types and methods
-pub struct AddWithCarry {
-  // private fields
-}
+type AddWithCarry
 pub fn AddWithCarry::fill(Self, FixedArray[Byte]) -> Unit
 pub fn AddWithCarry::from_seed(BytesView) -> Self
 pub fn AddWithCarry::from_state(FixedArray[UInt32]) -> Self
@@ -23,9 +21,7 @@ pub fn AddWithCarry::seed_size() -> Int32
 pub impl @contract.Rng for AddWithCarry
 pub impl @contract.Seeded for AddWithCarry
 
-pub struct AdditiveCongruential {
-  // private fields
-}
+type AdditiveCongruential
 pub fn AdditiveCongruential::fill(Self, FixedArray[Byte]) -> Unit
 pub fn AdditiveCongruential::from_seed(BytesView) -> Self
 pub fn AdditiveCongruential::from_state(FixedArray[UInt32]) -> Self
@@ -36,9 +32,7 @@ pub fn AdditiveCongruential::seed_size() -> Int32
 pub impl @contract.Rng for AdditiveCongruential
 pub impl @contract.Seeded for AdditiveCongruential
 
-pub struct LaggedFibonacci {
-  // private fields
-}
+type LaggedFibonacci
 pub fn LaggedFibonacci::fill(Self, FixedArray[Byte]) -> Unit
 pub fn LaggedFibonacci::from_seed(BytesView) -> Self
 pub fn LaggedFibonacci::from_state(FixedArray[UInt32]) -> Self
@@ -49,9 +43,7 @@ pub fn LaggedFibonacci::seed_size() -> Int32
 pub impl @contract.Rng for LaggedFibonacci
 pub impl @contract.Seeded for LaggedFibonacci
 
-pub struct Ranlux24 {
-  // private fields
-}
+type Ranlux24
 pub fn Ranlux24::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Ranlux24::from_seed(BytesView) -> Self
 pub fn Ranlux24::from_state(FixedArray[UInt32]) -> Self
@@ -62,9 +54,7 @@ pub fn Ranlux24::seed_size() -> Int32
 pub impl @contract.Rng for Ranlux24
 pub impl @contract.Seeded for Ranlux24
 
-pub struct Ranlux48 {
-  // private fields
-}
+type Ranlux48
 pub fn Ranlux48::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Ranlux48::from_seed(BytesView) -> Self
 pub fn Ranlux48::from_state(FixedArray[UInt64]) -> Self
@@ -75,9 +65,7 @@ pub fn Ranlux48::seed_size() -> Int32
 pub impl @contract.Rng for Ranlux48
 pub impl @contract.Seeded for Ranlux48
 
-pub struct SubtractWithBorrow {
-  // private fields
-}
+type SubtractWithBorrow
 pub fn SubtractWithBorrow::fill(Self, FixedArray[Byte]) -> Unit
 pub fn SubtractWithBorrow::from_seed(BytesView) -> Self
 pub fn SubtractWithBorrow::from_state(FixedArray[UInt32]) -> Self

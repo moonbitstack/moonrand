@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonrand/lfsr"
 
 import {
@@ -10,9 +10,7 @@ import {
 // Errors
 
 // Types and methods
-pub struct Gfsr {
-  // private fields
-}
+type Gfsr
 pub fn Gfsr::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Gfsr::from_seed(BytesView) -> Self
 pub fn Gfsr::from_state(FixedArray[UInt32]) -> Self
@@ -23,9 +21,7 @@ pub fn Gfsr::seed_size() -> Int32
 pub impl @contract.Rng for Gfsr
 pub impl @contract.Seeded for Gfsr
 
-pub struct Lfsr113 {
-  // private fields
-}
+type Lfsr113
 pub fn Lfsr113::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Lfsr113::from_seed(BytesView) -> Self
 pub fn Lfsr113::new(BytesView) -> Self
@@ -36,9 +32,7 @@ pub fn Lfsr113::with_state(UInt32, UInt32, UInt32, UInt32) -> Self
 pub impl @contract.Rng for Lfsr113
 pub impl @contract.Seeded for Lfsr113
 
-pub struct Lfsr258 {
-  // private fields
-}
+type Lfsr258
 pub fn Lfsr258::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Lfsr258::from_seed(BytesView) -> Self
 pub fn Lfsr258::new(BytesView) -> Self
@@ -49,9 +43,7 @@ pub fn Lfsr258::with_state(UInt64, UInt64, UInt64, UInt64, UInt64) -> Self
 pub impl @contract.Rng for Lfsr258
 pub impl @contract.Seeded for Lfsr258
 
-pub struct Lfsr64 {
-  // private fields
-}
+type Lfsr64
 pub fn Lfsr64::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Lfsr64::from_seed(BytesView) -> Self
 pub fn Lfsr64::new(BytesView) -> Self
@@ -62,9 +54,7 @@ pub fn Lfsr64::with_state(UInt64) -> Self
 pub impl @contract.Rng for Lfsr64
 pub impl @contract.Seeded for Lfsr64
 
-pub struct Taus88 {
-  // private fields
-}
+type Taus88
 pub fn Taus88::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Taus88::from_seed(BytesView) -> Self
 pub fn Taus88::new(BytesView) -> Self

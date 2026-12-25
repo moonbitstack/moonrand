@@ -197,8 +197,8 @@ fn next_xoro_ss(s : FixedArray[UInt64]) -> UInt64 {
 
 ///|
 /// xoshiro256\*\*: a 256-bit state and a scrambled product as the output.
-pub struct Xoshiro256ss {
-  priv s : FixedArray[UInt64]
+struct Xoshiro256ss {
+  s : FixedArray[UInt64]
 }
 
 ///|
@@ -252,8 +252,8 @@ pub extend Xoshiro256ss with @contract.Seeded::{from_seed, seed_size}
 
 ///|
 /// xoshiro256++: a 256-bit state and a rotated sum as the output.
-pub struct Xoshiro256pp {
-  priv s : FixedArray[UInt64]
+struct Xoshiro256pp {
+  s : FixedArray[UInt64]
 }
 
 ///|
@@ -307,8 +307,8 @@ pub extend Xoshiro256pp with @contract.Seeded::{from_seed, seed_size}
 
 ///|
 /// xoshiro256+: a 256-bit state and an addition as the output; the fastest of the three when all that is wanted is a fraction from the high bits.
-pub struct Xoshiro256p {
-  priv s : FixedArray[UInt64]
+struct Xoshiro256p {
+  s : FixedArray[UInt64]
 }
 
 ///|
@@ -362,8 +362,8 @@ pub extend Xoshiro256p with @contract.Seeded::{from_seed, seed_size}
 
 ///|
 /// xoshiro512\*\*: a 512-bit state and a scrambled product as the output.
-pub struct Xoshiro512ss {
-  priv s : FixedArray[UInt64]
+struct Xoshiro512ss {
+  s : FixedArray[UInt64]
 }
 
 ///|
@@ -417,8 +417,8 @@ pub extend Xoshiro512ss with @contract.Seeded::{from_seed, seed_size}
 
 ///|
 /// xoshiro512++: a 512-bit state and a rotated sum as the output.
-pub struct Xoshiro512pp {
-  priv s : FixedArray[UInt64]
+struct Xoshiro512pp {
+  s : FixedArray[UInt64]
 }
 
 ///|
@@ -472,8 +472,8 @@ pub extend Xoshiro512pp with @contract.Seeded::{from_seed, seed_size}
 
 ///|
 /// xoshiro512+: a 512-bit state and an addition as the output.
-pub struct Xoshiro512p {
-  priv s : FixedArray[UInt64]
+struct Xoshiro512p {
+  s : FixedArray[UInt64]
 }
 
 ///|
@@ -527,8 +527,8 @@ pub extend Xoshiro512p with @contract.Seeded::{from_seed, seed_size}
 
 ///|
 /// xoroshiro128+: two words of state, an addition as the output; small and fast, and the weakest of the family in the low bits.
-pub struct Xoroshiro128p {
-  priv s : FixedArray[UInt64]
+struct Xoroshiro128p {
+  s : FixedArray[UInt64]
 }
 
 ///|
@@ -582,8 +582,8 @@ pub extend Xoroshiro128p with @contract.Seeded::{from_seed, seed_size}
 
 ///|
 /// xoroshiro128++: two words of state, a rotated sum as the output.
-pub struct Xoroshiro128pp {
-  priv s : FixedArray[UInt64]
+struct Xoroshiro128pp {
+  s : FixedArray[UInt64]
 }
 
 ///|
@@ -637,8 +637,8 @@ pub extend Xoroshiro128pp with @contract.Seeded::{from_seed, seed_size}
 
 ///|
 /// xoroshiro128\*\*: two words of state, a scrambled product as the output.
-pub struct Xoroshiro128ss {
-  priv s : FixedArray[UInt64]
+struct Xoroshiro128ss {
+  s : FixedArray[UInt64]
 }
 
 ///|

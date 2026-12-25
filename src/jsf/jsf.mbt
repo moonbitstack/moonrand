@@ -1,8 +1,8 @@
 ///|
 /// JSF64: Jenkins' small fast generator — four words, one rotate per step, and
 /// a guaranteed period of at least 2^64.
-pub struct Jsf64 {
-  priv s : FixedArray[UInt64]
+struct Jsf64 {
+  s : FixedArray[UInt64]
 }
 
 ///|

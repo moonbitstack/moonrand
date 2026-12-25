@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonrand/xoshiro"
 
 import {
@@ -10,9 +10,7 @@ import {
 // Errors
 
 // Types and methods
-pub struct Xoroshiro128p {
-  // private fields
-}
+type Xoroshiro128p
 pub fn Xoroshiro128p::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Xoroshiro128p::from_seed(BytesView) -> Self
 pub fn Xoroshiro128p::from_state(FixedArray[UInt64]) -> Self
@@ -25,9 +23,7 @@ pub fn Xoroshiro128p::seed_size() -> Int32
 pub impl @contract.Rng for Xoroshiro128p
 pub impl @contract.Seeded for Xoroshiro128p
 
-pub struct Xoroshiro128pp {
-  // private fields
-}
+type Xoroshiro128pp
 pub fn Xoroshiro128pp::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Xoroshiro128pp::from_seed(BytesView) -> Self
 pub fn Xoroshiro128pp::from_state(FixedArray[UInt64]) -> Self
@@ -40,9 +36,7 @@ pub fn Xoroshiro128pp::seed_size() -> Int32
 pub impl @contract.Rng for Xoroshiro128pp
 pub impl @contract.Seeded for Xoroshiro128pp
 
-pub struct Xoroshiro128ss {
-  // private fields
-}
+type Xoroshiro128ss
 pub fn Xoroshiro128ss::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Xoroshiro128ss::from_seed(BytesView) -> Self
 pub fn Xoroshiro128ss::from_state(FixedArray[UInt64]) -> Self
@@ -55,9 +49,7 @@ pub fn Xoroshiro128ss::seed_size() -> Int32
 pub impl @contract.Rng for Xoroshiro128ss
 pub impl @contract.Seeded for Xoroshiro128ss
 
-pub struct Xoshiro256p {
-  // private fields
-}
+type Xoshiro256p
 pub fn Xoshiro256p::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Xoshiro256p::from_seed(BytesView) -> Self
 pub fn Xoshiro256p::from_state(FixedArray[UInt64]) -> Self
@@ -70,9 +62,7 @@ pub fn Xoshiro256p::seed_size() -> Int32
 pub impl @contract.Rng for Xoshiro256p
 pub impl @contract.Seeded for Xoshiro256p
 
-pub struct Xoshiro256pp {
-  // private fields
-}
+type Xoshiro256pp
 pub fn Xoshiro256pp::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Xoshiro256pp::from_seed(BytesView) -> Self
 pub fn Xoshiro256pp::from_state(FixedArray[UInt64]) -> Self
@@ -85,9 +75,7 @@ pub fn Xoshiro256pp::seed_size() -> Int32
 pub impl @contract.Rng for Xoshiro256pp
 pub impl @contract.Seeded for Xoshiro256pp
 
-pub struct Xoshiro256ss {
-  // private fields
-}
+type Xoshiro256ss
 pub fn Xoshiro256ss::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Xoshiro256ss::from_seed(BytesView) -> Self
 pub fn Xoshiro256ss::from_state(FixedArray[UInt64]) -> Self
@@ -100,9 +88,7 @@ pub fn Xoshiro256ss::seed_size() -> Int32
 pub impl @contract.Rng for Xoshiro256ss
 pub impl @contract.Seeded for Xoshiro256ss
 
-pub struct Xoshiro512p {
-  // private fields
-}
+type Xoshiro512p
 pub fn Xoshiro512p::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Xoshiro512p::from_seed(BytesView) -> Self
 pub fn Xoshiro512p::from_state(FixedArray[UInt64]) -> Self
@@ -115,9 +101,7 @@ pub fn Xoshiro512p::seed_size() -> Int32
 pub impl @contract.Rng for Xoshiro512p
 pub impl @contract.Seeded for Xoshiro512p
 
-pub struct Xoshiro512pp {
-  // private fields
-}
+type Xoshiro512pp
 pub fn Xoshiro512pp::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Xoshiro512pp::from_seed(BytesView) -> Self
 pub fn Xoshiro512pp::from_state(FixedArray[UInt64]) -> Self
@@ -130,9 +114,7 @@ pub fn Xoshiro512pp::seed_size() -> Int32
 pub impl @contract.Rng for Xoshiro512pp
 pub impl @contract.Seeded for Xoshiro512pp
 
-pub struct Xoshiro512ss {
-  // private fields
-}
+type Xoshiro512ss
 pub fn Xoshiro512ss::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Xoshiro512ss::from_seed(BytesView) -> Self
 pub fn Xoshiro512ss::from_state(FixedArray[UInt64]) -> Self

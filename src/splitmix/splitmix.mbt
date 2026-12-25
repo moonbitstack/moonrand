@@ -2,8 +2,8 @@
 /// SplitMix64: a counter, a golden-ratio step and the finalizer in `bits`.
 /// Period 2^64, one 64-bit word of state. It is the generator the xoshiro
 /// family is seeded from, and a generator in its own right.
-pub struct SplitMix64 {
-  priv s : FixedArray[UInt64]
+struct SplitMix64 {
+  s : FixedArray[UInt64]
 }
 
 ///|

@@ -21,11 +21,11 @@ fn threefry_rotations() -> FixedArray[Int32] {
 ///|
 /// Threefry4x64: four 64-bit counter words, two 64-bit key words, twenty
 /// rounds.
-pub struct Threefry4x64 {
-  priv ctr : FixedArray[UInt64]
-  priv key : FixedArray[UInt64]
-  priv out : FixedArray[UInt64]
-  priv pos : FixedArray[Int32]
+struct Threefry4x64 {
+  ctr : FixedArray[UInt64]
+  key : FixedArray[UInt64]
+  out : FixedArray[UInt64]
+  pos : FixedArray[Int32]
 }
 
 ///|
@@ -145,11 +145,11 @@ pub impl @contract.Seeded for Threefry4x64 with fn seed_size() -> Int32 {
 
 ///|
 /// Threefry4x32: the same schedule over 32-bit words.
-pub struct Threefry4x32 {
-  priv ctr : FixedArray[UInt32]
-  priv key : FixedArray[UInt32]
-  priv out : FixedArray[UInt32]
-  priv pos : FixedArray[Int32]
+struct Threefry4x32 {
+  ctr : FixedArray[UInt32]
+  key : FixedArray[UInt32]
+  out : FixedArray[UInt32]
+  pos : FixedArray[Int32]
 }
 
 ///|
@@ -277,11 +277,11 @@ pub impl @contract.Seeded for Threefry4x32 with fn seed_size() -> Int32 {
 ///|
 /// Threefry2x64: two 64-bit counter words, thirteen rounds, its own rotation
 /// schedule.
-pub struct Threefry2x64 {
-  priv ctr : FixedArray[UInt64]
-  priv key : FixedArray[UInt64]
-  priv out : FixedArray[UInt64]
-  priv pos : FixedArray[Int32]
+struct Threefry2x64 {
+  ctr : FixedArray[UInt64]
+  key : FixedArray[UInt64]
+  out : FixedArray[UInt64]
+  pos : FixedArray[Int32]
 }
 
 ///|

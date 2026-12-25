@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonrand/lxm"
 
 import {
@@ -10,9 +10,7 @@ import {
 // Errors
 
 // Types and methods
-pub struct L64X128 {
-  // private fields
-}
+type L64X128
 pub fn L64X128::fill(Self, FixedArray[Byte]) -> Unit
 pub fn L64X128::from_seed(BytesView) -> Self
 pub fn L64X128::jump(Self) -> Unit
@@ -24,9 +22,7 @@ pub fn L64X128::with_state(UInt64, UInt64, UInt64) -> Self
 pub impl @contract.Rng for L64X128
 pub impl @contract.Seeded for L64X128
 
-pub struct L64X256 {
-  // private fields
-}
+type L64X256
 pub fn L64X256::fill(Self, FixedArray[Byte]) -> Unit
 pub fn L64X256::from_seed(BytesView) -> Self
 pub fn L64X256::jump(Self) -> Unit

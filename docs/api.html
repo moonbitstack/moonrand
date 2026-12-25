@@ -12,7 +12,7 @@
 <div class="sheet">
 
   <header class="bar">
-    <div><b>moonrand</b> <span class="bar__v"><span id="rev-value">0.3.0</span> · Apache-2.0</span></div>
+    <div><b>moonrand</b> <span class="bar__v"><span id="rev-value">0.3.1</span> · Apache-2.0</span></div>
     <div class="r">
       <a href="https://moonbitstack.github.io/moonseed/">moonseed · entropy</a>
       <a href="index.html">overview</a>
@@ -35,34 +35,34 @@
         <li><a href="#pkg-contract"><span>contract</span><i>8</i></a></li>
         <li><a href="#pkg-auto"><span>auto</span><i>1</i></a></li>
         <li><a href="#pkg-bits"><span>bits</span><i>4</i></a></li>
-        <li><a href="#pkg-chacha"><span>chacha</span><i>27</i></a></li>
-        <li><a href="#pkg-chaos"><span>chaos</span><i>32</i></a></li>
-        <li><a href="#pkg-classic"><span>classic</span><i>40</i></a></li>
-        <li><a href="#pkg-fib"><span>fib</span><i>48</i></a></li>
-        <li><a href="#pkg-jsf"><span>jsf</span><i>8</i></a></li>
+        <li><a href="#pkg-chacha"><span>chacha</span><i>24</i></a></li>
+        <li><a href="#pkg-chaos"><span>chaos</span><i>28</i></a></li>
+        <li><a href="#pkg-classic"><span>classic</span><i>35</i></a></li>
+        <li><a href="#pkg-fib"><span>fib</span><i>42</i></a></li>
+        <li><a href="#pkg-jsf"><span>jsf</span><i>7</i></a></li>
         <li><a href="#pkg-key"><span>key</span><i>6</i></a></li>
         <li><a href="#pkg-laws"><span>laws</span><i>5</i></a></li>
-        <li><a href="#pkg-lcg"><span>lcg</span><i>50</i></a></li>
-        <li><a href="#pkg-lfsr"><span>lfsr</span><i>40</i></a></li>
-        <li><a href="#pkg-lxm"><span>lxm</span><i>18</i></a></li>
-        <li><a href="#pkg-mrg"><span>mrg</span><i>9</i></a></li>
-        <li><a href="#pkg-mt"><span>mt</span><i>27</i></a></li>
-        <li><a href="#pkg-pcg"><span>pcg</span><i>27</i></a></li>
-        <li><a href="#pkg-philox"><span>philox</span><i>18</i></a></li>
-        <li><a href="#pkg-sfc"><span>sfc</span><i>8</i></a></li>
-        <li><a href="#pkg-splitmix"><span>splitmix</span><i>9</i></a></li>
-        <li><a href="#pkg-squares"><span>squares</span><i>9</i></a></li>
-        <li><a href="#pkg-threefry"><span>threefry</span><i>27</i></a></li>
-        <li><a href="#pkg-well"><span>well</span><i>16</i></a></li>
-        <li><a href="#pkg-xorshift"><span>xorshift</span><i>40</i></a></li>
-        <li><a href="#pkg-xoshiro"><span>xoshiro</span><i>90</i></a></li>
+        <li><a href="#pkg-lcg"><span>lcg</span><i>44</i></a></li>
+        <li><a href="#pkg-lfsr"><span>lfsr</span><i>35</i></a></li>
+        <li><a href="#pkg-lxm"><span>lxm</span><i>16</i></a></li>
+        <li><a href="#pkg-mrg"><span>mrg</span><i>8</i></a></li>
+        <li><a href="#pkg-mt"><span>mt</span><i>24</i></a></li>
+        <li><a href="#pkg-pcg"><span>pcg</span><i>24</i></a></li>
+        <li><a href="#pkg-philox"><span>philox</span><i>16</i></a></li>
+        <li><a href="#pkg-sfc"><span>sfc</span><i>7</i></a></li>
+        <li><a href="#pkg-splitmix"><span>splitmix</span><i>8</i></a></li>
+        <li><a href="#pkg-squares"><span>squares</span><i>8</i></a></li>
+        <li><a href="#pkg-threefry"><span>threefry</span><i>24</i></a></li>
+        <li><a href="#pkg-well"><span>well</span><i>14</i></a></li>
+        <li><a href="#pkg-xorshift"><span>xorshift</span><i>35</i></a></li>
+        <li><a href="#pkg-xoshiro"><span>xoshiro</span><i>81</i></a></li>
       </ul>
     </nav>
     <div class="ref__main">
       <div class="ref__top">
         <p class="kicker">reference</p>
         <h1 class="ref__t">Every public item<small>the compiler's own list</small></h1>
-        <p class="ref__lede">This page is generated from the interfaces <code>moon info</code> writes and the <code>///</code> prose above each declaration: 603 items over 25 packages, of which 63 are generator types. The signature is the compiler's; the paragraph under it is the source's.</p>
+        <p class="ref__lede">This page is generated from the interfaces <code>moon info</code> writes and the <code>///</code> prose above each declaration: 540 items over 25 packages, of which 0 are generator types. The signature is the compiler's; the paragraph under it is the source's.</p>
       </div>
   <section class="ref__pkg" id="pkg-root">
     <header class="ref__pkgh">
@@ -324,18 +324,11 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
   <section class="ref__pkg" id="pkg-chacha">
     <header class="ref__pkgh">
       <p class="kicker">05 / stream ciphers</p>
-      <h2><code>moonbitstack/moonrand/chacha</code><small>27 items</small></h2>
+      <h2><code>moonbitstack/moonrand/chacha</code><small>24 items</small></h2>
       <p class="ref__intro">ARX ciphers run as generators; the twelve-round form is the default.</p>
     </header>
-    <p class="ref__label">types</p>
-    <article class="ref__type" id="i-chacha-chacha12" data-item="moonbitstack/moonrand/chacha::ChaCha12">
-      <header class="ref__head">
-        <h3><code>ChaCha12</code></h3>
-        <span class="ref__implements">Rng, Secure, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct ChaCha12</span></code></div>
-      <div class="ref__doc"><p>Twelve rounds of ChaCha: the default generator, <code>StdRng</code>.</p></div>
-      <div class="ref__methods">
+    <p class="ref__label">functions</p>
+    <div class="ref__list">
       <div class="ref__item" id="i-chacha-chacha12-advance" data-item="moonbitstack/moonrand/chacha::ChaCha12::advance">
         <div class="ref__sig"><code><span class="nw">advance(self : ChaCha12</span><wbr>, <span class="nw">n : UInt64) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Skip the next <code>n</code> 64-bit draws.</p></div>
@@ -368,16 +361,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_nonce(seed : BytesView</span><wbr>, <span class="nw">nonce0 : UInt32</span><wbr>, <span class="nw">nonce1 : UInt32</span><wbr>, <span class="nw">nonce2 : UInt32</span><wbr>, <span class="nw">ctr : UInt32) -&gt; ChaCha12</span></code></div>
         <div class="ref__doc"><p>Start from a seed, a 96-bit nonce in three words, and a block counter: one key can feed several streams that never meet.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-chacha-chacha20" data-item="moonbitstack/moonrand/chacha::ChaCha20">
-      <header class="ref__head">
-        <h3><code>ChaCha20</code></h3>
-        <span class="ref__implements">Rng, Secure, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct ChaCha20</span></code></div>
-      <div class="ref__doc"><p>Twenty rounds of ChaCha, the count RFC 8439 specifies.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-chacha-chacha20-advance" data-item="moonbitstack/moonrand/chacha::ChaCha20::advance">
         <div class="ref__sig"><code><span class="nw">advance(self : ChaCha20</span><wbr>, <span class="nw">n : UInt64) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Skip the next <code>n</code> 64-bit draws.</p></div>
@@ -410,16 +393,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_nonce(seed : BytesView</span><wbr>, <span class="nw">nonce0 : UInt32</span><wbr>, <span class="nw">nonce1 : UInt32</span><wbr>, <span class="nw">nonce2 : UInt32</span><wbr>, <span class="nw">ctr : UInt32) -&gt; ChaCha20</span></code></div>
         <div class="ref__doc"><p>Start from a seed, a 96-bit nonce in three words, and a block counter: one key can feed several streams that never meet.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-chacha-chacha8" data-item="moonbitstack/moonrand/chacha::ChaCha8">
-      <header class="ref__head">
-        <h3><code>ChaCha8</code></h3>
-        <span class="ref__implements">Rng, Secure, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct ChaCha8</span></code></div>
-      <div class="ref__doc"><p>ChaCha: a 256-bit-key stream cipher, used here as a generator. The three variants differ only in round count; the 12-round form is the library default. The cipher follows RFC 8439 exactly (32-bit block counter in state word 12, 96-bit nonce in words 13-15); <code>gen_vectors</code> checks its keystream against the RFC test vectors.</p><p>State lives in interior-mutable <code>Array</code> buffers and a <code>priv mut</code> counter, so <code>next_u64</code> advances the generator through a by-value <code>Self</code>.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-chacha-chacha8-advance" data-item="moonbitstack/moonrand/chacha::ChaCha8::advance">
         <div class="ref__sig"><code><span class="nw">advance(self : ChaCha8</span><wbr>, <span class="nw">n : UInt64) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Skip the next <code>n</code> 64-bit draws. The counter names the block, so this is a seek rather than a march: <code>advance</code> costs the same for one draw as for 2^40.</p></div>
@@ -452,24 +425,16 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_nonce(seed : BytesView</span><wbr>, <span class="nw">nonce0 : UInt32</span><wbr>, <span class="nw">nonce1 : UInt32</span><wbr>, <span class="nw">nonce2 : UInt32</span><wbr>, <span class="nw">ctr : UInt32) -&gt; ChaCha8</span></code></div>
         <div class="ref__doc"><p>Start from a seed, a 96-bit nonce in three words, and a block counter: one key can feed several streams that never meet.</p></div>
       </div>
-      </div>
-    </article>
+    </div>
   </section>
   <section class="ref__pkg" id="pkg-chaos">
     <header class="ref__pkgh">
       <p class="kicker">06 / chaotic maps</p>
-      <h2><code>moonbitstack/moonrand/chaos</code><small>32 items</small></h2>
+      <h2><code>moonbitstack/moonrand/chaos</code><small>28 items</small></h2>
       <p class="ref__intro">Logistic, tent, sine and Chebyshev maps: for looks, not for quality.</p>
     </header>
-    <p class="ref__label">types</p>
-    <article class="ref__type" id="i-chaos-chebyshev" data-item="moonbitstack/moonrand/chaos::Chebyshev">
-      <header class="ref__head">
-        <h3><code>Chebyshev</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Chebyshev</span></code></div>
-      <div class="ref__doc"><p>Chebyshev: x := cos(n acos(x)), chaotic for n at or above 2.</p></div>
-      <div class="ref__methods">
+    <p class="ref__label">functions</p>
+    <div class="ref__list">
       <div class="ref__item" id="i-chaos-chebyshev-fill" data-item="moonbitstack/moonrand/chaos::Chebyshev::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -498,16 +463,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_params(n : Double</span><wbr>, <span class="nw">x : Double) -&gt; Chebyshev</span></code></div>
         <div class="ref__doc"><p>A generator with the degree <code>n</code> and the starting point <code>x</code> in (-1, 1).</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-chaos-logistic" data-item="moonbitstack/moonrand/chaos::Logistic">
-      <header class="ref__head">
-        <h3><code>Logistic</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Logistic</span></code></div>
-      <div class="ref__doc"><p>Logistic: x := r x (1 - x). The parameters that give a full-looking orbit are r near 4; the map is chaotic there and nowhere else.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-chaos-logistic-fill" data-item="moonbitstack/moonrand/chaos::Logistic::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -536,16 +491,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_params(r : Double</span><wbr>, <span class="nw">x : Double) -&gt; Logistic</span></code></div>
         <div class="ref__doc"><p>A generator with the parameter <code>r</code> and the starting point <code>x</code>.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-chaos-sine" data-item="moonbitstack/moonrand/chaos::Sine">
-      <header class="ref__head">
-        <h3><code>Sine</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Sine</span></code></div>
-      <div class="ref__doc"><p>Sine: x := sin(pi x), which is chaotic on (0, 1) and never leaves it.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-chaos-sine-fill" data-item="moonbitstack/moonrand/chaos::Sine::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -574,16 +519,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_state(x : Double) -&gt; Sine</span></code></div>
         <div class="ref__doc"><p>A generator over the starting point <code>x</code> in (0, 1).</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-chaos-tent" data-item="moonbitstack/moonrand/chaos::Tent">
-      <header class="ref__head">
-        <h3><code>Tent</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Tent</span></code></div>
-      <div class="ref__doc"><p>Tent: x := mu x when x &lt; 1/2, mu (1 - x) otherwise; mu near 2 is the chaotic case.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-chaos-tent-fill" data-item="moonbitstack/moonrand/chaos::Tent::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -612,24 +547,16 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_params(mu : Double</span><wbr>, <span class="nw">x : Double) -&gt; Tent</span></code></div>
         <div class="ref__doc"><p>A generator with the parameter <code>mu</code> and the starting point <code>x</code>.</p></div>
       </div>
-      </div>
-    </article>
+    </div>
   </section>
   <section class="ref__pkg" id="pkg-classic">
     <header class="ref__pkgh">
       <p class="kicker">07 / the old ones</p>
-      <h2><code>moonbitstack/moonrand/classic</code><small>40 items</small></h2>
+      <h2><code>moonbitstack/moonrand/classic</code><small>35 items</small></h2>
       <p class="ref__intro">Middle square and its descendants, up to Blum Blum Shub.</p>
     </header>
-    <p class="ref__label">types</p>
-    <article class="ref__type" id="i-classic-bbs" data-item="moonbitstack/moonrand/classic::Bbs">
-      <header class="ref__head">
-        <h3><code>Bbs</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Bbs</span></code></div>
-      <div class="ref__doc"><p>Bbs: Blum Blum Shub, the square modulo the product of two primes. The generator is provably hard to predict from its low bits under a factoring assumption — and slow, which is why it stays a cipher-flavoured footnote. This one works modulo a 32-bit modulus, so a word square fits in a double word; the modulus must be a product of two primes congruent to 3 mod 4, or the period argument does not hold.</p></div>
-      <div class="ref__methods">
+    <p class="ref__label">functions</p>
+    <div class="ref__list">
       <div class="ref__item" id="i-classic-bbs-fill" data-item="moonbitstack/moonrand/classic::Bbs::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -658,16 +585,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_params(modulus : UInt64</span><wbr>, <span class="nw">seed : UInt64) -&gt; Bbs</span></code></div>
         <div class="ref__doc"><p>A generator over <code>seed</code> modulo <code>modulus</code>.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-classic-collatzweyl" data-item="moonbitstack/moonrand/classic::CollatzWeyl">
-      <header class="ref__head">
-        <h3><code>CollatzWeyl</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct CollatzWeyl</span></code></div>
-      <div class="ref__doc"><p>CollatzWeyl: the Collatz map (halve when even, three n plus one when odd) mixed with a Weyl sequence. The Collatz map on its own is a conjecture, not a generator; the Weyl word is what carries the period, and the xor is what hides the map&#x27;s structure in the low bits.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-classic-collatzweyl-fill" data-item="moonbitstack/moonrand/classic::CollatzWeyl::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -696,16 +613,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_state(state : UInt64) -&gt; CollatzWeyl</span></code></div>
         <div class="ref__doc"><p>A generator over the starting <code>state</code>, with the Weyl word at zero.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-classic-middleproduct" data-item="moonbitstack/moonrand/classic::MiddleProduct">
-      <header class="ref__head">
-        <h3><code>MiddleProduct</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct MiddleProduct</span></code></div>
-      <div class="ref__doc"><p>MiddleProduct: multiply by a fixed constant and keep the middle bits, the mid-product method of the same era.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-classic-middleproduct-fill" data-item="moonbitstack/moonrand/classic::MiddleProduct::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -734,16 +641,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_params(multiplier : UInt64</span><wbr>, <span class="nw">seed : UInt64) -&gt; MiddleProduct</span></code></div>
         <div class="ref__doc"><p>A generator with <code>multiplier</code> and the starting <code>seed</code>.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-classic-middlesquare" data-item="moonbitstack/moonrand/classic::MiddleSquare">
-      <header class="ref__head">
-        <h3><code>MiddleSquare</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct MiddleSquare</span></code></div>
-      <div class="ref__doc"><p>MiddleSquare: square the word and keep the middle thirty-two bits, as von Neumann described it. A zero state is absorbing, so a zero seed is moved off it; even so, the period can collapse, which is why this is here as a historical entry rather than as a default.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-classic-middlesquare-fill" data-item="moonbitstack/moonrand/classic::MiddleSquare::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -772,16 +669,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_state(state : UInt64) -&gt; MiddleSquare</span></code></div>
         <div class="ref__doc"><p>A generator over <code>state</code>, with zero replaced by a constant.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-classic-middlesquareweyl" data-item="moonbitstack/moonrand/classic::MiddleSquareWeyl">
-      <header class="ref__head">
-        <h3><code>MiddleSquareWeyl</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct MiddleSquareWeyl</span></code></div>
-      <div class="ref__doc"><p>MiddleSquareWeyl: the middle-square word plus a Weyl sequence, which is what keeps it from collapsing into its own short cycle.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-classic-middlesquareweyl-fill" data-item="moonbitstack/moonrand/classic::MiddleSquareWeyl::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -810,24 +697,16 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_state(state : UInt64) -&gt; MiddleSquareWeyl</span></code></div>
         <div class="ref__doc"><p>A generator over the starting <code>state</code>, with the Weyl word at zero.</p></div>
       </div>
-      </div>
-    </article>
+    </div>
   </section>
   <section class="ref__pkg" id="pkg-fib">
     <header class="ref__pkgh">
       <p class="kicker">08 / lagged Fibonacci</p>
-      <h2><code>moonbitstack/moonrand/fib</code><small>48 items</small></h2>
+      <h2><code>moonbitstack/moonrand/fib</code><small>42 items</small></h2>
       <p class="ref__intro">Additive and subtractive lags, with and without carry, and RANLUX.</p>
     </header>
-    <p class="ref__label">types</p>
-    <article class="ref__type" id="i-fib-addwithcarry" data-item="moonbitstack/moonrand/fib::AddWithCarry">
-      <header class="ref__head">
-        <h3><code>AddWithCarry</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct AddWithCarry</span></code></div>
-      <div class="ref__doc"><p>AddWithCarry: Marsaglia&#x27;s add-with-carry over 55 words, the carry kept across draws so that the recurrence is not linear modulo 2^32.</p></div>
-      <div class="ref__methods">
+    <p class="ref__label">functions</p>
+    <div class="ref__list">
       <div class="ref__item" id="i-fib-addwithcarry-fill" data-item="moonbitstack/moonrand/fib::AddWithCarry::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -856,16 +735,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
         <div class="ref__doc"><p>How many bytes a seed is.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-fib-additivecongruential" data-item="moonbitstack/moonrand/fib::AdditiveCongruential">
-      <header class="ref__head">
-        <h3><code>AdditiveCongruential</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct AdditiveCongruential</span></code></div>
-      <div class="ref__doc"><p>Lagged Fibonacci generators and the carry forms of them. They are cheap and they pass the tests, but they are linear over the words they add, which is why the ranlux variants throw most of their output away.</p><p>AdditiveCongruential: x(n) = x(n-55) + x(n-24) modulo 2^32, the lagged Fibonacci generator of the numerical recipes.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-fib-additivecongruential-fill" data-item="moonbitstack/moonrand/fib::AdditiveCongruential::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -894,16 +763,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
         <div class="ref__doc"><p>How many bytes a seed is.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-fib-laggedfibonacci" data-item="moonbitstack/moonrand/fib::LaggedFibonacci">
-      <header class="ref__head">
-        <h3><code>LaggedFibonacci</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct LaggedFibonacci</span></code></div>
-      <div class="ref__doc"><p>LaggedFibonacci: the same recurrence with lags 607 and 273, for a period that does not fit in a demo.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-fib-laggedfibonacci-fill" data-item="moonbitstack/moonrand/fib::LaggedFibonacci::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -932,16 +791,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
         <div class="ref__doc"><p>How many bytes a seed is.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-fib-ranlux24" data-item="moonbitstack/moonrand/fib::Ranlux24">
-      <header class="ref__head">
-        <h3><code>Ranlux24</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Ranlux24</span></code></div>
-      <div class="ref__doc"><p>Ranlux24: subtract-with-borrow over 24-bit words, 24 of them with a lag of ten, and all but one in 223 of each block thrown away. The discard is what turns a weak linear recurrence into something that passes the tests.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-fib-ranlux24-fill" data-item="moonbitstack/moonrand/fib::Ranlux24::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -970,16 +819,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
         <div class="ref__doc"><p>How many bytes a seed is.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-fib-ranlux48" data-item="moonbitstack/moonrand/fib::Ranlux48">
-      <header class="ref__head">
-        <h3><code>Ranlux48</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Ranlux48</span></code></div>
-      <div class="ref__doc"><p>Ranlux48: the same generator over 48-bit words, twelve of them with a lag of five, discarding 389 of every 390.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-fib-ranlux48-fill" data-item="moonbitstack/moonrand/fib::Ranlux48::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -1008,16 +847,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
         <div class="ref__doc"><p>How many bytes a seed is.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-fib-subtractwithborrow" data-item="moonbitstack/moonrand/fib::SubtractWithBorrow">
-      <header class="ref__head">
-        <h3><code>SubtractWithBorrow</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct SubtractWithBorrow</span></code></div>
-      <div class="ref__doc"><p>SubtractWithBorrow: the same shape with a borrow, over 55 words. The borrow is what makes the state more than the sum of its words.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-fib-subtractwithborrow-fill" data-item="moonbitstack/moonrand/fib::SubtractWithBorrow::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -1046,24 +875,16 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
         <div class="ref__doc"><p>How many bytes a seed is.</p></div>
       </div>
-      </div>
-    </article>
+    </div>
   </section>
   <section class="ref__pkg" id="pkg-jsf">
     <header class="ref__pkgh">
       <p class="kicker">09 / JSF</p>
-      <h2><code>moonbitstack/moonrand/jsf</code><small>8 items</small></h2>
+      <h2><code>moonbitstack/moonrand/jsf</code><small>7 items</small></h2>
       <p class="ref__intro">Jenkins&#x27; small fast generator, a rotate per draw.</p>
     </header>
-    <p class="ref__label">types</p>
-    <article class="ref__type" id="i-jsf-jsf64" data-item="moonbitstack/moonrand/jsf::Jsf64">
-      <header class="ref__head">
-        <h3><code>Jsf64</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Jsf64</span></code></div>
-      <div class="ref__doc"><p>JSF64: Jenkins&#x27; small fast generator — four words, one rotate per step, and a guaranteed period of at least 2^64.</p></div>
-      <div class="ref__methods">
+    <p class="ref__label">functions</p>
+    <div class="ref__list">
       <div class="ref__item" id="i-jsf-jsf64-fill" data-item="moonbitstack/moonrand/jsf::Jsf64::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -1092,8 +913,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_state(a : UInt64</span><wbr>, <span class="nw">b : UInt64</span><wbr>, <span class="nw">c : UInt64</span><wbr>, <span class="nw">d : UInt64) -&gt; Jsf64</span></code></div>
         <div class="ref__doc"><p>A generator over the four state words.</p></div>
       </div>
-      </div>
-    </article>
+    </div>
   </section>
   <section class="ref__pkg" id="pkg-key">
     <header class="ref__pkgh">
@@ -1162,18 +982,11 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
   <section class="ref__pkg" id="pkg-lcg">
     <header class="ref__pkgh">
       <p class="kicker">12 / linear and quadratic</p>
-      <h2><code>moonbitstack/moonrand/lcg</code><small>50 items</small></h2>
+      <h2><code>moonbitstack/moonrand/lcg</code><small>44 items</small></h2>
       <p class="ref__intro">Congruential recurrences: linear, quadratic, cubic, inversive.</p>
     </header>
-    <p class="ref__label">types</p>
-    <article class="ref__type" id="i-lcg-ccg64" data-item="moonbitstack/moonrand/lcg::Ccg64">
-      <header class="ref__head">
-        <h3><code>Ccg64</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Ccg64</span></code></div>
-      <div class="ref__doc"><p>Ccg64: a cubic congruential generator, x := a x^3 + b x^2 + c modulo 2^64, rotated by half a word as it leaves.</p></div>
-      <div class="ref__methods">
+    <p class="ref__label">functions</p>
+    <div class="ref__list">
       <div class="ref__item" id="i-lcg-ccg64-fill" data-item="moonbitstack/moonrand/lcg::Ccg64::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -1202,16 +1015,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_params(a : UInt64</span><wbr>, <span class="nw">b : UInt64</span><wbr>, <span class="nw">c : UInt64</span><wbr>, <span class="nw">seed : UInt64) -&gt; Ccg64</span></code></div>
         <div class="ref__doc"><p>A generator with the three coefficients and the starting <code>seed</code>.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-lcg-icg32" data-item="moonbitstack/moonrand/lcg::Icg32">
-      <header class="ref__head">
-        <h3><code>Icg32</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Icg32</span></code></div>
-      <div class="ref__doc"><p>Icg32: an inversive congruential generator, x := a x^-1 + c modulo the prime 2^32-5. Unlike every other generator here the map is not linear, so the low bits are as good as the high ones.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-lcg-icg32-fill" data-item="moonbitstack/moonrand/lcg::Icg32::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -1240,16 +1043,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_params(multiplier : UInt64</span><wbr>, <span class="nw">increment : UInt64</span><wbr>, <span class="nw">seed : UInt64) -&gt; Icg32</span></code></div>
         <div class="ref__doc"><p>A generator with <code>multiplier</code>, <code>increment</code> and the starting <code>seed</code>, all taken modulo the prime.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-lcg-lcg48" data-item="moonbitstack/moonrand/lcg::Lcg48">
-      <header class="ref__head">
-        <h3><code>Lcg48</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Lcg48</span></code></div>
-      <div class="ref__doc"><p>Lcg48: the 48-bit generator behind <code>drand48</code>, x := 0x5DEECE66D x + 0xB modulo 2^48.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-lcg-lcg48-fill" data-item="moonbitstack/moonrand/lcg::Lcg48::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -1278,16 +1071,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_state(state : UInt64) -&gt; Lcg48</span></code></div>
         <div class="ref__doc"><p>A generator over <code>state</code>, of which only the low 48 bits count.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-lcg-lcg64" data-item="moonbitstack/moonrand/lcg::Lcg64">
-      <header class="ref__head">
-        <h3><code>Lcg64</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Lcg64</span></code></div>
-      <div class="ref__doc"><p>Congruential generators, linear and polynomial, plus the inversive one: the oldest family, kept because their periods and their faults are both exactly known.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-lcg-lcg64-fill" data-item="moonbitstack/moonrand/lcg::Lcg64::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -1324,16 +1107,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_params(multiplier : UInt64</span><wbr>, <span class="nw">increment : UInt64</span><wbr>, <span class="nw">seed : UInt64) -&gt; Lcg64</span></code></div>
         <div class="ref__doc"><p>A generator with <code>multiplier</code>, <code>increment</code> and the starting <code>seed</code>: the recurrence is x := multiplier * x + increment modulo 2^64.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-lcg-minstd" data-item="moonbitstack/moonrand/lcg::MinStd">
-      <header class="ref__head">
-        <h3><code>MinStd</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct MinStd</span></code></div>
-      <div class="ref__doc"><p>MinStd: the minimal standard generator, x := 16807 x modulo 2^31-1, the multiplicative one Park and Miller recommended.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-lcg-minstd-fill" data-item="moonbitstack/moonrand/lcg::MinStd::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -1362,16 +1135,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_state(state : UInt64) -&gt; MinStd</span></code></div>
         <div class="ref__doc"><p>A generator over <code>state</code>, which must be in [1, 2^31-2].</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-lcg-qcg64" data-item="moonbitstack/moonrand/lcg::Qcg64">
-      <header class="ref__head">
-        <h3><code>Qcg64</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Qcg64</span></code></div>
-      <div class="ref__doc"><p>Qcg64: a quadratic congruential generator, x := a x^2 + c modulo 2^64. The state is rotated by half a word before it leaves, because the low bits of a polynomial recurrence are the weak ones.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-lcg-qcg64-fill" data-item="moonbitstack/moonrand/lcg::Qcg64::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -1400,24 +1163,16 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_params(multiplier : UInt64</span><wbr>, <span class="nw">increment : UInt64</span><wbr>, <span class="nw">seed : UInt64) -&gt; Qcg64</span></code></div>
         <div class="ref__doc"><p>A generator with <code>multiplier</code> and <code>increment</code> (both odd is the useful choice) and the starting <code>seed</code>.</p></div>
       </div>
-      </div>
-    </article>
+    </div>
   </section>
   <section class="ref__pkg" id="pkg-lfsr">
     <header class="ref__pkgh">
       <p class="kicker">13 / LFSR</p>
-      <h2><code>moonbitstack/moonrand/lfsr</code><small>40 items</small></h2>
+      <h2><code>moonbitstack/moonrand/lfsr</code><small>35 items</small></h2>
       <p class="ref__intro">Galois and Tausworthe registers, and L&#x27;Ecuyer&#x27;s combined forms.</p>
     </header>
-    <p class="ref__label">types</p>
-    <article class="ref__type" id="i-lfsr-gfsr" data-item="moonbitstack/moonrand/lfsr::Gfsr">
-      <header class="ref__head">
-        <h3><code>Gfsr</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Gfsr</span></code></div>
-      <div class="ref__doc"><p>Gfsr: a generalized feedback shift register of 250 words, each new word the xor of itself and the word 103 places back — Lewis and Payne&#x27;s parameters.</p></div>
-      <div class="ref__methods">
+    <p class="ref__label">functions</p>
+    <div class="ref__list">
       <div class="ref__item" id="i-lfsr-gfsr-fill" data-item="moonbitstack/moonrand/lfsr::Gfsr::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -1446,16 +1201,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
         <div class="ref__doc"><p>How many bytes a seed is.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-lfsr-lfsr113" data-item="moonbitstack/moonrand/lfsr::Lfsr113">
-      <header class="ref__head">
-        <h3><code>Lfsr113</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Lfsr113</span></code></div>
-      <div class="ref__doc"><p>Lfsr113: four combined linear feedback registers, period near 2^113.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-lfsr-lfsr113-fill" data-item="moonbitstack/moonrand/lfsr::Lfsr113::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -1484,16 +1229,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_state(s1 : UInt32</span><wbr>, <span class="nw">s2 : UInt32</span><wbr>, <span class="nw">s3 : UInt32</span><wbr>, <span class="nw">s4 : UInt32) -&gt; Lfsr113</span></code></div>
         <div class="ref__doc"><p>A generator over the four component states.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-lfsr-lfsr258" data-item="moonbitstack/moonrand/lfsr::Lfsr258">
-      <header class="ref__head">
-        <h3><code>Lfsr258</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Lfsr258</span></code></div>
-      <div class="ref__doc"><p>Lfsr258: five combined linear feedback registers over 64-bit words, period near 2^258. The shifts and masks are L&#x27;Ecuyer&#x27;s; each component keeps its low bits clear so that its recurrence has the stated period.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-lfsr-lfsr258-fill" data-item="moonbitstack/moonrand/lfsr::Lfsr258::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -1522,16 +1257,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_state(s1 : UInt64</span><wbr>, <span class="nw">s2 : UInt64</span><wbr>, <span class="nw">s3 : UInt64</span><wbr>, <span class="nw">s4 : UInt64</span><wbr>, <span class="nw">s5 : UInt64) -&gt; Lfsr258</span></code></div>
         <div class="ref__doc"><p>A generator over the five component states.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-lfsr-lfsr64" data-item="moonbitstack/moonrand/lfsr::Lfsr64">
-      <header class="ref__head">
-        <h3><code>Lfsr64</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Lfsr64</span></code></div>
-      <div class="ref__doc"><p>Shift-register generators: one LFSR, one generalized feedback register, and the combined forms L&#x27;Ecuyer built out of several. A single LFSR is linear — its next bit is a linear function of the state — which is what the combined forms exist to hide.</p><p>Lfsr64: a Galois register over the maximal-period polynomial x^64 + x^63 + x^61 + x^60.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-lfsr-lfsr64-fill" data-item="moonbitstack/moonrand/lfsr::Lfsr64::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -1560,16 +1285,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_state(state : UInt64) -&gt; Lfsr64</span></code></div>
         <div class="ref__doc"><p>A generator over <code>state</code>, which must not be zero: zero is the fixed point of every shift register.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-lfsr-taus88" data-item="moonbitstack/moonrand/lfsr::Taus88">
-      <header class="ref__head">
-        <h3><code>Taus88</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Taus88</span></code></div>
-      <div class="ref__doc"><p>Taus88: three Tausworthe registers combined by xor, L&#x27;Ecuyer&#x27;s 1996 generator; the periods multiply out to about 2^88.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-lfsr-taus88-fill" data-item="moonbitstack/moonrand/lfsr::Taus88::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -1598,24 +1313,16 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_state(s1 : UInt32</span><wbr>, <span class="nw">s2 : UInt32</span><wbr>, <span class="nw">s3 : UInt32) -&gt; Taus88</span></code></div>
         <div class="ref__doc"><p>A generator over the three component states.</p></div>
       </div>
-      </div>
-    </article>
+    </div>
   </section>
   <section class="ref__pkg" id="pkg-lxm">
     <header class="ref__pkgh">
       <p class="kicker">14 / LXM</p>
-      <h2><code>moonbitstack/moonrand/lxm</code><small>18 items</small></h2>
+      <h2><code>moonbitstack/moonrand/lxm</code><small>16 items</small></h2>
       <p class="ref__intro">A congruential generator added to a xoshiro one, as Blackman and Vigna mix them.</p>
     </header>
-    <p class="ref__label">types</p>
-    <article class="ref__type" id="i-lxm-l64x128" data-item="moonbitstack/moonrand/lxm::L64X128">
-      <header class="ref__head">
-        <h3><code>L64X128</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct L64X128</span></code></div>
-      <div class="ref__doc"><p>L64X128: a 64-bit LCG over xoroshiro128+.</p></div>
-      <div class="ref__methods">
+    <p class="ref__label">functions</p>
+    <div class="ref__list">
       <div class="ref__item" id="i-lxm-l64x128-fill" data-item="moonbitstack/moonrand/lxm::L64X128::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -1648,16 +1355,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_state(lcg : UInt64</span><wbr>, <span class="nw">s0 : UInt64</span><wbr>, <span class="nw">s1 : UInt64) -&gt; L64X128</span></code></div>
         <div class="ref__doc"><p>A generator over the LCG state <code>lcg</code> and the xoroshiro state <code>s0</code>, <code>s1</code>.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-lxm-l64x256" data-item="moonbitstack/moonrand/lxm::L64X256">
-      <header class="ref__head">
-        <h3><code>L64X256</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct L64X256</span></code></div>
-      <div class="ref__doc"><p>L64X256: the same LCG over xoshiro256+.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-lxm-l64x256-fill" data-item="moonbitstack/moonrand/lxm::L64X256::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -1690,24 +1387,16 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_state(lcg : UInt64</span><wbr>, <span class="nw">s0 : UInt64</span><wbr>, <span class="nw">s1 : UInt64</span><wbr>, <span class="nw">s2 : UInt64</span><wbr>, <span class="nw">s3 : UInt64) -&gt; L64X256</span></code></div>
         <div class="ref__doc"><p>A generator over the LCG state <code>lcg</code> and the xoshiro state <code>s0</code> to <code>s3</code>.</p></div>
       </div>
-      </div>
-    </article>
+    </div>
   </section>
   <section class="ref__pkg" id="pkg-mrg">
     <header class="ref__pkgh">
       <p class="kicker">15 / multiple recurrences</p>
-      <h2><code>moonbitstack/moonrand/mrg</code><small>9 items</small></h2>
+      <h2><code>moonbitstack/moonrand/mrg</code><small>8 items</small></h2>
       <p class="ref__intro">L&#x27;Ecuyer&#x27;s MRG32k3a: two cubic recurrences over primes.</p>
     </header>
-    <p class="ref__label">types</p>
-    <article class="ref__type" id="i-mrg-mrg32k3a" data-item="moonbitstack/moonrand/mrg::Mrg32k3a">
-      <header class="ref__head">
-        <h3><code>Mrg32k3a</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Mrg32k3a</span></code></div>
-      <div class="ref__doc"><p>A generator.</p></div>
-      <div class="ref__methods">
+    <p class="ref__label">functions</p>
+    <div class="ref__list">
       <div class="ref__item" id="i-mrg-mrg32k3a-advance" data-item="moonbitstack/moonrand/mrg::Mrg32k3a::advance">
         <div class="ref__sig"><code><span class="nw">advance(self : Mrg32k3a</span><wbr>, <span class="nw">n : UInt64) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Skip <code>n</code> draws by stepping the recurrence <code>n</code> times. Each component is a linear recurrence, so a matrix power would do this in log n steps; the loop is what is here, and the doc says so rather than pretending otherwise.</p></div>
@@ -1740,24 +1429,16 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
         <div class="ref__doc"><p>How many bytes a seed is.</p></div>
       </div>
-      </div>
-    </article>
+    </div>
   </section>
   <section class="ref__pkg" id="pkg-mt">
     <header class="ref__pkgh">
       <p class="kicker">16 / Mersenne Twister</p>
-      <h2><code>moonbitstack/moonrand/mt</code><small>27 items</small></h2>
+      <h2><code>moonbitstack/moonrand/mt</code><small>24 items</small></h2>
       <p class="ref__intro">The 19937 pair and its SIMD-oriented form.</p>
     </header>
-    <p class="ref__label">types</p>
-    <article class="ref__type" id="i-mt-mt19937" data-item="moonbitstack/moonrand/mt::MT19937">
-      <header class="ref__head">
-        <h3><code>MT19937</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct MT19937</span></code></div>
-      <div class="ref__doc"><p>MT19937: the 32-bit Mersenne Twister, period 2^19937-1, 624 words of state and an index into them. The seeding, the twist and the tempering are the reference <code>init_genrand</code>, <code>init_by_array</code> and <code>genrand_int32</code>.</p></div>
-      <div class="ref__methods">
+    <p class="ref__label">functions</p>
+    <div class="ref__list">
       <div class="ref__item" id="i-mt-mt19937-fill" data-item="moonbitstack/moonrand/mt::MT19937::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -1790,16 +1471,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_word(seed : UInt32) -&gt; MT19937</span></code></div>
         <div class="ref__doc"><p>The reference seeding <code>init_genrand</code>: one word, expanded by the 1812433253 recursion.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-mt-mt19937_64" data-item="moonbitstack/moonrand/mt::MT19937_64">
-      <header class="ref__head">
-        <h3><code>MT19937_64</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct MT19937_64</span></code></div>
-      <div class="ref__doc"><p>MT19937-64: the 64-bit Mersenne Twister, period 2^19937-1, 312 words.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-mt-mt19937_64-fill" data-item="moonbitstack/moonrand/mt::MT19937_64::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -1832,16 +1503,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_word(seed : UInt64) -&gt; MT19937_64</span></code></div>
         <div class="ref__doc"><p>The reference seeding <code>init_genrand64</code>.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-mt-sfmt19937" data-item="moonbitstack/moonrand/mt::Sfmt19937">
-      <header class="ref__head">
-        <h3><code>Sfmt19937</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Sfmt19937</span></code></div>
-      <div class="ref__doc"><p>SFMT19937.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-mt-sfmt19937-fill" data-item="moonbitstack/moonrand/mt::Sfmt19937::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -1874,24 +1535,16 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_word(seed : UInt32) -&gt; Sfmt19937</span></code></div>
         <div class="ref__doc"><p>The reference seeding <code>init_gen_rand</code>: one word, expanded by the same 1812433253 recursion MT19937 uses, then certified.</p></div>
       </div>
-      </div>
-    </article>
+    </div>
   </section>
   <section class="ref__pkg" id="pkg-pcg">
     <header class="ref__pkgh">
       <p class="kicker">17 / PCG</p>
-      <h2><code>moonbitstack/moonrand/pcg</code><small>27 items</small></h2>
+      <h2><code>moonbitstack/moonrand/pcg</code><small>24 items</small></h2>
       <p class="ref__intro">O&#x27;Neill&#x27;s permuted congruential generators, 32 and 64 bits of output.</p>
     </header>
-    <p class="ref__label">types</p>
-    <article class="ref__type" id="i-pcg-pcg32" data-item="moonbitstack/moonrand/pcg::Pcg32">
-      <header class="ref__head">
-        <h3><code>Pcg32</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Pcg32</span></code></div>
-      <div class="ref__doc"><p>PCG32: a 64-bit LCG, 32 bits of permuted output. The increment names the stream; two generators with different increments never meet.</p></div>
-      <div class="ref__methods">
+    <p class="ref__label">functions</p>
+    <div class="ref__list">
       <div class="ref__item" id="i-pcg-pcg32-advance" data-item="moonbitstack/moonrand/pcg::Pcg32::advance">
         <div class="ref__sig"><code><span class="nw">advance(self : Pcg32</span><wbr>, <span class="nw">n : UInt64) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Skip the next <code>n</code> draws of the underlying LCG, by stepping the state <code>n</code> times without asking for the output.</p></div>
@@ -1928,16 +1581,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_stream(seed : UInt64</span><wbr>, <span class="nw">stream : UInt64) -&gt; Pcg32</span></code></div>
         <div class="ref__doc"><p>The reference <code>pcg32_srandom</code> seeding: <code>stream</code> names the sequence and <code>seed</code> picks the place in it, so two streams never overlap.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-pcg-pcg64" data-item="moonbitstack/moonrand/pcg::Pcg64">
-      <header class="ref__head">
-        <h3><code>Pcg64</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Pcg64</span></code></div>
-      <div class="ref__doc"><p>PCG64: a 128-bit LCG with the XSL-RR output, the permutation NumPy&#x27;s default generator uses.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-pcg-pcg64-advance" data-item="moonbitstack/moonrand/pcg::Pcg64::advance">
         <div class="ref__sig"><code><span class="nw">advance(self : Pcg64</span><wbr>, <span class="nw">n : UInt64) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Skip the next <code>n</code> draws of the underlying LCG, by stepping the state <code>n</code> times without asking for the output.</p></div>
@@ -1970,16 +1613,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_state(state_lo : UInt64</span><wbr>, <span class="nw">state_hi : UInt64</span><wbr>, <span class="nw">inc_lo : UInt64</span><wbr>, <span class="nw">inc_hi : UInt64) -&gt; Pcg64</span></code></div>
         <div class="ref__doc"><p>A generator over the 128-bit state <code>state_lo</code> + <code>state_hi</code> and the 128-bit stream <code>inc_lo</code> + <code>inc_hi</code>.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-pcg-pcg64dxsm" data-item="moonbitstack/moonrand/pcg::Pcg64Dxsm">
-      <header class="ref__head">
-        <h3><code>Pcg64Dxsm</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Pcg64Dxsm</span></code></div>
-      <div class="ref__doc"><p>PCG64-DXSM: a 128-bit LCG with the double-xorshift-multiply output.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-pcg-pcg64dxsm-fill" data-item="moonbitstack/moonrand/pcg::Pcg64Dxsm::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -2008,24 +1641,16 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_state(state_lo : UInt64</span><wbr>, <span class="nw">state_hi : UInt64</span><wbr>, <span class="nw">inc_lo : UInt64</span><wbr>, <span class="nw">inc_hi : UInt64) -&gt; Pcg64Dxsm</span></code></div>
         <div class="ref__doc"><p>A generator over the 128-bit state and the 128-bit stream.</p></div>
       </div>
-      </div>
-    </article>
+    </div>
   </section>
   <section class="ref__pkg" id="pkg-philox">
     <header class="ref__pkgh">
       <p class="kicker">18 / counter based</p>
-      <h2><code>moonbitstack/moonrand/philox</code><small>18 items</small></h2>
+      <h2><code>moonbitstack/moonrand/philox</code><small>16 items</small></h2>
       <p class="ref__intro">Random123&#x27;s Philox: a bijection over counter words, no state to carry.</p>
     </header>
-    <p class="ref__label">types</p>
-    <article class="ref__type" id="i-philox-philox4x32" data-item="moonbitstack/moonrand/philox::Philox4x32">
-      <header class="ref__head">
-        <h3><code>Philox4x32</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Philox4x32</span></code></div>
-      <div class="ref__doc"><p>Philox: a counter-based generator. The state is a counter and a key, the round is a multiply-high-low and a pair of xors, and there is no feedback — which is why a Philox stream can be split across threads or machines by handing each of them a different counter.</p><p>The round constants and the key schedule are the ones in the reference implementation the algorithm was published with.</p></div>
-      <div class="ref__methods">
+    <p class="ref__label">functions</p>
+    <div class="ref__list">
       <div class="ref__item" id="i-philox-philox4x32-advance" data-item="moonbitstack/moonrand/philox::Philox4x32::advance">
         <div class="ref__sig"><code><span class="nw">advance(self : Philox4x32</span><wbr>, <span class="nw">n : UInt64) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Skip <code>n</code> 64-bit draws by stepping the counter.</p></div>
@@ -2058,16 +1683,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_key(k0 : UInt32</span><wbr>, <span class="nw">k1 : UInt32) -&gt; Philox4x32</span></code></div>
         <div class="ref__doc"><p>A generator with the key <code>k0</code>, <code>k1</code> and a zero counter.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-philox-philox4x64" data-item="moonbitstack/moonrand/philox::Philox4x64">
-      <header class="ref__head">
-        <h3><code>Philox4x64</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Philox4x64</span></code></div>
-      <div class="ref__doc"><p>Philox4x64: the same round over 64-bit words, with the 128-bit multiplier split into its two halves.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-philox-philox4x64-advance" data-item="moonbitstack/moonrand/philox::Philox4x64::advance">
         <div class="ref__sig"><code><span class="nw">advance(self : Philox4x64</span><wbr>, <span class="nw">n : UInt64) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Skip <code>n</code> 64-bit draws by stepping the counter.</p></div>
@@ -2100,24 +1715,16 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_key(k0 : UInt64</span><wbr>, <span class="nw">k1 : UInt64) -&gt; Philox4x64</span></code></div>
         <div class="ref__doc"><p>A generator with the key <code>k0</code>, <code>k1</code> and a zero counter.</p></div>
       </div>
-      </div>
-    </article>
+    </div>
   </section>
   <section class="ref__pkg" id="pkg-sfc">
     <header class="ref__pkgh">
       <p class="kicker">19 / SFC</p>
-      <h2><code>moonbitstack/moonrand/sfc</code><small>8 items</small></h2>
+      <h2><code>moonbitstack/moonrand/sfc</code><small>7 items</small></h2>
       <p class="ref__intro">Chris Doty-Humphrey&#x27;s chaotic generator: three words, a counter, a carry.</p>
     </header>
-    <p class="ref__label">types</p>
-    <article class="ref__type" id="i-sfc-sfc64" data-item="moonbitstack/moonrand/sfc::Sfc64">
-      <header class="ref__head">
-        <h3><code>Sfc64</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Sfc64</span></code></div>
-      <div class="ref__doc"><p>SFC64: three words of state and a counter, mixed by addition and shifts. The counter makes the period at least 2^64 whatever the state; the shift constants are the author&#x27;s.</p></div>
-      <div class="ref__methods">
+    <p class="ref__label">functions</p>
+    <div class="ref__list">
       <div class="ref__item" id="i-sfc-sfc64-fill" data-item="moonbitstack/moonrand/sfc::Sfc64::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -2146,24 +1753,16 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_state(a : UInt64</span><wbr>, <span class="nw">b : UInt64</span><wbr>, <span class="nw">c : UInt64) -&gt; Sfc64</span></code></div>
         <div class="ref__doc"><p>A generator over the state words <code>a</code>, <code>b</code>, <code>c</code>, with the counter at zero.</p></div>
       </div>
-      </div>
-    </article>
+    </div>
   </section>
   <section class="ref__pkg" id="pkg-splitmix">
     <header class="ref__pkgh">
       <p class="kicker">20 / SplitMix</p>
-      <h2><code>moonbitstack/moonrand/splitmix</code><small>9 items</small></h2>
+      <h2><code>moonbitstack/moonrand/splitmix</code><small>8 items</small></h2>
       <p class="ref__intro">A counter through a finalizer: the seed expander, as a generator.</p>
     </header>
-    <p class="ref__label">types</p>
-    <article class="ref__type" id="i-splitmix-splitmix64" data-item="moonbitstack/moonrand/splitmix::SplitMix64">
-      <header class="ref__head">
-        <h3><code>SplitMix64</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct SplitMix64</span></code></div>
-      <div class="ref__doc"><p>SplitMix64: a counter, a golden-ratio step and the finalizer in <code>bits</code>. Period 2^64, one 64-bit word of state. It is the generator the xoshiro family is seeded from, and a generator in its own right.</p></div>
-      <div class="ref__methods">
+    <p class="ref__label">functions</p>
+    <div class="ref__list">
       <div class="ref__item" id="i-splitmix-splitmix64-advance" data-item="moonbitstack/moonrand/splitmix::SplitMix64::advance">
         <div class="ref__sig"><code><span class="nw">advance(self : SplitMix64</span><wbr>, <span class="nw">n : UInt64) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Skip the next <code>n</code> draws by adding <code>n</code> golden-ratio steps to the counter.</p></div>
@@ -2196,24 +1795,16 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
         <div class="ref__doc"><p>How many bytes a seed is.</p></div>
       </div>
-      </div>
-    </article>
+    </div>
   </section>
   <section class="ref__pkg" id="pkg-squares">
     <header class="ref__pkgh">
       <p class="kicker">21 / squares</p>
-      <h2><code>moonbitstack/moonrand/squares</code><small>9 items</small></h2>
+      <h2><code>moonbitstack/moonrand/squares</code><small>8 items</small></h2>
       <p class="ref__intro">Widynski&#x27;s Squares, and the middle-square family it descends from.</p>
     </header>
-    <p class="ref__label">types</p>
-    <article class="ref__type" id="i-squares-squares" data-item="moonbitstack/moonrand/squares::Squares">
-      <header class="ref__head">
-        <h3><code>Squares</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Squares</span></code></div>
-      <div class="ref__doc"><p>Squares: a counter-based generator with a 256-bit key and a 256-bit counter. The published family of that name is parametrised by how many words it mixes and how many rounds of squaring it takes; this is the three-word three-round shape, with a cross add between the squarings so that a word depends on its neighbours.</p><p>The construction here is the one this library defines — the counter and the key are the published shape, the round function is written out below — and the tests replay what <code>scripts/gen_vectors.go</code> produces from the same definition. It is not claimed to match the author&#x27;s own constants word for word.</p></div>
-      <div class="ref__methods">
+    <p class="ref__label">functions</p>
+    <div class="ref__list">
       <div class="ref__item" id="i-squares-squares-advance" data-item="moonbitstack/moonrand/squares::Squares::advance">
         <div class="ref__sig"><code><span class="nw">advance(self : Squares</span><wbr>, <span class="nw">n : UInt64) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Skip <code>n</code> 64-bit draws by stepping the counter.</p></div>
@@ -2246,24 +1837,16 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_key(k0 : UInt64</span><wbr>, <span class="nw">k1 : UInt64</span><wbr>, <span class="nw">k2 : UInt64</span><wbr>, <span class="nw">k3 : UInt64) -&gt; Squares</span></code></div>
         <div class="ref__doc"><p>A generator with the four-word key <code>k0</code> to <code>k3</code> and a zero counter.</p></div>
       </div>
-      </div>
-    </article>
+    </div>
   </section>
   <section class="ref__pkg" id="pkg-threefry">
     <header class="ref__pkgh">
       <p class="kicker">22 / counter based</p>
-      <h2><code>moonbitstack/moonrand/threefry</code><small>27 items</small></h2>
+      <h2><code>moonbitstack/moonrand/threefry</code><small>24 items</small></h2>
       <p class="ref__intro">Random123&#x27;s Threefry: the same idea without a multiply.</p>
     </header>
-    <p class="ref__label">types</p>
-    <article class="ref__type" id="i-threefry-threefry2x64" data-item="moonbitstack/moonrand/threefry::Threefry2x64">
-      <header class="ref__head">
-        <h3><code>Threefry2x64</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Threefry2x64</span></code></div>
-      <div class="ref__doc"><p>Threefry2x64: two 64-bit counter words, thirteen rounds, its own rotation schedule.</p></div>
-      <div class="ref__methods">
+    <p class="ref__label">functions</p>
+    <div class="ref__list">
       <div class="ref__item" id="i-threefry-threefry2x64-advance" data-item="moonbitstack/moonrand/threefry::Threefry2x64::advance">
         <div class="ref__sig"><code><span class="nw">advance(self : Threefry2x64</span><wbr>, <span class="nw">n : UInt64) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Skip <code>n</code> 64-bit draws by stepping the counter.</p></div>
@@ -2296,16 +1879,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_key(k0 : UInt64</span><wbr>, <span class="nw">k1 : UInt64) -&gt; Threefry2x64</span></code></div>
         <div class="ref__doc"><p>A generator with the key <code>k0</code>, <code>k1</code> and a zero counter.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-threefry-threefry4x32" data-item="moonbitstack/moonrand/threefry::Threefry4x32">
-      <header class="ref__head">
-        <h3><code>Threefry4x32</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Threefry4x32</span></code></div>
-      <div class="ref__doc"><p>Threefry4x32: the same schedule over 32-bit words.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-threefry-threefry4x32-advance" data-item="moonbitstack/moonrand/threefry::Threefry4x32::advance">
         <div class="ref__sig"><code><span class="nw">advance(self : Threefry4x32</span><wbr>, <span class="nw">n : UInt64) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Skip <code>n</code> 64-bit draws by stepping the counter.</p></div>
@@ -2338,16 +1911,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_key(k0 : UInt32</span><wbr>, <span class="nw">k1 : UInt32) -&gt; Threefry4x32</span></code></div>
         <div class="ref__doc"><p>A generator with the key <code>k0</code>, <code>k1</code> and a zero counter.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-threefry-threefry4x64" data-item="moonbitstack/moonrand/threefry::Threefry4x64">
-      <header class="ref__head">
-        <h3><code>Threefry4x64</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Threefry4x64</span></code></div>
-      <div class="ref__doc"><p>Threefry4x64: four 64-bit counter words, two 64-bit key words, twenty rounds.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-threefry-threefry4x64-advance" data-item="moonbitstack/moonrand/threefry::Threefry4x64::advance">
         <div class="ref__sig"><code><span class="nw">advance(self : Threefry4x64</span><wbr>, <span class="nw">n : UInt64) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Skip <code>n</code> 64-bit draws by stepping the counter.</p></div>
@@ -2380,24 +1943,16 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_key(k0 : UInt64</span><wbr>, <span class="nw">k1 : UInt64) -&gt; Threefry4x64</span></code></div>
         <div class="ref__doc"><p>A generator with the key <code>k0</code>, <code>k1</code> and a zero counter.</p></div>
       </div>
-      </div>
-    </article>
+    </div>
   </section>
   <section class="ref__pkg" id="pkg-well">
     <header class="ref__pkgh">
       <p class="kicker">23 / WELL</p>
-      <h2><code>moonbitstack/moonrand/well</code><small>16 items</small></h2>
+      <h2><code>moonbitstack/moonrand/well</code><small>14 items</small></h2>
       <p class="ref__intro">Well-equidistributed long-period registers, 512 and 1024 bits.</p>
     </header>
-    <p class="ref__label">types</p>
-    <article class="ref__type" id="i-well-well1024" data-item="moonbitstack/moonrand/well::Well1024">
-      <header class="ref__head">
-        <h3><code>Well1024</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Well1024</span></code></div>
-      <div class="ref__doc"><p>WELL1024a: thirty-two 32-bit words, period 2^1024-1, the same construction as WELL512a with a longer ring. The tempering mask differs per instance and is the one the WELL reference gives for 1024a.</p></div>
-      <div class="ref__methods">
+    <p class="ref__label">functions</p>
+    <div class="ref__list">
       <div class="ref__item" id="i-well-well1024-fill" data-item="moonbitstack/moonrand/well::Well1024::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -2426,16 +1981,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
         <div class="ref__doc"><p>How many bytes a seed is.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-well-well512" data-item="moonbitstack/moonrand/well::Well512">
-      <header class="ref__head">
-        <h3><code>Well512</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Well512</span></code></div>
-      <div class="ref__doc"><p>WELL512a: sixteen 32-bit words and an index, period 2^512-1. The recursion is the reference <code>WELLRNG512a</code>, down to the mask on the temepering shift.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-well-well512-fill" data-item="moonbitstack/moonrand/well::Well512::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -2464,24 +2009,16 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
         <div class="ref__doc"><p>How many bytes a seed is.</p></div>
       </div>
-      </div>
-    </article>
+    </div>
   </section>
   <section class="ref__pkg" id="pkg-xorshift">
     <header class="ref__pkgh">
       <p class="kicker">24 / xorshift</p>
-      <h2><code>moonbitstack/moonrand/xorshift</code><small>40 items</small></h2>
+      <h2><code>moonbitstack/moonrand/xorshift</code><small>35 items</small></h2>
       <p class="ref__intro">Marsaglia&#x27;s shifts, from 32 bits of state to XORWOW.</p>
     </header>
-    <p class="ref__label">types</p>
-    <article class="ref__type" id="i-xorshift-xorshift128" data-item="moonbitstack/moonrand/xorshift::Xorshift128">
-      <header class="ref__head">
-        <h3><code>Xorshift128</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Xorshift128</span></code></div>
-      <div class="ref__doc"><p>Xorshift128: the four-word form of the 2003 paper.</p></div>
-      <div class="ref__methods">
+    <p class="ref__label">functions</p>
+    <div class="ref__list">
       <div class="ref__item" id="i-xorshift-xorshift128-fill" data-item="moonbitstack/moonrand/xorshift::Xorshift128::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -2510,16 +2047,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
         <div class="ref__doc"><p>How many bytes a seed is.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-xorshift-xorshift128plus" data-item="moonbitstack/moonrand/xorshift::Xorshift128Plus">
-      <header class="ref__head">
-        <h3><code>Xorshift128Plus</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Xorshift128Plus</span></code></div>
-      <div class="ref__doc"><p>Xorshift128Plus: two 64-bit words, their sum as the output.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-xorshift-xorshift128plus-fill" data-item="moonbitstack/moonrand/xorshift::Xorshift128Plus::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -2548,16 +2075,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_state(s0 : UInt64</span><wbr>, <span class="nw">s1 : UInt64) -&gt; Xorshift128Plus</span></code></div>
         <div class="ref__doc"><p>A generator over the two state words, which must not both be zero.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-xorshift-xorshift32" data-item="moonbitstack/moonrand/xorshift::Xorshift32">
-      <header class="ref__head">
-        <h3><code>Xorshift32</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Xorshift32</span></code></div>
-      <div class="ref__doc"><p>Marsaglia&#x27;s xorshift generators: the 2003 paper&#x27;s 32-, 64- and 128-bit forms, the 128-bit sum, and XORWOW.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-xorshift-xorshift32-fill" data-item="moonbitstack/moonrand/xorshift::Xorshift32::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -2586,16 +2103,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_state(state : UInt32) -&gt; Xorshift32</span></code></div>
         <div class="ref__doc"><p>A generator over <code>state</code>, which must not be zero.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-xorshift-xorshift64" data-item="moonbitstack/moonrand/xorshift::Xorshift64">
-      <header class="ref__head">
-        <h3><code>Xorshift64</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Xorshift64</span></code></div>
-      <div class="ref__doc"><p>A generator.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-xorshift-xorshift64-fill" data-item="moonbitstack/moonrand/xorshift::Xorshift64::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -2624,16 +2131,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">with_state(state : UInt64) -&gt; Xorshift64</span></code></div>
         <div class="ref__doc"><p>A generator over <code>state</code>, which must not be zero.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-xorshift-xorwow" data-item="moonbitstack/moonrand/xorshift::Xorwow">
-      <header class="ref__head">
-        <h3><code>Xorwow</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Xorwow</span></code></div>
-      <div class="ref__doc"><p>Xorwow: xorshift128 with a Weyl increment added to the output, Marsaglia&#x27;s contribution to the Curand library.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-xorshift-xorwow-fill" data-item="moonbitstack/moonrand/xorshift::Xorwow::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -2662,24 +2159,16 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
         <div class="ref__doc"><p>How many bytes a seed is.</p></div>
       </div>
-      </div>
-    </article>
+    </div>
   </section>
   <section class="ref__pkg" id="pkg-xoshiro">
     <header class="ref__pkgh">
       <p class="kicker">25 / xoshiro</p>
-      <h2><code>moonbitstack/moonrand/xoshiro</code><small>90 items</small></h2>
+      <h2><code>moonbitstack/moonrand/xoshiro</code><small>81 items</small></h2>
       <p class="ref__intro">Vigna&#x27;s shift-register family, 128 and 256 and 512 bits of state.</p>
     </header>
-    <p class="ref__label">types</p>
-    <article class="ref__type" id="i-xoshiro-xoroshiro128p" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro128p">
-      <header class="ref__head">
-        <h3><code>Xoroshiro128p</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Xoroshiro128p</span></code></div>
-      <div class="ref__doc"><p>xoroshiro128+: two words of state, an addition as the output; small and fast, and the weakest of the family in the low bits.</p></div>
-      <div class="ref__methods">
+    <p class="ref__label">functions</p>
+    <div class="ref__list">
       <div class="ref__item" id="i-xoshiro-xoroshiro128p-fill" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro128p::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -2716,16 +2205,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
         <div class="ref__doc"><p>How many bytes a seed is.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-xoshiro-xoroshiro128pp" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro128pp">
-      <header class="ref__head">
-        <h3><code>Xoroshiro128pp</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Xoroshiro128pp</span></code></div>
-      <div class="ref__doc"><p>xoroshiro128++: two words of state, a rotated sum as the output.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-xoshiro-xoroshiro128pp-fill" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro128pp::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -2762,16 +2241,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
         <div class="ref__doc"><p>How many bytes a seed is.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-xoshiro-xoroshiro128ss" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro128ss">
-      <header class="ref__head">
-        <h3><code>Xoroshiro128ss</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Xoroshiro128ss</span></code></div>
-      <div class="ref__doc"><p>xoroshiro128\*\*: two words of state, a scrambled product as the output.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-xoshiro-xoroshiro128ss-fill" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro128ss::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -2808,16 +2277,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
         <div class="ref__doc"><p>How many bytes a seed is.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-xoshiro-xoshiro256p" data-item="moonbitstack/moonrand/xoshiro::Xoshiro256p">
-      <header class="ref__head">
-        <h3><code>Xoshiro256p</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Xoshiro256p</span></code></div>
-      <div class="ref__doc"><p>xoshiro256+: a 256-bit state and an addition as the output; the fastest of the three when all that is wanted is a fraction from the high bits.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-xoshiro-xoshiro256p-fill" data-item="moonbitstack/moonrand/xoshiro::Xoshiro256p::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -2854,16 +2313,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
         <div class="ref__doc"><p>How many bytes a seed is.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-xoshiro-xoshiro256pp" data-item="moonbitstack/moonrand/xoshiro::Xoshiro256pp">
-      <header class="ref__head">
-        <h3><code>Xoshiro256pp</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Xoshiro256pp</span></code></div>
-      <div class="ref__doc"><p>xoshiro256++: a 256-bit state and a rotated sum as the output.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-xoshiro-xoshiro256pp-fill" data-item="moonbitstack/moonrand/xoshiro::Xoshiro256pp::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -2900,16 +2349,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
         <div class="ref__doc"><p>How many bytes a seed is.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-xoshiro-xoshiro256ss" data-item="moonbitstack/moonrand/xoshiro::Xoshiro256ss">
-      <header class="ref__head">
-        <h3><code>Xoshiro256ss</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Xoshiro256ss</span></code></div>
-      <div class="ref__doc"><p>xoshiro256\*\*: a 256-bit state and a scrambled product as the output.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-xoshiro-xoshiro256ss-fill" data-item="moonbitstack/moonrand/xoshiro::Xoshiro256ss::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -2946,16 +2385,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
         <div class="ref__doc"><p>How many bytes a seed is.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-xoshiro-xoshiro512p" data-item="moonbitstack/moonrand/xoshiro::Xoshiro512p">
-      <header class="ref__head">
-        <h3><code>Xoshiro512p</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Xoshiro512p</span></code></div>
-      <div class="ref__doc"><p>xoshiro512+: a 512-bit state and an addition as the output.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-xoshiro-xoshiro512p-fill" data-item="moonbitstack/moonrand/xoshiro::Xoshiro512p::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -2992,16 +2421,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
         <div class="ref__doc"><p>How many bytes a seed is.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-xoshiro-xoshiro512pp" data-item="moonbitstack/moonrand/xoshiro::Xoshiro512pp">
-      <header class="ref__head">
-        <h3><code>Xoshiro512pp</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Xoshiro512pp</span></code></div>
-      <div class="ref__doc"><p>xoshiro512++: a 512-bit state and a rotated sum as the output.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-xoshiro-xoshiro512pp-fill" data-item="moonbitstack/moonrand/xoshiro::Xoshiro512pp::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -3038,16 +2457,6 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
         <div class="ref__doc"><p>How many bytes a seed is.</p></div>
       </div>
-      </div>
-    </article>
-    <article class="ref__type" id="i-xoshiro-xoshiro512ss" data-item="moonbitstack/moonrand/xoshiro::Xoshiro512ss">
-      <header class="ref__head">
-        <h3><code>Xoshiro512ss</code></h3>
-        <span class="ref__implements">Rng, Seeded</span>
-      </header>
-      <div class="ref__sig"><code><span class="nw">pub struct Xoshiro512ss</span></code></div>
-      <div class="ref__doc"><p>xoshiro512\*\*: a 512-bit state and a scrambled product as the output.</p></div>
-      <div class="ref__methods">
       <div class="ref__item" id="i-xoshiro-xoshiro512ss-fill" data-item="moonbitstack/moonrand/xoshiro::Xoshiro512ss::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -3084,8 +2493,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
         <div class="ref__doc"><p>How many bytes a seed is.</p></div>
       </div>
-      </div>
-    </article>
+    </div>
   </section>
     </div>
 <!-- api:end -->

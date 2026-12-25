@@ -6,8 +6,8 @@ const PCG32_MULT : UInt64 = 6364136223846793005UL
 ///|
 /// PCG32: a 64-bit LCG, 32 bits of permuted output. The increment names the
 /// stream; two generators with different increments never meet.
-pub struct Pcg32 {
-  priv s : FixedArray[UInt64]
+struct Pcg32 {
+  s : FixedArray[UInt64]
 }
 
 ///|
@@ -128,8 +128,8 @@ fn pcg64_step(w : FixedArray[UInt64]) -> Unit {
 ///|
 /// PCG64: a 128-bit LCG with the XSL-RR output, the permutation NumPy's default
 /// generator uses.
-pub struct Pcg64 {
-  priv s : FixedArray[UInt64]
+struct Pcg64 {
+  s : FixedArray[UInt64]
 }
 
 ///|
@@ -223,8 +223,8 @@ const DXSM_MULT : UInt64 = 0xDA942042E4DD58B5UL
 
 ///|
 /// PCG64-DXSM: a 128-bit LCG with the double-xorshift-multiply output.
-pub struct Pcg64Dxsm {
-  priv s : FixedArray[UInt64]
+struct Pcg64Dxsm {
+  s : FixedArray[UInt64]
 }
 
 ///|

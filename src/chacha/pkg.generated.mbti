@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonrand/chacha"
 
 import {
@@ -10,9 +10,7 @@ import {
 // Errors
 
 // Types and methods
-pub struct ChaCha12 {
-  // private fields
-}
+type ChaCha12
 pub fn ChaCha12::advance(Self, UInt64) -> Unit
 pub fn ChaCha12::fill(Self, FixedArray[Byte]) -> Unit
 pub fn ChaCha12::from_seed(BytesView) -> Self
@@ -25,9 +23,7 @@ pub impl @contract.Rng for ChaCha12
 pub impl @contract.Secure for ChaCha12
 pub impl @contract.Seeded for ChaCha12
 
-pub struct ChaCha20 {
-  // private fields
-}
+type ChaCha20
 pub fn ChaCha20::advance(Self, UInt64) -> Unit
 pub fn ChaCha20::fill(Self, FixedArray[Byte]) -> Unit
 pub fn ChaCha20::from_seed(BytesView) -> Self
@@ -40,9 +36,7 @@ pub impl @contract.Rng for ChaCha20
 pub impl @contract.Secure for ChaCha20
 pub impl @contract.Seeded for ChaCha20
 
-pub struct ChaCha8 {
-  // private fields
-}
+type ChaCha8
 pub fn ChaCha8::advance(Self, UInt64) -> Unit
 pub fn ChaCha8::fill(Self, FixedArray[Byte]) -> Unit
 pub fn ChaCha8::from_seed(BytesView) -> Self

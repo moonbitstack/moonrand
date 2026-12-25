@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonrand/chaos"
 
 import {
@@ -10,9 +10,7 @@ import {
 // Errors
 
 // Types and methods
-pub struct Chebyshev {
-  // private fields
-}
+type Chebyshev
 pub fn Chebyshev::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Chebyshev::from_seed(BytesView) -> Self
 pub fn Chebyshev::new(BytesView) -> Self
@@ -23,9 +21,7 @@ pub fn Chebyshev::with_params(Double, Double) -> Self
 pub impl @contract.Rng for Chebyshev
 pub impl @contract.Seeded for Chebyshev
 
-pub struct Logistic {
-  // private fields
-}
+type Logistic
 pub fn Logistic::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Logistic::from_seed(BytesView) -> Self
 pub fn Logistic::new(BytesView) -> Self
@@ -36,9 +32,7 @@ pub fn Logistic::with_params(Double, Double) -> Self
 pub impl @contract.Rng for Logistic
 pub impl @contract.Seeded for Logistic
 
-pub struct Sine {
-  // private fields
-}
+type Sine
 pub fn Sine::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Sine::from_seed(BytesView) -> Self
 pub fn Sine::new(BytesView) -> Self
@@ -49,9 +43,7 @@ pub fn Sine::with_state(Double) -> Self
 pub impl @contract.Rng for Sine
 pub impl @contract.Seeded for Sine
 
-pub struct Tent {
-  // private fields
-}
+type Tent
 pub fn Tent::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Tent::from_seed(BytesView) -> Self
 pub fn Tent::new(BytesView) -> Self

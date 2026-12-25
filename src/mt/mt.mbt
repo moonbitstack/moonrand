@@ -2,9 +2,9 @@
 /// MT19937: the 32-bit Mersenne Twister, period 2^19937-1, 624 words of state
 /// and an index into them. The seeding, the twist and the tempering are the
 /// reference `init_genrand`, `init_by_array` and `genrand_int32`.
-pub struct MT19937 {
-  priv s : FixedArray[UInt32]
-  priv i : FixedArray[Int32]
+struct MT19937 {
+  s : FixedArray[UInt32]
+  i : FixedArray[Int32]
 }
 
 ///|
@@ -130,9 +130,9 @@ pub impl @contract.Seeded for MT19937 with fn seed_size() -> Int32 {
 
 ///|
 /// MT19937-64: the 64-bit Mersenne Twister, period 2^19937-1, 312 words.
-pub struct MT19937_64 {
-  priv s : FixedArray[UInt64]
-  priv i : FixedArray[Int32]
+struct MT19937_64 {
+  s : FixedArray[UInt64]
+  i : FixedArray[Int32]
 }
 
 ///|

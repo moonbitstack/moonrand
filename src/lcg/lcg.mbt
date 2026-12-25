@@ -2,8 +2,8 @@
 /// Congruential generators, linear and polynomial, plus the inversive one:
 /// the oldest family, kept because their periods and their faults are both
 /// exactly known.
-pub struct Lcg64 {
-  priv s : FixedArray[UInt64]
+struct Lcg64 {
+  s : FixedArray[UInt64]
 }
 
 ///|
@@ -54,8 +54,8 @@ pub impl @contract.Seeded for Lcg64 with fn seed_size() -> Int32 {
 ///|
 /// Lcg48: the 48-bit generator behind `drand48`, x := 0x5DEECE66D x + 0xB
 /// modulo 2^48.
-pub struct Lcg48 {
-  priv s : FixedArray[UInt64]
+struct Lcg48 {
+  s : FixedArray[UInt64]
 }
 
 ///|
@@ -100,8 +100,8 @@ pub impl @contract.Seeded for Lcg48 with fn seed_size() -> Int32 {
 ///|
 /// MinStd: the minimal standard generator, x := 16807 x modulo 2^31-1, the
 /// multiplicative one Park and Miller recommended.
-pub struct MinStd {
-  priv s : FixedArray[UInt64]
+struct MinStd {
+  s : FixedArray[UInt64]
 }
 
 ///|
@@ -138,8 +138,8 @@ pub impl @contract.Seeded for MinStd with fn seed_size() -> Int32 {
 /// Qcg64: a quadratic congruential generator, x := a x^2 + c modulo 2^64. The
 /// state is rotated by half a word before it leaves, because the low bits of a
 /// polynomial recurrence are the weak ones.
-pub struct Qcg64 {
-  priv s : FixedArray[UInt64]
+struct Qcg64 {
+  s : FixedArray[UInt64]
 }
 
 ///|
@@ -179,8 +179,8 @@ pub impl @contract.Seeded for Qcg64 with fn seed_size() -> Int32 {
 ///|
 /// Ccg64: a cubic congruential generator, x := a x^3 + b x^2 + c modulo 2^64,
 /// rotated by half a word as it leaves.
-pub struct Ccg64 {
-  priv s : FixedArray[UInt64]
+struct Ccg64 {
+  s : FixedArray[UInt64]
 }
 
 ///|
@@ -254,8 +254,8 @@ fn icg_inverse(x : Int64) -> Int64 {
 /// Icg32: an inversive congruential generator, x := a x^-1 + c modulo the
 /// prime 2^32-5. Unlike every other generator here the map is not linear, so
 /// the low bits are as good as the high ones.
-pub struct Icg32 {
-  priv s : FixedArray[UInt64]
+struct Icg32 {
+  s : FixedArray[UInt64]
 }
 
 ///|

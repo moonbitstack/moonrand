@@ -2,8 +2,8 @@
 /// SFC64: three words of state and a counter, mixed by addition and shifts.
 /// The counter makes the period at least 2^64 whatever the state; the shift
 /// constants are the author's.
-pub struct Sfc64 {
-  priv s : FixedArray[UInt64]
+struct Sfc64 {
+  s : FixedArray[UInt64]
 }
 
 ///|

@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonrand/xorshift"
 
 import {
@@ -10,9 +10,7 @@ import {
 // Errors
 
 // Types and methods
-pub struct Xorshift128 {
-  // private fields
-}
+type Xorshift128
 pub fn Xorshift128::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Xorshift128::from_seed(BytesView) -> Self
 pub fn Xorshift128::from_state(FixedArray[UInt32]) -> Self
@@ -23,9 +21,7 @@ pub fn Xorshift128::seed_size() -> Int32
 pub impl @contract.Rng for Xorshift128
 pub impl @contract.Seeded for Xorshift128
 
-pub struct Xorshift128Plus {
-  // private fields
-}
+type Xorshift128Plus
 pub fn Xorshift128Plus::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Xorshift128Plus::from_seed(BytesView) -> Self
 pub fn Xorshift128Plus::new(BytesView) -> Self
@@ -36,9 +32,7 @@ pub fn Xorshift128Plus::with_state(UInt64, UInt64) -> Self
 pub impl @contract.Rng for Xorshift128Plus
 pub impl @contract.Seeded for Xorshift128Plus
 
-pub struct Xorshift32 {
-  // private fields
-}
+type Xorshift32
 pub fn Xorshift32::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Xorshift32::from_seed(BytesView) -> Self
 pub fn Xorshift32::new(BytesView) -> Self
@@ -49,9 +43,7 @@ pub fn Xorshift32::with_state(UInt32) -> Self
 pub impl @contract.Rng for Xorshift32
 pub impl @contract.Seeded for Xorshift32
 
-pub struct Xorshift64 {
-  // private fields
-}
+type Xorshift64
 pub fn Xorshift64::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Xorshift64::from_seed(BytesView) -> Self
 pub fn Xorshift64::new(BytesView) -> Self
@@ -62,9 +54,7 @@ pub fn Xorshift64::with_state(UInt64) -> Self
 pub impl @contract.Rng for Xorshift64
 pub impl @contract.Seeded for Xorshift64
 
-pub struct Xorwow {
-  // private fields
-}
+type Xorwow
 pub fn Xorwow::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Xorwow::from_seed(BytesView) -> Self
 pub fn Xorwow::from_state(FixedArray[UInt32]) -> Self

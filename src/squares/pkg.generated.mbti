@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonrand/squares"
 
 import {
@@ -10,9 +10,7 @@ import {
 // Errors
 
 // Types and methods
-pub struct Squares {
-  // private fields
-}
+type Squares
 pub fn Squares::advance(Self, UInt64) -> Unit
 pub fn Squares::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Squares::from_seed(BytesView) -> Self

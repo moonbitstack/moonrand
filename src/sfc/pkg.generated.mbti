@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonrand/sfc"
 
 import {
@@ -10,9 +10,7 @@ import {
 // Errors
 
 // Types and methods
-pub struct Sfc64 {
-  // private fields
-}
+type Sfc64
 pub fn Sfc64::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Sfc64::from_seed(BytesView) -> Self
 pub fn Sfc64::new(BytesView) -> Self

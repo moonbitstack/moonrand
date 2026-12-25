@@ -10,9 +10,9 @@
 /// the tests replay what `scripts/gen_vectors.go` produces from the same
 /// definition. It is not claimed to match the author's own constants word for
 /// word.
-pub struct Squares {
-  priv key : FixedArray[UInt64]
-  priv ctr : FixedArray[UInt64]
+struct Squares {
+  key : FixedArray[UInt64]
+  ctr : FixedArray[UInt64]
 }
 
 ///|

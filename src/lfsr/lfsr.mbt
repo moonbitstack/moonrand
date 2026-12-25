@@ -7,8 +7,8 @@
 ///|
 /// Lfsr64: a Galois register over the maximal-period polynomial
 /// x^64 + x^63 + x^61 + x^60.
-pub struct Lfsr64 {
-  priv s : FixedArray[UInt64]
+struct Lfsr64 {
+  s : FixedArray[UInt64]
 }
 
 ///|
@@ -49,9 +49,9 @@ pub impl @contract.Seeded for Lfsr64 with fn seed_size() -> Int32 {
 ///|
 /// Gfsr: a generalized feedback shift register of 250 words, each new word the
 /// xor of itself and the word 103 places back — Lewis and Payne's parameters.
-pub struct Gfsr {
-  priv s : FixedArray[UInt32]
-  priv i : FixedArray[Int32]
+struct Gfsr {
+  s : FixedArray[UInt32]
+  i : FixedArray[Int32]
 }
 
 ///|
@@ -107,8 +107,8 @@ pub impl @contract.Seeded for Gfsr with fn seed_size() -> Int32 {
 ///|
 /// Taus88: three Tausworthe registers combined by xor, L'Ecuyer's 1996
 /// generator; the periods multiply out to about 2^88.
-pub struct Taus88 {
-  priv s : FixedArray[UInt32]
+struct Taus88 {
+  s : FixedArray[UInt32]
 }
 
 ///|
@@ -175,8 +175,8 @@ pub impl @contract.Seeded for Taus88 with fn seed_size() -> Int32 {
 
 ///|
 /// Lfsr113: four combined linear feedback registers, period near 2^113.
-pub struct Lfsr113 {
-  priv s : FixedArray[UInt32]
+struct Lfsr113 {
+  s : FixedArray[UInt32]
 }
 
 ///|
@@ -259,8 +259,8 @@ pub impl @contract.Seeded for Lfsr113 with fn seed_size() -> Int32 {
 /// Lfsr258: five combined linear feedback registers over 64-bit words, period
 /// near 2^258. The shifts and masks are L'Ecuyer's; each component keeps its low
 /// bits clear so that its recurrence has the stated period.
-pub struct Lfsr258 {
-  priv s : FixedArray[UInt64]
+struct Lfsr258 {
+  s : FixedArray[UInt64]
 }
 
 ///|

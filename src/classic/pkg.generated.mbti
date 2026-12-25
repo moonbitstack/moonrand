@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonrand/classic"
 
 import {
@@ -10,9 +10,7 @@ import {
 // Errors
 
 // Types and methods
-pub struct Bbs {
-  // private fields
-}
+type Bbs
 pub fn Bbs::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Bbs::from_seed(BytesView) -> Self
 pub fn Bbs::new(BytesView) -> Self
@@ -23,9 +21,7 @@ pub fn Bbs::with_params(UInt64, UInt64) -> Self
 pub impl @contract.Rng for Bbs
 pub impl @contract.Seeded for Bbs
 
-pub struct CollatzWeyl {
-  // private fields
-}
+type CollatzWeyl
 pub fn CollatzWeyl::fill(Self, FixedArray[Byte]) -> Unit
 pub fn CollatzWeyl::from_seed(BytesView) -> Self
 pub fn CollatzWeyl::new(BytesView) -> Self
@@ -36,9 +32,7 @@ pub fn CollatzWeyl::with_state(UInt64) -> Self
 pub impl @contract.Rng for CollatzWeyl
 pub impl @contract.Seeded for CollatzWeyl
 
-pub struct MiddleProduct {
-  // private fields
-}
+type MiddleProduct
 pub fn MiddleProduct::fill(Self, FixedArray[Byte]) -> Unit
 pub fn MiddleProduct::from_seed(BytesView) -> Self
 pub fn MiddleProduct::new(BytesView) -> Self
@@ -49,9 +43,7 @@ pub fn MiddleProduct::with_params(UInt64, UInt64) -> Self
 pub impl @contract.Rng for MiddleProduct
 pub impl @contract.Seeded for MiddleProduct
 
-pub struct MiddleSquare {
-  // private fields
-}
+type MiddleSquare
 pub fn MiddleSquare::fill(Self, FixedArray[Byte]) -> Unit
 pub fn MiddleSquare::from_seed(BytesView) -> Self
 pub fn MiddleSquare::new(BytesView) -> Self
@@ -62,9 +54,7 @@ pub fn MiddleSquare::with_state(UInt64) -> Self
 pub impl @contract.Rng for MiddleSquare
 pub impl @contract.Seeded for MiddleSquare
 
-pub struct MiddleSquareWeyl {
-  // private fields
-}
+type MiddleSquareWeyl
 pub fn MiddleSquareWeyl::fill(Self, FixedArray[Byte]) -> Unit
 pub fn MiddleSquareWeyl::from_seed(BytesView) -> Self
 pub fn MiddleSquareWeyl::new(BytesView) -> Self

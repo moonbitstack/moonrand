@@ -6,9 +6,9 @@
 ///|
 /// AdditiveCongruential: x(n) = x(n-55) + x(n-24) modulo 2^32, the lagged
 /// Fibonacci generator of the numerical recipes.
-pub struct AdditiveCongruential {
-  priv s : FixedArray[UInt32]
-  priv i : FixedArray[Int32]
+struct AdditiveCongruential {
+  s : FixedArray[UInt32]
+  i : FixedArray[Int32]
 }
 
 ///|
@@ -70,9 +70,9 @@ pub impl @contract.Seeded for AdditiveCongruential with fn seed_size() -> Int32 
 ///|
 /// LaggedFibonacci: the same recurrence with lags 607 and 273, for a period
 /// that does not fit in a demo.
-pub struct LaggedFibonacci {
-  priv s : FixedArray[UInt32]
-  priv i : FixedArray[Int32]
+struct LaggedFibonacci {
+  s : FixedArray[UInt32]
+  i : FixedArray[Int32]
 }
 
 ///|
@@ -133,10 +133,10 @@ pub impl @contract.Seeded for LaggedFibonacci with fn seed_size() -> Int32 {
 ///|
 /// AddWithCarry: Marsaglia's add-with-carry over 55 words, the carry kept
 /// across draws so that the recurrence is not linear modulo 2^32.
-pub struct AddWithCarry {
-  priv s : FixedArray[UInt32]
-  priv i : FixedArray[Int32]
-  priv carry : FixedArray[UInt32]
+struct AddWithCarry {
+  s : FixedArray[UInt32]
+  i : FixedArray[Int32]
+  carry : FixedArray[UInt32]
 }
 
 ///|
@@ -190,10 +190,10 @@ pub impl @contract.Seeded for AddWithCarry with fn seed_size() -> Int32 {
 ///|
 /// SubtractWithBorrow: the same shape with a borrow, over 55 words. The borrow
 /// is what makes the state more than the sum of its words.
-pub struct SubtractWithBorrow {
-  priv s : FixedArray[UInt32]
-  priv i : FixedArray[Int32]
-  priv borrow : FixedArray[UInt32]
+struct SubtractWithBorrow {
+  s : FixedArray[UInt32]
+  i : FixedArray[Int32]
+  borrow : FixedArray[UInt32]
 }
 
 ///|
@@ -277,10 +277,10 @@ fn ranlux_fill(seed : BytesView, n : Int32, bits : Int32) -> FixedArray[UInt64] 
 /// Ranlux24: subtract-with-borrow over 24-bit words, 24 of them with a lag of
 /// ten, and all but one in 223 of each block thrown away. The discard is what
 /// turns a weak linear recurrence into something that passes the tests.
-pub struct Ranlux24 {
-  priv s : FixedArray[UInt32]
-  priv i : FixedArray[Int32]
-  priv carry : FixedArray[UInt32]
+struct Ranlux24 {
+  s : FixedArray[UInt32]
+  i : FixedArray[Int32]
+  carry : FixedArray[UInt32]
 }
 
 ///|
@@ -346,10 +346,10 @@ pub impl @contract.Seeded for Ranlux24 with fn seed_size() -> Int32 {
 ///|
 /// Ranlux48: the same generator over 48-bit words, twelve of them with a lag of
 /// five, discarding 389 of every 390.
-pub struct Ranlux48 {
-  priv s : FixedArray[UInt64]
-  priv i : FixedArray[Int32]
-  priv carry : FixedArray[UInt64]
+struct Ranlux48 {
+  s : FixedArray[UInt64]
+  i : FixedArray[Int32]
+  carry : FixedArray[UInt64]
 }
 
 ///|

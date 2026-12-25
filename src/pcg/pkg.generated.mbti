@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonrand/pcg"
 
 import {
@@ -10,9 +10,7 @@ import {
 // Errors
 
 // Types and methods
-pub struct Pcg32 {
-  // private fields
-}
+type Pcg32
 pub fn Pcg32::advance(Self, UInt64) -> Unit
 pub fn Pcg32::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Pcg32::from_seed(BytesView) -> Self
@@ -25,9 +23,7 @@ pub fn Pcg32::with_stream(UInt64, UInt64) -> Self
 pub impl @contract.Rng for Pcg32
 pub impl @contract.Seeded for Pcg32
 
-pub struct Pcg64 {
-  // private fields
-}
+type Pcg64
 pub fn Pcg64::advance(Self, UInt64) -> Unit
 pub fn Pcg64::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Pcg64::from_seed(BytesView) -> Self
@@ -39,9 +35,7 @@ pub fn Pcg64::with_state(UInt64, UInt64, UInt64, UInt64) -> Self
 pub impl @contract.Rng for Pcg64
 pub impl @contract.Seeded for Pcg64
 
-pub struct Pcg64Dxsm {
-  // private fields
-}
+type Pcg64Dxsm
 pub fn Pcg64Dxsm::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Pcg64Dxsm::from_seed(BytesView) -> Self
 pub fn Pcg64Dxsm::new(BytesView) -> Self

@@ -1,8 +1,8 @@
 ///|
 /// Marsaglia's xorshift generators: the 2003 paper's 32-, 64- and 128-bit
 /// forms, the 128-bit sum, and XORWOW.
-pub struct Xorshift32 {
-  priv s : FixedArray[UInt32]
+struct Xorshift32 {
+  s : FixedArray[UInt32]
 }
 
 ///|
@@ -44,8 +44,8 @@ pub impl @contract.Seeded for Xorshift32 with fn seed_size() -> Int32 {
 }
 
 ///|
-pub struct Xorshift64 {
-  priv s : FixedArray[UInt64]
+struct Xorshift64 {
+  s : FixedArray[UInt64]
 }
 
 ///|
@@ -83,8 +83,8 @@ pub impl @contract.Seeded for Xorshift64 with fn seed_size() -> Int32 {
 
 ///|
 /// Xorshift128: the four-word form of the 2003 paper.
-pub struct Xorshift128 {
-  priv s : FixedArray[UInt32]
+struct Xorshift128 {
+  s : FixedArray[UInt32]
 }
 
 ///|
@@ -135,8 +135,8 @@ pub impl @contract.Seeded for Xorshift128 with fn seed_size() -> Int32 {
 
 ///|
 /// Xorshift128Plus: two 64-bit words, their sum as the output.
-pub struct Xorshift128Plus {
-  priv s : FixedArray[UInt64]
+struct Xorshift128Plus {
+  s : FixedArray[UInt64]
 }
 
 ///|
@@ -177,9 +177,9 @@ pub impl @contract.Seeded for Xorshift128Plus with fn seed_size() -> Int32 {
 ///|
 /// Xorwow: xorshift128 with a Weyl increment added to the output, Marsaglia's
 /// contribution to the Curand library.
-pub struct Xorwow {
-  priv s : FixedArray[UInt32]
-  priv d : FixedArray[UInt32]
+struct Xorwow {
+  s : FixedArray[UInt32]
+  d : FixedArray[UInt32]
 }
 
 ///|

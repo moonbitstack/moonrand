@@ -46,8 +46,8 @@ fn xoro_jump(s : FixedArray[UInt64], poly : FixedArray[UInt64]) -> Unit {
 
 ///|
 /// L64X128: a 64-bit LCG over xoroshiro128+.
-pub struct L64X128 {
-  priv s : FixedArray[UInt64]
+struct L64X128 {
+  s : FixedArray[UInt64]
 }
 
 ///|
@@ -101,8 +101,8 @@ pub impl @contract.Seeded for L64X128 with fn seed_size() -> Int32 {
 
 ///|
 /// L64X256: the same LCG over xoshiro256+.
-pub struct L64X256 {
-  priv s : FixedArray[UInt64]
+struct L64X256 {
+  s : FixedArray[UInt64]
 }
 
 ///|

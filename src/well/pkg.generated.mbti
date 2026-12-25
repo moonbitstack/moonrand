@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonrand/well"
 
 import {
@@ -10,9 +10,7 @@ import {
 // Errors
 
 // Types and methods
-pub struct Well1024 {
-  // private fields
-}
+type Well1024
 pub fn Well1024::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Well1024::from_seed(BytesView) -> Self
 pub fn Well1024::from_state(FixedArray[UInt32]) -> Self
@@ -23,9 +21,7 @@ pub fn Well1024::seed_size() -> Int32
 pub impl @contract.Rng for Well1024
 pub impl @contract.Seeded for Well1024
 
-pub struct Well512 {
-  // private fields
-}
+type Well512
 pub fn Well512::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Well512::from_seed(BytesView) -> Self
 pub fn Well512::from_state(FixedArray[UInt32]) -> Self

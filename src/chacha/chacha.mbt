@@ -7,38 +7,38 @@
 ///
 /// State lives in interior-mutable `Array` buffers and a `priv mut` counter, so
 /// `next_u64` advances the generator through a by-value `Self`.
-pub struct ChaCha8 {
-  priv key : Array[UInt32]
-  priv nonce0 : UInt32
-  priv nonce1 : UInt32
-  priv nonce2 : UInt32
-  priv mut ctr : UInt32
-  priv words : Array[UInt32]
-  priv mut pos : Int32
+struct ChaCha8 {
+  key : Array[UInt32]
+  nonce0 : UInt32
+  nonce1 : UInt32
+  nonce2 : UInt32
+  mut ctr : UInt32
+  words : Array[UInt32]
+  mut pos : Int32
 }
 
 ///|
 /// Twelve rounds of ChaCha: the default generator, `StdRng`.
-pub struct ChaCha12 {
-  priv key : Array[UInt32]
-  priv nonce0 : UInt32
-  priv nonce1 : UInt32
-  priv nonce2 : UInt32
-  priv mut ctr : UInt32
-  priv words : Array[UInt32]
-  priv mut pos : Int32
+struct ChaCha12 {
+  key : Array[UInt32]
+  nonce0 : UInt32
+  nonce1 : UInt32
+  nonce2 : UInt32
+  mut ctr : UInt32
+  words : Array[UInt32]
+  mut pos : Int32
 }
 
 ///|
 /// Twenty rounds of ChaCha, the count RFC 8439 specifies.
-pub struct ChaCha20 {
-  priv key : Array[UInt32]
-  priv nonce0 : UInt32
-  priv nonce1 : UInt32
-  priv nonce2 : UInt32
-  priv mut ctr : UInt32
-  priv words : Array[UInt32]
-  priv mut pos : Int32
+struct ChaCha20 {
+  key : Array[UInt32]
+  nonce0 : UInt32
+  nonce1 : UInt32
+  nonce2 : UInt32
+  mut ctr : UInt32
+  words : Array[UInt32]
+  mut pos : Int32
 }
 
 ///|

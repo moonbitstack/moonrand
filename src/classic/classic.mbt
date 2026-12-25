@@ -17,8 +17,8 @@ fn middle32(x : UInt64) -> UInt32 {
 /// Neumann described it. A zero state is absorbing, so a zero seed is moved off
 /// it; even so, the period can collapse, which is why this is here as a
 /// historical entry rather than as a default.
-pub struct MiddleSquare {
-  priv s : FixedArray[UInt64]
+struct MiddleSquare {
+  s : FixedArray[UInt64]
 }
 
 ///|
@@ -57,8 +57,8 @@ pub impl @contract.Seeded for MiddleSquare with fn seed_size() -> Int32 {
 ///|
 /// MiddleProduct: multiply by a fixed constant and keep the middle bits, the
 /// mid-product method of the same era.
-pub struct MiddleProduct {
-  priv s : FixedArray[UInt64]
+struct MiddleProduct {
+  s : FixedArray[UInt64]
 }
 
 ///|
@@ -100,8 +100,8 @@ pub impl @contract.Seeded for MiddleProduct with fn seed_size() -> Int32 {
 ///|
 /// MiddleSquareWeyl: the middle-square word plus a Weyl sequence, which is what
 /// keeps it from collapsing into its own short cycle.
-pub struct MiddleSquareWeyl {
-  priv s : FixedArray[UInt64]
+struct MiddleSquareWeyl {
+  s : FixedArray[UInt64]
 }
 
 ///|
@@ -140,8 +140,8 @@ pub impl @contract.Seeded for MiddleSquareWeyl with fn seed_size() -> Int32 {
 /// mixed with a Weyl sequence. The Collatz map on its own is a conjecture, not a
 /// generator; the Weyl word is what carries the period, and the xor is what
 /// hides the map's structure in the low bits.
-pub struct CollatzWeyl {
-  priv s : FixedArray[UInt64]
+struct CollatzWeyl {
+  s : FixedArray[UInt64]
 }
 
 ///|
@@ -181,8 +181,8 @@ pub impl @contract.Seeded for CollatzWeyl with fn seed_size() -> Int32 {
 /// This one works modulo a 32-bit modulus, so a word square fits in a double
 /// word; the modulus must be a product of two primes congruent to 3 mod 4, or
 /// the period argument does not hold.
-pub struct Bbs {
-  priv s : FixedArray[UInt64]
+struct Bbs {
+  s : FixedArray[UInt64]
 }
 
 ///|

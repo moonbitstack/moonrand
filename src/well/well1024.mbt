@@ -2,9 +2,9 @@
 /// WELL1024a: thirty-two 32-bit words, period 2^1024-1, the same construction
 /// as WELL512a with a longer ring. The tempering mask differs per instance and
 /// is the one the WELL reference gives for 1024a.
-pub struct Well1024 {
-  priv s : FixedArray[UInt32]
-  priv i : FixedArray[Int32]
+struct Well1024 {
+  s : FixedArray[UInt32]
+  i : FixedArray[Int32]
 }
 
 ///|

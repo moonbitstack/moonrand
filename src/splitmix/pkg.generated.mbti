@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonrand/splitmix"
 
 import {
@@ -10,9 +10,7 @@ import {
 // Errors
 
 // Types and methods
-pub struct SplitMix64 {
-  // private fields
-}
+type SplitMix64
 pub fn SplitMix64::advance(Self, UInt64) -> Unit
 pub fn SplitMix64::fill(Self, FixedArray[Byte]) -> Unit
 pub fn SplitMix64::from_seed(BytesView) -> Self

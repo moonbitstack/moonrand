@@ -30,8 +30,8 @@ fn chaos_word(x : Double) -> UInt64 {
 ///|
 /// Logistic: x := r x (1 - x). The parameters that give a full-looking orbit are
 /// r near 4; the map is chaotic there and nowhere else.
-pub struct Logistic {
-  priv s : FixedArray[Double]
+struct Logistic {
+  s : FixedArray[Double]
 }
 
 ///|
@@ -66,8 +66,8 @@ pub impl @contract.Seeded for Logistic with fn seed_size() -> Int32 {
 ///|
 /// Tent: x := mu x when x < 1/2, mu (1 - x) otherwise; mu near 2 is the chaotic
 /// case.
-pub struct Tent {
-  priv s : FixedArray[Double]
+struct Tent {
+  s : FixedArray[Double]
 }
 
 ///|
@@ -103,8 +103,8 @@ pub impl @contract.Seeded for Tent with fn seed_size() -> Int32 {
 
 ///|
 /// Sine: x := sin(pi x), which is chaotic on (0, 1) and never leaves it.
-pub struct Sine {
-  priv s : FixedArray[Double]
+struct Sine {
+  s : FixedArray[Double]
 }
 
 ///|
@@ -138,8 +138,8 @@ pub impl @contract.Seeded for Sine with fn seed_size() -> Int32 {
 
 ///|
 /// Chebyshev: x := cos(n acos(x)), chaotic for n at or above 2.
-pub struct Chebyshev {
-  priv s : FixedArray[Double]
+struct Chebyshev {
+  s : FixedArray[Double]
 }
 
 ///|

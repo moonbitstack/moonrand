@@ -1,9 +1,9 @@
 ///|
 /// WELL512a: sixteen 32-bit words and an index, period 2^512-1. The recursion
 /// is the reference `WELLRNG512a`, down to the mask on the temepering shift.
-pub struct Well512 {
-  priv s : FixedArray[UInt32]
-  priv i : FixedArray[Int32]
+struct Well512 {
+  s : FixedArray[UInt32]
+  i : FixedArray[Int32]
 }
 
 ///|

@@ -72,9 +72,9 @@ fn sfmt_recursion(
 
 ///|
 /// SFMT19937.
-pub struct Sfmt19937 {
-  priv s : FixedArray[UInt32]
-  priv i : FixedArray[Int32]
+struct Sfmt19937 {
+  s : FixedArray[UInt32]
+  i : FixedArray[Int32]
 }
 
 ///|

@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonrand/jsf"
 
 import {
@@ -10,9 +10,7 @@ import {
 // Errors
 
 // Types and methods
-pub struct Jsf64 {
-  // private fields
-}
+type Jsf64
 pub fn Jsf64::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Jsf64::from_seed(BytesView) -> Self
 pub fn Jsf64::new(BytesView) -> Self

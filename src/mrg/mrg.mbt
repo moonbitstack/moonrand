@@ -23,8 +23,8 @@ const A21 : Int64 = 527612L
 const A23N : Int64 = 1370589L
 
 ///|
-pub struct Mrg32k3a {
-  priv s : FixedArray[Int64]
+struct Mrg32k3a {
+  s : FixedArray[Int64]
 }
 
 ///|
