@@ -6,10 +6,26 @@ import {
 }
 
 // Values
+pub fn threefry2x32_block(UInt32, UInt32, UInt32, UInt32) -> (UInt32, UInt32)
 
 // Errors
 
 // Types and methods
+type Threefry2x32
+pub fn Threefry2x32::advance(Self, UInt64) -> Unit
+pub fn Threefry2x32::fill(Self, FixedArray[Byte]) -> Unit
+pub fn Threefry2x32::fold_in(Self, UInt64) -> Self
+pub fn Threefry2x32::from_seed(BytesView) -> Self
+pub fn Threefry2x32::new(BytesView) -> Self
+pub fn Threefry2x32::next_u32(Self) -> UInt32
+pub fn Threefry2x32::next_u64(Self) -> UInt64
+pub fn Threefry2x32::seed_size() -> Int32
+pub fn Threefry2x32::split(Self) -> (Self, Self)
+pub fn Threefry2x32::stream(Self, UInt64) -> Self
+pub fn Threefry2x32::with_key(UInt32, UInt32) -> Self
+pub impl @contract.Rng for Threefry2x32
+pub impl @contract.Seeded for Threefry2x32
+
 type Threefry2x64
 pub fn Threefry2x64::advance(Self, UInt64) -> Unit
 pub fn Threefry2x64::fill(Self, FixedArray[Byte]) -> Unit

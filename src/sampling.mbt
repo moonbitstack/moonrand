@@ -2,31 +2,74 @@
 /// Sampling over any `Rng`: uniform reals, integers, bytes, booleans, and
 /// draws from a collection. Names follow Python's `random` where they overlap,
 /// but the receiver is always the generator `r`.
-fn bit_length(n : Int64) -> Int32 {
-  let mut b = 0
-  let mut v = n
-  while v > 0 {
-    v = v >> 1
-    b = b + 1
+///
+/// Bounded integer sampling uses Lemire's nearly divisionless algorithm
+/// (ACM TOMACS 2019) built on `@bits.mul_wide` so every value in `[0, bound)`
+/// has strictly equal probability without bias.
+
+///|
+/// Unbiased uniform `UInt64` in `[0, bound)` via Lemire's wide multiply.
+#callsite(autofill(loc))
+pub fn[R : @contract.Rng] u64_below(
+  r : R,
+  bound : UInt64,
+  loc~ : SourceLoc,
+) -> UInt64 {
+  if bound == 0UL {
+    abort("u64_below: bound must be positive at \{loc}")
   }
-  b
+  if bound == 1UL {
+    return 0UL
+  }
+  let (lo, hi) = @bits.mul_wide(r.next_u64(), bound)
+  if lo < bound {
+    let thresh = (0UL - bound) % bound
+    let mut l = lo
+    let mut h = hi
+    while l < thresh {
+      let (nl, nh) = @bits.mul_wide(r.next_u64(), bound)
+      l = nl
+      h = nh
+    }
+    h
+  } else {
+    hi
+  }
 }
 
-// One uniform index in `[0, range)`, unbiased by rejection. `range` is 1 or more.
+///|
+/// Unbiased uniform `UInt32` in `[0, bound)` via Lemire's wide multiply.
+#callsite(autofill(loc))
+pub fn[R : @contract.Rng] u32_below(
+  r : R,
+  bound : UInt32,
+  loc~ : SourceLoc,
+) -> UInt32 {
+  if bound == 0U {
+    abort("u32_below: bound must be positive at \{loc}")
+  }
+  if bound == 1U {
+    return 0U
+  }
+  let s = bound.to_uint64()
+  let mut m = r.next_u32().to_uint64() * s
+  let mut l = m & 0xFFFFFFFFUL
+  if l < s {
+    let thresh = (0x100000000UL - s) % s
+    while l < thresh {
+      m = r.next_u32().to_uint64() * s
+      l = m & 0xFFFFFFFFUL
+    }
+  }
+  (m >> 32).to_uint()
+}
 
 ///|
 fn[R : @contract.Rng] uniform_index(r : R, range : Int64) -> Int64 {
-  if range <= 1 {
-    return 0
+  if range <= 1L {
+    return 0L
   }
-  let needed = bit_length(range - 1)
-  let mask : UInt64 = (1UL << needed) - 1UL
-  let range_u = range.reinterpret_as_uint64()
-  let mut x = r.next_u64() & mask
-  while x >= range_u {
-    x = r.next_u64() & mask
-  }
-  x.reinterpret_as_int64()
+  u64_below(r, range.reinterpret_as_uint64()).reinterpret_as_int64()
 }
 
 ///|
@@ -43,9 +86,8 @@ pub fn[R : @contract.Rng] uniform(r : R, a : Double, b : Double) -> Double {
 }
 
 ///|
-/// `true` with probability `p`, and `false` the rest of the time, so that a
-/// thousand calls hand back about `1000p` of them. `p` outside `[0, 1]` is
-/// answered by the nearer end: certainty or impossibility.
+/// `true` with probability `p`, and `false` the rest of the time. `p` outside
+/// `[0, 1]` is clamped to certainty or impossibility.
 pub fn[R : @contract.Rng] bernoulli(r : R, p~ : Double = 0.5) -> Bool {
   if p <= 0.0 {
     return false
@@ -62,24 +104,30 @@ pub fn[R : @contract.Rng] randint(r : R, lo : Int64, hi : Int64) -> Int64 {
   if hi < lo {
     return lo
   }
-  uniform_index(r, hi - lo + 1) + lo
+  let span = hi.reinterpret_as_uint64() - lo.reinterpret_as_uint64()
+  if span == 0xFFFFFFFFFFFFFFFFUL {
+    return r.next_u64().reinterpret_as_int64()
+  }
+  (lo.reinterpret_as_uint64() + u64_below(r, span + 1UL)).reinterpret_as_int64()
 }
 
 ///|
 /// A uniform integer from `range(start, stop, step)`, as Python's `randrange`.
 /// `stop` is required; `start` defaults to 0 and `step` to 1.
+#callsite(autofill(loc))
 pub fn[R : @contract.Rng] randrange(
   r : R,
   stop : Int64,
   start~ : Int64 = 0,
   step? : Int64,
+  loc~ : SourceLoc,
 ) -> Int64 {
   let step = match step {
     Some(s) => s
     None => 1
   }
   if step == 0 {
-    abort("randrange: step is zero")
+    abort("randrange: step is zero at \{loc}")
   }
   let span = stop - start
   let count : Int64 = if step > 0 {
@@ -94,7 +142,7 @@ pub fn[R : @contract.Rng] randrange(
     (-span - step - 1) / -step
   }
   if count <= 0 {
-    abort("randrange: empty range")
+    abort("randrange: empty range at \{loc}")
   }
   start + uniform_index(r, count) * step
 }
@@ -113,8 +161,7 @@ pub fn[R : @contract.Rng] getrandbits(r : R, k : Int32) -> UInt64 {
 }
 
 ///|
-/// `n` bytes from the stream, the way `fill` writes them into an array you
-/// already have. A negative count gives an empty `Bytes`.
+/// `n` bytes from the stream. A negative count gives an empty `Bytes`.
 pub fn[R : @contract.Rng] randbytes(r : R, n : Int32) -> Bytes {
   let out = FixedArray::make(if n < 0 { 0 } else { n }, b'\x00')
   r.fill(out)
@@ -133,11 +180,13 @@ pub fn[R : @contract.Rng, T] choice(r : R, items : ArrayView[T]) -> T? {
 
 ///|
 /// `k` elements with replacement; with `weights` they are drawn proportionally.
+#callsite(autofill(loc))
 pub fn[R : @contract.Rng, T] choices(
   r : R,
   items : ArrayView[T],
   k~ : Int32 = 1,
   weights? : ArrayView[Double],
+  loc~ : SourceLoc,
 ) -> Array[T] {
   let n = items.length()
   let out : Array[T] = []
@@ -154,7 +203,7 @@ pub fn[R : @contract.Rng, T] choices(
       let mut total = 0.0
       for i = 0; i < n; i = i + 1 {
         if w[i] < 0.0 {
-          abort("choices: a weight must not be negative")
+          abort("choices: a weight must not be negative at \{loc}")
         }
         total = total + w[i]
         cum[i] = total
@@ -186,13 +235,14 @@ pub fn[R : @contract.Rng, T] choices(
 
 ///|
 /// `k` distinct elements, by a Fisher-Yates partial shuffle. With `weights`,
-/// each place is filled from what is still left, in proportion to the weight
-/// of each remaining element, so a heavier element tends to come out earlier.
+/// each place is filled in proportion to remaining element weights.
+#callsite(autofill(loc))
 pub fn[R : @contract.Rng, T] sample(
   r : R,
   items : ArrayView[T],
   k : Int32,
   weights? : ArrayView[Double],
+  loc~ : SourceLoc,
 ) -> Array[T] {
   let n = items.length()
   let kk = if k < 0 { 0 } else if k > n { n } else { k }
@@ -210,7 +260,7 @@ pub fn[R : @contract.Rng, T] sample(
       let mut total = 0.0
       for i = 0; i < n; i = i + 1 {
         if w[i] < 0.0 {
-          abort("sample: a weight must not be negative")
+          abort("sample: a weight must not be negative at \{loc}")
         }
         remaining[i] = w[i]
         total = total + w[i]
@@ -262,8 +312,7 @@ pub fn[R : @contract.Rng, T] shuffle(r : R, a : Array[T]) -> Unit {
 }
 
 ///|
-/// `0` to `n - 1` in a random order: the indices of a shuffle, without the
-/// array to shuffle. A negative `n` gives an empty array.
+/// `0` to `n - 1` in a random order. A negative `n` gives an empty array.
 pub fn[R : @contract.Rng] permutation(r : R, n : Int32) -> Array[Int32] {
   let a : Array[Int32] = []
   for i = 0; i < n; i = i + 1 {

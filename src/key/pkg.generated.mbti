@@ -3,6 +3,8 @@ package "moonbitstack/moonrand/key"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "moonbitstack/moonrand/contract",
 }
 
 // Values
@@ -10,17 +12,38 @@ import {
 // Errors
 
 // Types and methods
-#derive(Eq, @debug.Debug)
+#derive(Eq, Hash, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum Backend {
+  Threefry2x32
+  Philox4x32
+  Threefry2x64
+}
+
+#derive(Eq, Hash, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Key {
   k0 : UInt64
   k1 : UInt64
 }
 pub fn Key::fold_in(Self, UInt64) -> Self
 pub fn Key::hash_at(Self, UInt64) -> UInt64
+pub fn Key::hash_at_with(Self, UInt64, Backend) -> UInt64
 pub fn Key::new(UInt64) -> Self
 pub fn Key::split(Self) -> (Self, Self)
 pub fn Key::split_n(Self, Int32) -> Array[Self]
+pub fn Key::to_rng(Self) -> KeyRng
+pub fn Key::to_rng_with(Self, Backend) -> KeyRng
 pub fn Key::uniform_f64(Self, UInt64) -> Double
+pub fn Key::with_backend(UInt64, Backend) -> Self
+
+pub struct KeyRng {
+  key : Key
+  backend : Backend
+  mut ctr : UInt64
+}
+pub fn KeyRng::fill(Self, FixedArray[Byte]) -> Unit
+pub fn KeyRng::next_u32(Self) -> UInt32
+pub fn KeyRng::next_u64(Self) -> UInt64
+pub impl @contract.Rng for KeyRng
 
 // Type aliases
 

@@ -1,6 +1,6 @@
 name = "moonbitstack/moonrand"
 
-version = "0.4.0"
+version = "0.5.0"
 
 readme = "README.md"
 
@@ -52,6 +52,31 @@ keywords = [
   "rand-rs",
   "numpy-random",
   "pcg-random",
+  "ziggurat",
+  "lemire",
+  "alias-table",
+  "fenwick",
+  "reservoir",
+  "feistel",
+  "sobol",
+  "halton",
+  "qmc",
+  "low-discrepancy",
+  "truncated-normal",
+  "zipf",
+  "hypergeometric",
+  "negative-binomial",
+  "multinomial",
+  "unit-sphere",
+  "haar",
+  "quaternion",
+  "prng-key",
+  "splittable",
+  "csprng",
+  "rfc8439",
+  "random123",
+  "jax-random",
+  "scipy-qmc",
 ]
 
 description = "Reproducible pseudo-random generators, unbiased sampling and the common distributions for MoonBit."
@@ -59,5 +84,5 @@ description = "Reproducible pseudo-random generators, unbiased sampling and the 
 source = "src"
 
 import {
-  "moonbitstack/moonseed@0.3.0",
+  "moonbitstack/moonseed@0.4.0",
 }

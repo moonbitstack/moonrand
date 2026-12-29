@@ -3,12 +3,7 @@
 // platform for a seed.
 import {
   "moonbitstack/moonrand/contract",
-}
-
-import {
   "moonbitstack/moonrand/chacha",
-}
-
-import {
+  "moonbitstack/moonrand/bits",
   "moonbitlang/core/math",
 }

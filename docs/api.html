@@ -12,7 +12,7 @@
 <div class="sheet">
 
   <header class="bar">
-    <div><b>moonrand</b> <span class="bar__v"><span id="rev-value">0.4.0</span> · Apache-2.0</span></div>
+    <div><b>moonrand</b> <span class="bar__v"><span id="rev-value">0.5.0</span> · Apache-2.0</span></div>
     <div class="r">
       <a href="https://moonbitstack.github.io/moonseed/">moonseed · entropy</a>
       <a href="index.html">overview</a>
@@ -31,17 +31,17 @@
     <nav class="ref__side" aria-label="packages">
       <p class="ref__sideh">packages</p>
       <ul>
-        <li><a href="#pkg-root"><span>root</span><i>36</i></a></li>
+        <li><a href="#pkg-root"><span>root</span><i>79</i></a></li>
         <li><a href="#pkg-contract"><span>contract</span><i>8</i></a></li>
         <li><a href="#pkg-auto"><span>auto</span><i>1</i></a></li>
         <li><a href="#pkg-bits"><span>bits</span><i>4</i></a></li>
-        <li><a href="#pkg-chacha"><span>chacha</span><i>24</i></a></li>
+        <li><a href="#pkg-chacha"><span>chacha</span><i>36</i></a></li>
         <li><a href="#pkg-chaos"><span>chaos</span><i>28</i></a></li>
         <li><a href="#pkg-classic"><span>classic</span><i>35</i></a></li>
         <li><a href="#pkg-fib"><span>fib</span><i>42</i></a></li>
         <li><a href="#pkg-jsf"><span>jsf</span><i>7</i></a></li>
-        <li><a href="#pkg-key"><span>key</span><i>6</i></a></li>
-        <li><a href="#pkg-laws"><span>laws</span><i>5</i></a></li>
+        <li><a href="#pkg-key"><span>key</span><i>14</i></a></li>
+        <li><a href="#pkg-laws"><span>laws</span><i>9</i></a></li>
         <li><a href="#pkg-lcg"><span>lcg</span><i>44</i></a></li>
         <li><a href="#pkg-lfsr"><span>lfsr</span><i>35</i></a></li>
         <li><a href="#pkg-lxm"><span>lxm</span><i>16</i></a></li>
@@ -49,80 +49,168 @@
         <li><a href="#pkg-mt"><span>mt</span><i>24</i></a></li>
         <li><a href="#pkg-pcg"><span>pcg</span><i>24</i></a></li>
         <li><a href="#pkg-philox"><span>philox</span><i>22</i></a></li>
+        <li><a href="#pkg-qmc"><span>qmc</span><i>14</i></a></li>
         <li><a href="#pkg-sfc"><span>sfc</span><i>7</i></a></li>
         <li><a href="#pkg-splitmix"><span>splitmix</span><i>8</i></a></li>
         <li><a href="#pkg-squares"><span>squares</span><i>8</i></a></li>
-        <li><a href="#pkg-threefry"><span>threefry</span><i>33</i></a></li>
+        <li><a href="#pkg-threefry"><span>threefry</span><i>45</i></a></li>
         <li><a href="#pkg-well"><span>well</span><i>14</i></a></li>
         <li><a href="#pkg-xorshift"><span>xorshift</span><i>35</i></a></li>
-        <li><a href="#pkg-xoshiro"><span>xoshiro</span><i>81</i></a></li>
+        <li><a href="#pkg-xoshiro"><span>xoshiro</span><i>95</i></a></li>
       </ul>
     </nav>
     <div class="ref__main">
       <div class="ref__top">
         <p class="kicker">reference</p>
         <h1 class="ref__t">Every public item<small>the compiler's own list</small></h1>
-        <p class="ref__lede">This page is generated from the interfaces <code>moon info</code> writes and the <code>///</code> prose above each declaration: 555 items over 25 packages, of which 0 are generator types. The signature is the compiler's; the paragraph under it is the source's.</p>
+        <p class="ref__lede">This page is generated from the interfaces <code>moon info</code> writes and the <code>///</code> prose above each declaration: 662 items over 26 packages, of which 6 are generator types. The signature is the compiler's; the paragraph under it is the source's.</p>
       </div>
   <section class="ref__pkg" id="pkg-root">
     <header class="ref__pkgh">
       <p class="kicker">01 / the root</p>
-      <h2><code>moonbitstack/moonrand</code><small>36 items</small></h2>
+      <h2><code>moonbitstack/moonrand</code><small>79 items</small></h2>
       <p class="ref__intro">The default generator, the sampling functions and the distributions.</p>
     </header>
+    <p class="ref__label">types</p>
+    <article class="ref__type" id="i-root-aliastable" data-item="moonbitstack/moonrand::AliasTable">
+      <header class="ref__head">
+        <h3><code>AliasTable</code></h3>
+        <span class="ref__implements"></span>
+      </header>
+      <div class="ref__sig"><code><span class="nw">pub struct AliasTable</span></code></div>
+      <div class="ref__doc"><p>Discrete weighted sampling: - <code>AliasTable</code>: Walker-Vose O(N) build, O(1) draw for static weights. - <code>WeightedTree</code>: Fenwick / binary indexed tree with O(log N) dynamic updates and O(log N) draws.</p><p>Walker-Vose O(1) alias table for sampling discrete indices in proportion to non-negative weights.</p></div>
+      <div class="ref__methods">
+      <div class="ref__item" id="i-root-aliastable-len" data-item="moonbitstack/moonrand::AliasTable::len">
+        <div class="ref__sig"><code><span class="nw">len(self : AliasTable) -&gt; Int32</span></code></div>
+        <div class="ref__doc"><p>Number of categories in this table.</p></div>
+      </div>
+      <div class="ref__item" id="i-root-aliastable-new" data-item="moonbitstack/moonrand::AliasTable::new">
+        <div class="ref__sig"><code><span class="nw">new(weights : ArrayView[Double]) -&gt; AliasTable</span></code></div>
+        <div class="ref__doc"><p>Build an <code>AliasTable</code> from non-negative weights (at least one positive).</p></div>
+      </div>
+      <div class="ref__item" id="i-root-aliastable-sample" data-item="moonbitstack/moonrand::AliasTable::sample">
+        <div class="ref__sig"><code><span class="nw">sample(self : AliasTable</span><wbr>, <span class="nw">r : R) -&gt; Int32</span></code></div>
+        <div class="ref__doc"><p>Draw one index in <code>[0, self.len())</code> in O(1) time.</p></div>
+      </div>
+      <div class="ref__item" id="i-root-aliastable-sample_n" data-item="moonbitstack/moonrand::AliasTable::sample_n">
+        <div class="ref__sig"><code><span class="nw">sample_n(self : AliasTable</span><wbr>, <span class="nw">r : R</span><wbr>, <span class="nw">k : Int32) -&gt; Array[Int32]</span></code></div>
+        <div class="ref__doc"><p>Draw <code>k</code> indices with replacement in O(k) time.</p></div>
+      </div>
+      </div>
+    </article>
+    <article class="ref__type" id="i-root-permuter" data-item="moonbitstack/moonrand::Permuter">
+      <header class="ref__head">
+        <h3><code>Permuter</code></h3>
+        <span class="ref__implements"></span>
+      </header>
+      <div class="ref__sig"><code><span class="nw">pub struct Permuter</span></code></div>
+      <div class="ref__doc"><p>Black-Rogaway cycle-walking generalized Feistel format-preserving random permutation over <code>[0, n)</code> in O(1) memory and O(rounds) time per lookup. No O(N) index array is ever allocated, supporting billions of indices.</p></div>
+      <div class="ref__methods">
+      <div class="ref__item" id="i-root-permuter-forward" data-item="moonbitstack/moonrand::Permuter::forward">
+        <div class="ref__sig"><code><span class="nw">forward(self : Permuter</span><wbr>, <span class="nw">i : Int64) -&gt; Int64</span></code></div>
+        <div class="ref__doc"><p>Map index <code>i</code> in <code>[0, n)</code> forward through the bijection.</p></div>
+      </div>
+      <div class="ref__item" id="i-root-permuter-inverse" data-item="moonbitstack/moonrand::Permuter::inverse">
+        <div class="ref__sig"><code><span class="nw">inverse(self : Permuter</span><wbr>, <span class="nw">y : Int64) -&gt; Int64</span></code></div>
+        <div class="ref__doc"><p>Map permuted index <code>y</code> in <code>[0, n)</code> back to its original index.</p></div>
+      </div>
+      <div class="ref__item" id="i-root-permuter-len" data-item="moonbitstack/moonrand::Permuter::len">
+        <div class="ref__sig"><code><span class="nw">len(self : Permuter) -&gt; Int64</span></code></div>
+        <div class="ref__doc"><p>Domain size <code>n</code>.</p></div>
+      </div>
+      <div class="ref__item" id="i-root-permuter-new" data-item="moonbitstack/moonrand::Permuter::new">
+        <div class="ref__sig"><code><span class="nw">new(n~ : Int64</span><wbr>, <span class="nw">seed~ : UInt64</span><wbr>, <span class="nw">rounds? : Int32) -&gt; Permuter</span></code></div>
+        <div class="ref__doc"><p>Construct a bijective O(1)-memory random permutation on <code>[0, n)</code>.</p></div>
+      </div>
+      </div>
+    </article>
+    <article class="ref__type" id="i-root-weightedtree" data-item="moonbitstack/moonrand::WeightedTree">
+      <header class="ref__head">
+        <h3><code>WeightedTree</code></h3>
+        <span class="ref__implements"></span>
+      </header>
+      <div class="ref__sig"><code><span class="nw">pub struct WeightedTree</span></code></div>
+      <div class="ref__doc"><p>Dynamic weighted sampler backed by a Fenwick (binary indexed) tree. Supports O(log N) single-element weight updates and O(log N) sampling.</p></div>
+      <div class="ref__methods">
+      <div class="ref__item" id="i-root-weightedtree-len" data-item="moonbitstack/moonrand::WeightedTree::len">
+        <div class="ref__sig"><code><span class="nw">len(self : WeightedTree) -&gt; Int32</span></code></div>
+        <div class="ref__doc"><p>Number of items in the tree.</p></div>
+      </div>
+      <div class="ref__item" id="i-root-weightedtree-new" data-item="moonbitstack/moonrand::WeightedTree::new">
+        <div class="ref__sig"><code><span class="nw">new(weights : ArrayView[Double]) -&gt; WeightedTree</span></code></div>
+        <div class="ref__doc"><p>Build a <code>WeightedTree</code> from initial non-negative weights.</p></div>
+      </div>
+      <div class="ref__item" id="i-root-weightedtree-sample" data-item="moonbitstack/moonrand::WeightedTree::sample">
+        <div class="ref__sig"><code><span class="nw">sample(self : WeightedTree</span><wbr>, <span class="nw">r : R) -&gt; Int32</span></code></div>
+        <div class="ref__doc"><p>Draw one index in proportion to current weights in O(log N) time. Strictly skips zero-weight items.</p></div>
+      </div>
+      <div class="ref__item" id="i-root-weightedtree-total_weight" data-item="moonbitstack/moonrand::WeightedTree::total_weight">
+        <div class="ref__sig"><code><span class="nw">total_weight(self : WeightedTree) -&gt; Double</span></code></div>
+        <div class="ref__doc"><p>Current sum of all weights.</p></div>
+      </div>
+      <div class="ref__item" id="i-root-weightedtree-update" data-item="moonbitstack/moonrand::WeightedTree::update">
+        <div class="ref__sig"><code><span class="nw">update(self : WeightedTree</span><wbr>, <span class="nw">idx : Int32</span><wbr>, <span class="nw">weight : Double) -&gt; Unit</span></code></div>
+        <div class="ref__doc"><p>Set the weight at <code>idx</code> to <code>weight</code> (&gt;= 0) in O(log N) time. Setting a weight to <code>0.0</code> guarantees it will never be sampled.</p></div>
+      </div>
+      <div class="ref__item" id="i-root-weightedtree-weight_at" data-item="moonbitstack/moonrand::WeightedTree::weight_at">
+        <div class="ref__sig"><code><span class="nw">weight_at(self : WeightedTree</span><wbr>, <span class="nw">idx : Int32) -&gt; Double</span></code></div>
+        <div class="ref__doc"><p>Current weight at <code>idx</code>.</p></div>
+      </div>
+      </div>
+    </article>
     <p class="ref__label">functions</p>
     <div class="ref__list">
       <div class="ref__item" id="i-root-bernoulli" data-item="moonbitstack/moonrand::bernoulli">
         <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] bernoulli(r : R</span><wbr>, <span class="nw">p~ : Double = 0.5) -&gt; Bool</span></code></div>
-        <div class="ref__doc"><p><code>true</code> with probability <code>p</code>, and <code>false</code> the rest of the time, so that a thousand calls hand back about <code>1000p</code> of them. <code>p</code> outside <code>[0, 1]</code> is answered by the nearer end: certainty or impossibility.</p></div>
+        <div class="ref__doc"><p><code>true</code> with probability <code>p</code>, and <code>false</code> the rest of the time. <code>p</code> outside <code>[0, 1]</code> is clamped to certainty or impossibility.</p></div>
       </div>
       <div class="ref__item" id="i-root-betavariate" data-item="moonbitstack/moonrand::betavariate">
         <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] betavariate(r : R</span><wbr>, <span class="nw">alpha : Double</span><wbr>, <span class="nw">beta : Double) -&gt; Double</span></code></div>
-        <div class="ref__doc"><p>A beta draw with shape parameters <code>alpha</code> and <code>beta</code>: two gamma draws, taken as a fraction of their sum.</p></div>
+        <div class="ref__doc"><p>A beta draw with shape parameters <code>alpha</code> and <code>beta</code>.</p></div>
       </div>
       <div class="ref__item" id="i-root-binomialvariate" data-item="moonbitstack/moonrand::binomialvariate">
         <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] binomialvariate(r : R</span><wbr>, <span class="nw">n : Int64</span><wbr>, <span class="nw">p : Double) -&gt; Int64</span></code></div>
-        <div class="ref__doc"><p>The number of successes in <code>n</code> trials with success probability <code>p</code>, by inverting the binomial CDF term by term: exact for any <code>n</code>, and linear in the number of successes drawn.</p></div>
+        <div class="ref__doc"><p>Number of successes in <code>n</code> independent Bernoulli(<code>p</code>) trials.</p></div>
       </div>
       <div class="ref__item" id="i-root-cauchy" data-item="moonbitstack/moonrand::cauchy">
         <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] cauchy(r : R</span><wbr>, <span class="nw">loc~ : Double = 0.0</span><wbr>, <span class="nw">scale~ : Double = 1.0) -&gt; Double</span></code></div>
-        <div class="ref__doc"><p>A Cauchy draw: the location <code>loc</code> and the scale <code>scale</code>. Its mean and variance do not exist, so the median is the only centre it has — and a sample of it will surprise anyone who expects one.</p></div>
+        <div class="ref__doc"><p>A Cauchy draw with location <code>loc</code> and scale <code>scale</code>.</p></div>
       </div>
       <div class="ref__item" id="i-root-chi_squared" data-item="moonbitstack/moonrand::chi_squared">
         <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] chi_squared(r : R</span><wbr>, <span class="nw">df : Double) -&gt; Double</span></code></div>
-        <div class="ref__doc"><p>A chi-squared draw with <code>k</code> degrees of freedom: a gamma draw of shape <code>k/2</code> and scale two, which is what the chi-squared distribution is.</p></div>
+        <div class="ref__doc"><p>A chi-squared draw with <code>df</code> degrees of freedom.</p></div>
       </div>
       <div class="ref__item" id="i-root-choice" data-item="moonbitstack/moonrand::choice">
         <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng</span><wbr>, <span class="nw">T] choice(r : R</span><wbr>, <span class="nw">items : ArrayView[T]) -&gt; T?</span></code></div>
         <div class="ref__doc"><p>One element, or <code>None</code> for an empty view.</p></div>
       </div>
       <div class="ref__item" id="i-root-choices" data-item="moonbitstack/moonrand::choices">
-        <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng</span><wbr>, <span class="nw">T] choices(r : R</span><wbr>, <span class="nw">items : ArrayView[T]</span><wbr>, <span class="nw">k~ : Int32 = 1</span><wbr>, <span class="nw">weights? : ArrayView[Double]) -&gt; Array[T]</span></code></div>
-        <div class="ref__doc"><p><code>k</code> elements with replacement; with <code>weights</code> they are drawn proportionally.</p></div>
+        <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng</span><wbr>, <span class="nw">T] choices(r : R</span><wbr>, <span class="nw">items : ArrayView[T]</span><wbr>, <span class="nw">k~ : Int32 = 1</span><wbr>, <span class="nw">weights? : ArrayView[Double]</span><wbr>, <span class="nw">loc~ : SourceLoc) -&gt; Array[T]</span></code></div>
+        <div class="ref__doc"><p>Take k with replacement; give weights and the draws follow them. All-zero weights are read as none.</p></div>
       </div>
       <div class="ref__item" id="i-root-dirichlet" data-item="moonbitstack/moonrand::dirichlet">
         <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] dirichlet(r : R</span><wbr>, <span class="nw">alpha : ArrayView[Double]) -&gt; Array[Double]</span></code></div>
-        <div class="ref__doc"><p>A Dirichlet draw of concentration <code>alpha</code>: one gamma draw per component, each scaled down by their sum, so the result adds up to one. Every component of <code>alpha</code> must be positive.</p></div>
+        <div class="ref__doc"><p>Discrete count and multivariate/geometric distributions over any <code>Rng</code>.</p><p>A Dirichlet draw of concentration <code>alpha</code>: one gamma draw per component, normalized to sum to one. Every component of <code>alpha</code> must be positive.</p></div>
       </div>
       <div class="ref__item" id="i-root-expovariate" data-item="moonbitstack/moonrand::expovariate">
         <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] expovariate(r : R</span><wbr>, <span class="nw">lambd : Double) -&gt; Double</span></code></div>
-        <div class="ref__doc"><p>An exponential draw with rate <code>lambd</code> (mean <code>1/lambd</code>).</p></div>
+        <div class="ref__doc"><p>An exponential draw with rate <code>lambd</code> (mean <code>1/lambd</code>), using the 256-layer Ziggurat fast path.</p></div>
       </div>
       <div class="ref__item" id="i-root-fisher_f" data-item="moonbitstack/moonrand::fisher_f">
         <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] fisher_f(r : R</span><wbr>, <span class="nw">d1 : Double</span><wbr>, <span class="nw">d2 : Double) -&gt; Double</span></code></div>
-        <div class="ref__doc"><p>An F draw with <code>d1</code> and <code>d2</code> degrees of freedom: the ratio of two chi-squared draws, each divided by its own degrees of freedom.</p></div>
+        <div class="ref__doc"><p>An F draw with <code>d1</code> and <code>d2</code> degrees of freedom.</p></div>
       </div>
       <div class="ref__item" id="i-root-gammavariate" data-item="moonbitstack/moonrand::gammavariate">
         <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] gammavariate(r : R</span><wbr>, <span class="nw">alpha : Double</span><wbr>, <span class="nw">beta : Double) -&gt; Double</span></code></div>
-        <div class="ref__doc"><p>A gamma draw with shape <code>alpha</code> and scale <code>beta</code>, by Marsaglia and Tsang&#x27;s transform-reject method with the squeeze from their paper (and the Cheng variant for <code>alpha</code> below one).</p></div>
+        <div class="ref__doc"><p>A gamma draw with shape <code>alpha</code> and scale <code>beta</code>, by Marsaglia and Tsang&#x27;s transform-reject method (and Kennedy-Gentle GS for <code>alpha &lt; 1</code>).</p></div>
       </div>
       <div class="ref__item" id="i-root-gauss" data-item="moonbitstack/moonrand::gauss">
         <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] gauss(r : R</span><wbr>, <span class="nw">mu~ : Double = 0.0</span><wbr>, <span class="nw">sigma~ : Double = 1.0) -&gt; Double</span></code></div>
-        <div class="ref__doc"><p>The distributions, one draw each, over any <code>Rng</code>. Names follow Python&#x27;s <code>random</code> where they overlap; several more are built from those by the definition of the distribution.</p><p>A draw takes as many words from the stream as its algorithm needs, so two distributions asked of the same generator interleave in the order you ask. Nothing is cached between calls: a normal draw is one draw, not one of a stored pair.</p><p>A normal draw, scaled to <code>mu</code> and <code>sigma</code> (Box-Muller).</p></div>
+        <div class="ref__doc"><p>A normal draw scaled to <code>mu</code> and <code>sigma</code>, using the 256-layer Ziggurat fast path.</p></div>
       </div>
       <div class="ref__item" id="i-root-geometric" data-item="moonbitstack/moonrand::geometric">
         <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] geometric(r : R</span><wbr>, <span class="nw">p : Double) -&gt; Int64</span></code></div>
-        <div class="ref__doc"><p>The number of trials up to and including the first success, with success probability <code>p</code>: the support is 1, 2, 3, and the mean is <code>1/p</code>.</p></div>
+        <div class="ref__doc"><p>The number of trials up to and including the first success, with success probability <code>p</code>: support <code>1, 2, 3, ...</code>, mean <code>1/p</code>.</p></div>
       </div>
       <div class="ref__item" id="i-root-getrandbits" data-item="moonbitstack/moonrand::getrandbits">
         <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] getrandbits(r : R</span><wbr>, <span class="nw">k : Int32) -&gt; UInt64</span></code></div>
@@ -130,39 +218,79 @@
       </div>
       <div class="ref__item" id="i-root-gumbel" data-item="moonbitstack/moonrand::gumbel">
         <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] gumbel(r : R</span><wbr>, <span class="nw">loc~ : Double = 0.0</span><wbr>, <span class="nw">scale~ : Double = 1.0) -&gt; Double</span></code></div>
-        <div class="ref__doc"><p>A Gumbel draw, the distribution of a maximum: location <code>loc</code>, scale <code>scale</code>, mean <code>loc + 0.5772 scale</code>.</p></div>
+        <div class="ref__doc"><p>A Gumbel draw with location <code>loc</code> and scale <code>scale</code>.</p></div>
+      </div>
+      <div class="ref__item" id="i-root-haar_quat" data-item="moonbitstack/moonrand::haar_quat">
+        <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] haar_quat(r : R) -&gt; (Double</span><wbr>, <span class="nw">Double</span><wbr>, <span class="nw">Double</span><wbr>, <span class="nw">Double)</span></code></div>
+        <div class="ref__doc"><p>Uniform random 3D rotation quaternion <code>(w, x, y, z)</code> under Haar measure on SO(3), using Shoemake&#x27;s subgroup algorithm.</p></div>
+      </div>
+      <div class="ref__item" id="i-root-hypergeometric" data-item="moonbitstack/moonrand::hypergeometric">
+        <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] hypergeometric(r : R</span><wbr>, <span class="nw">ngood : Int64</span><wbr>, <span class="nw">nbad : Int64</span><wbr>, <span class="nw">nsample : Int64) -&gt; Int64</span></code></div>
+        <div class="ref__doc"><p>Number of good items drawn without replacement in <code>nsample</code> draws from an urn with <code>ngood</code> good items and <code>nbad</code> bad items.</p></div>
+      </div>
+      <div class="ref__item" id="i-root-iter_alias" data-item="moonbitstack/moonrand::iter_alias">
+        <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] iter_alias(r : R</span><wbr>, <span class="nw">table : AliasTable) -&gt; Iter[Int32]</span></code></div>
+        <div class="ref__doc"><p>Infinite lazy stream of category indices from an <code>AliasTable</code>.</p></div>
+      </div>
+      <div class="ref__item" id="i-root-iter_gauss" data-item="moonbitstack/moonrand::iter_gauss">
+        <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] iter_gauss(r : R</span><wbr>, <span class="nw">mu~ : Double = 0.0</span><wbr>, <span class="nw">sigma~ : Double = 1.0) -&gt; Iter[Double]</span></code></div>
+        <div class="ref__doc"><p>Infinite lazy stream of normal <code>N(mu, sigma^2)</code> samples (Ziggurat).</p></div>
+      </div>
+      <div class="ref__item" id="i-root-iter_randint" data-item="moonbitstack/moonrand::iter_randint">
+        <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] iter_randint(r : R</span><wbr>, <span class="nw">lo : Int64</span><wbr>, <span class="nw">hi : Int64) -&gt; Iter[Int64]</span></code></div>
+        <div class="ref__doc"><p>Infinite lazy stream of unbiased integers in closed <code>[lo, hi]</code>.</p></div>
+      </div>
+      <div class="ref__item" id="i-root-iter_u64" data-item="moonbitstack/moonrand::iter_u64">
+        <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] iter_u64(r : R) -&gt; Iter[UInt64]</span></code></div>
+        <div class="ref__doc"><p>Lazy sampling iterators returning standard <code>Iter[T]</code> with zero intermediate array allocation.</p><p>Infinite lazy stream of raw 64-bit words from <code>r</code>.</p></div>
+      </div>
+      <div class="ref__item" id="i-root-iter_uniform" data-item="moonbitstack/moonrand::iter_uniform">
+        <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] iter_uniform(r : R</span><wbr>, <span class="nw">a : Double</span><wbr>, <span class="nw">b : Double) -&gt; Iter[Double]</span></code></div>
+        <div class="ref__doc"><p>Infinite lazy stream of uniform <code>Double</code> values in <code>[a, b)</code>.</p></div>
       </div>
       <div class="ref__item" id="i-root-laplace" data-item="moonbitstack/moonrand::laplace">
         <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] laplace(r : R</span><wbr>, <span class="nw">loc~ : Double = 0.0</span><wbr>, <span class="nw">scale~ : Double = 1.0) -&gt; Double</span></code></div>
-        <div class="ref__doc"><p>A Laplace draw: the two-sided exponential, centred on <code>loc</code>, as wide as <code>scale</code>, with variance <code>2 scale^2</code>.</p></div>
+        <div class="ref__doc"><p>A Laplace draw with location <code>loc</code> and scale <code>scale</code>.</p></div>
       </div>
       <div class="ref__item" id="i-root-logistic" data-item="moonbitstack/moonrand::logistic">
         <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] logistic(r : R</span><wbr>, <span class="nw">loc~ : Double = 0.0</span><wbr>, <span class="nw">scale~ : Double = 1.0) -&gt; Double</span></code></div>
-        <div class="ref__doc"><p>A logistic draw with location <code>loc</code> and scale <code>scale</code>: the log-odds of one uniform, which is what the distribution is.</p></div>
+        <div class="ref__doc"><p>A logistic draw with location <code>loc</code> and scale <code>scale</code>.</p></div>
       </div>
       <div class="ref__item" id="i-root-lognormvariate" data-item="moonbitstack/moonrand::lognormvariate">
         <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] lognormvariate(r : R</span><wbr>, <span class="nw">mu~ : Double = 0.0</span><wbr>, <span class="nw">sigma~ : Double = 1.0) -&gt; Double</span></code></div>
         <div class="ref__doc"><p>A lognormal draw: <code>exp(gauss(mu, sigma))</code>.</p></div>
       </div>
+      <div class="ref__item" id="i-root-multinomial" data-item="moonbitstack/moonrand::multinomial">
+        <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] multinomial(r : R</span><wbr>, <span class="nw">n : Int64</span><wbr>, <span class="nw">probs : ArrayView[Double]) -&gt; Array[Int64]</span></code></div>
+        <div class="ref__doc"><p>Multinomial count vector from <code>n</code> independent trials with category probabilities <code>probs</code> (automatically normalized if their sum differs from 1).</p></div>
+      </div>
+      <div class="ref__item" id="i-root-negative_binomial" data-item="moonbitstack/moonrand::negative_binomial">
+        <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] negative_binomial(r : R</span><wbr>, <span class="nw">n : Double</span><wbr>, <span class="nw">p : Double) -&gt; Int64</span></code></div>
+        <div class="ref__doc"><p>Number of failures before observing <code>n</code> successes with success probability <code>p</code> (via Gamma-Poisson mixture).</p></div>
+      </div>
       <div class="ref__item" id="i-root-normalvariate" data-item="moonbitstack/moonrand::normalvariate">
         <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] normalvariate(r : R</span><wbr>, <span class="nw">mu~ : Double = 0.0</span><wbr>, <span class="nw">sigma~ : Double = 1.0) -&gt; Double</span></code></div>
-        <div class="ref__doc"><p>A normal draw by the ratio-of-uniforms method of Kinderman and Monahan, the one Python&#x27;s <code>normalvariate</code> uses — a different algorithm from <code>gauss</code>, and a different stream for the same seed.</p></div>
+        <div class="ref__doc"><p>A normal draw by the ratio-of-uniforms method of Kinderman and Monahan.</p></div>
       </div>
       <div class="ref__item" id="i-root-paretovariate" data-item="moonbitstack/moonrand::paretovariate">
         <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] paretovariate(r : R</span><wbr>, <span class="nw">alpha : Double) -&gt; Double</span></code></div>
-        <div class="ref__doc"><p>A Pareto draw with shape <code>alpha</code>: one minus a uniform, raised to -1/alpha.</p></div>
+        <div class="ref__doc"><p>A Pareto draw with shape <code>alpha</code>.</p></div>
       </div>
       <div class="ref__item" id="i-root-permutation" data-item="moonbitstack/moonrand::permutation">
         <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] permutation(r : R</span><wbr>, <span class="nw">n : Int32) -&gt; Array[Int32]</span></code></div>
-        <div class="ref__doc"><p><code>0</code> to <code>n - 1</code> in a random order: the indices of a shuffle, without the array to shuffle. A negative <code>n</code> gives an empty array.</p></div>
+        <div class="ref__doc"><p><code>0</code> to <code>n - 1</code> in a random order. A negative <code>n</code> gives an empty array.</p></div>
+      </div>
+      <div class="ref__item" id="i-root-permute_index" data-item="moonbitstack/moonrand::permute_index">
+        <div class="ref__sig"><code><span class="nw">pub fn permute_index(i : Int64</span><wbr>, <span class="nw">n : Int64</span><wbr>, <span class="nw">seed : UInt64) -&gt; Int64</span></code></div>
+        <div class="ref__doc"><p>One-shot format-preserving random index permutation of <code>i</code> in <code>[0, n)</code>.</p></div>
       </div>
       <div class="ref__item" id="i-root-poisson" data-item="moonbitstack/moonrand::poisson">
         <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] poisson(r : R</span><wbr>, <span class="nw">mu : Double) -&gt; Int64</span></code></div>
-        <div class="ref__doc"><p>A Poisson draw with mean <code>mu</code>: multiplication for small means, and the transformed-rejection method with a squeeze for large ones, so that a mean of a million costs the same as a mean of a hundred.</p></div>
+        <div class="ref__doc"><p>A Poisson draw with mean <code>mu</code>.</p></div>
       </div>
       <div class="ref__item" id="i-root-randbytes" data-item="moonbitstack/moonrand::randbytes">
         <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] randbytes(r : R</span><wbr>, <span class="nw">n : Int32) -&gt; Bytes</span></code></div>
-        <div class="ref__doc"><p><code>n</code> bytes from the stream, the way <code>fill</code> writes them into an array you already have. A negative count gives an empty <code>Bytes</code>.</p></div>
+        <div class="ref__doc"><p><code>n</code> bytes from the stream. A negative count gives an empty <code>Bytes</code>.</p></div>
       </div>
       <div class="ref__item" id="i-root-randint" data-item="moonbitstack/moonrand::randint">
         <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] randint(r : R</span><wbr>, <span class="nw">lo : Int64</span><wbr>, <span class="nw">hi : Int64) -&gt; Int64</span></code></div>
@@ -173,16 +301,16 @@
         <div class="ref__doc"><p>A uniform <code>Double</code> in <code>[0, 1)</code>, with 53 bits of resolution, as Python&#x27;s <code>random.random</code> draws it.</p></div>
       </div>
       <div class="ref__item" id="i-root-randrange" data-item="moonbitstack/moonrand::randrange">
-        <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] randrange(r : R</span><wbr>, <span class="nw">stop : Int64</span><wbr>, <span class="nw">start~ : Int64 = 0</span><wbr>, <span class="nw">step? : Int64) -&gt; Int64</span></code></div>
-        <div class="ref__doc"><p>A uniform integer from <code>range(start, stop, step)</code>, as Python&#x27;s <code>randrange</code>. <code>stop</code> is required; <code>start</code> defaults to 0 and <code>step</code> to 1.</p></div>
+        <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] randrange(r : R</span><wbr>, <span class="nw">stop : Int64</span><wbr>, <span class="nw">start~ : Int64 = 0</span><wbr>, <span class="nw">step? : Int64</span><wbr>, <span class="nw">loc~ : SourceLoc) -&gt; Int64</span></code></div>
+        <div class="ref__doc"><p>An integer, right end excluded, with an optional start and step. An empty range or a zero step aborts.</p></div>
       </div>
       <div class="ref__item" id="i-root-rayleigh" data-item="moonbitstack/moonrand::rayleigh">
         <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] rayleigh(r : R</span><wbr>, <span class="nw">scale~ : Double = 1.0) -&gt; Double</span></code></div>
-        <div class="ref__doc"><p>A Rayleigh draw with scale <code>scale</code>: the length of a two-dimensional normal vector whose components have that standard deviation.</p></div>
+        <div class="ref__doc"><p>A Rayleigh draw with scale <code>scale</code>.</p></div>
       </div>
       <div class="ref__item" id="i-root-sample" data-item="moonbitstack/moonrand::sample">
-        <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng</span><wbr>, <span class="nw">T] sample(r : R</span><wbr>, <span class="nw">items : ArrayView[T]</span><wbr>, <span class="nw">k : Int32</span><wbr>, <span class="nw">weights? : ArrayView[Double]) -&gt; Array[T]</span></code></div>
-        <div class="ref__doc"><p><code>k</code> distinct elements, by a Fisher-Yates partial shuffle. With <code>weights</code>, each place is filled from what is still left, in proportion to the weight of each remaining element, so a heavier element tends to come out earlier.</p></div>
+        <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng</span><wbr>, <span class="nw">T] sample(r : R</span><wbr>, <span class="nw">items : ArrayView[T]</span><wbr>, <span class="nw">k : Int32</span><wbr>, <span class="nw">weights? : ArrayView[Double]</span><wbr>, <span class="nw">loc~ : SourceLoc) -&gt; Array[T]</span></code></div>
+        <div class="ref__doc"><p>Take k without replacement, no repeats. With weights, each place is filled from what is left in proportion.</p></div>
       </div>
       <div class="ref__item" id="i-root-seeded" data-item="moonbitstack/moonrand::seeded">
         <div class="ref__sig"><code><span class="nw">pub fn seeded(BytesView) -&gt; @chacha.ChaCha12</span></code></div>
@@ -194,23 +322,87 @@
       </div>
       <div class="ref__item" id="i-root-student_t" data-item="moonbitstack/moonrand::student_t">
         <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] student_t(r : R</span><wbr>, <span class="nw">nu : Double) -&gt; Double</span></code></div>
-        <div class="ref__doc"><p>A Student&#x27;s t draw with <code>nu</code> degrees of freedom: a normal draw over the square root of a chi-squared draw divided by its own degrees of freedom.</p></div>
+        <div class="ref__doc"><p>A Student&#x27;s t draw with <code>nu</code> degrees of freedom.</p></div>
       </div>
       <div class="ref__item" id="i-root-triangular" data-item="moonbitstack/moonrand::triangular">
         <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] triangular(r : R</span><wbr>, <span class="nw">low~ : Double = 0.0</span><wbr>, <span class="nw">high~ : Double = 1.0</span><wbr>, <span class="nw">mode? : Double) -&gt; Double</span></code></div>
-        <div class="ref__doc"><p>A triangular draw between <code>low</code> and <code>high</code> with the peak at <code>mode</code>, which defaults to the midpoint. The inverse of the triangular CDF, folded so that one uniform does the work.</p></div>
+        <div class="ref__doc"><p>A triangular draw between <code>low</code> and <code>high</code> with peak at <code>mode</code>.</p></div>
+      </div>
+      <div class="ref__item" id="i-root-truncated_normal" data-item="moonbitstack/moonrand::truncated_normal">
+        <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] truncated_normal(r : R</span><wbr>, <span class="nw">mu~ : Double = 0.0</span><wbr>, <span class="nw">sigma~ : Double = 1.0</span><wbr>, <span class="nw">low~ : Double</span><wbr>, <span class="nw">high~ : Double) -&gt; Double</span></code></div>
+        <div class="ref__doc"><p>A normal draw <code>N(mu, sigma^2)</code> strictly truncated to <code>[low, high]</code>. Handles extreme tails (such as <code>[4.0, 6.0]</code>) efficiently via Robert&#x27;s exponential proposal without naive rejection stalls.</p></div>
+      </div>
+      <div class="ref__item" id="i-root-u32_below" data-item="moonbitstack/moonrand::u32_below">
+        <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] u32_below(r : R</span><wbr>, <span class="nw">bound : UInt32</span><wbr>, <span class="nw">loc~ : SourceLoc) -&gt; UInt32</span></code></div>
+        <div class="ref__doc"><p>Part of the package&#x27;s surface.</p></div>
+      </div>
+      <div class="ref__item" id="i-root-u64_below" data-item="moonbitstack/moonrand::u64_below">
+        <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] u64_below(r : R</span><wbr>, <span class="nw">bound : UInt64</span><wbr>, <span class="nw">loc~ : SourceLoc) -&gt; UInt64</span></code></div>
+        <div class="ref__doc"><p>Part of the package&#x27;s surface.</p></div>
       </div>
       <div class="ref__item" id="i-root-uniform" data-item="moonbitstack/moonrand::uniform">
         <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] uniform(r : R</span><wbr>, <span class="nw">a : Double</span><wbr>, <span class="nw">b : Double) -&gt; Double</span></code></div>
         <div class="ref__doc"><p>A uniform <code>Double</code> in <code>[a, b)</code>.</p></div>
       </div>
+      <div class="ref__item" id="i-root-unit_sphere" data-item="moonbitstack/moonrand::unit_sphere">
+        <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] unit_sphere(r : R</span><wbr>, <span class="nw">dim : Int32) -&gt; Array[Double]</span></code></div>
+        <div class="ref__doc"><p>Uniformly distributed unit vector on the <code>(dim - 1)</code>-sphere <code>S^{dim-1}</code>.</p></div>
+      </div>
       <div class="ref__item" id="i-root-vonmisesvariate" data-item="moonbitstack/moonrand::vonmisesvariate">
         <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] vonmisesvariate(r : R</span><wbr>, <span class="nw">mu : Double</span><wbr>, <span class="nw">kappa : Double) -&gt; Double</span></code></div>
-        <div class="ref__doc"><p>A von Mises draw with mean angle <code>mu</code> and concentration <code>kappa</code>, by the Best-Fisher rejection scheme Python&#x27;s <code>vonmisesvariate</code> uses. Angles come back in [0, 2 pi).</p></div>
+        <div class="ref__doc"><p>A von Mises draw with mean angle <code>mu</code> and concentration <code>kappa</code>. Angles come back in <code>[0, 2 pi)</code>.</p></div>
       </div>
       <div class="ref__item" id="i-root-weibullvariate" data-item="moonbitstack/moonrand::weibullvariate">
         <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] weibullvariate(r : R</span><wbr>, <span class="nw">alpha : Double</span><wbr>, <span class="nw">beta : Double) -&gt; Double</span></code></div>
-        <div class="ref__doc"><p>A Weibull draw with scale <code>alpha</code> and shape <code>beta</code>, as Python&#x27;s <code>weibullvariate</code> names them.</p></div>
+        <div class="ref__doc"><p>A Weibull draw with scale <code>alpha</code> and shape <code>beta</code>.</p></div>
+      </div>
+      <div class="ref__item" id="i-root-zipf" data-item="moonbitstack/moonrand::zipf">
+        <div class="ref__sig"><code><span class="nw">pub fn[R : @contract.Rng] zipf(r : R</span><wbr>, <span class="nw">n : Int64</span><wbr>, <span class="nw">s : Double) -&gt; Int64</span></code></div>
+        <div class="ref__doc"><p>Bounded Zipf (power-law) draw on <code>{1, 2, ..., n}</code> with exponent <code>s &gt; 0</code>.</p></div>
+      </div>
+      <div class="ref__item" id="i-root-reservoir-is_full" data-item="moonbitstack/moonrand::Reservoir::is_full">
+        <div class="ref__sig"><code><span class="nw">is_full(self : Reservoir[T]) -&gt; Bool</span></code></div>
+        <div class="ref__doc"><p>Whether the reservoir has reached capacity <code>k</code>.</p></div>
+      </div>
+      <div class="ref__item" id="i-root-reservoir-items" data-item="moonbitstack/moonrand::Reservoir::items">
+        <div class="ref__sig"><code><span class="nw">items(self : Reservoir[T]) -&gt; Array[T]</span></code></div>
+        <div class="ref__doc"><p>Snapshot of the currently retained sample.</p></div>
+      </div>
+      <div class="ref__item" id="i-root-reservoir-len" data-item="moonbitstack/moonrand::Reservoir::len">
+        <div class="ref__sig"><code><span class="nw">len(self : Reservoir[T]) -&gt; Int32</span></code></div>
+        <div class="ref__doc"><p>Current number of items stored in the reservoir.</p></div>
+      </div>
+      <div class="ref__item" id="i-root-reservoir-new" data-item="moonbitstack/moonrand::Reservoir::new">
+        <div class="ref__sig"><code><span class="nw">new(k : Int32) -&gt; Reservoir[T]</span></code></div>
+        <div class="ref__doc"><p>Create a new <code>Reservoir</code> holding up to <code>k</code> uniformly sampled items.</p></div>
+      </div>
+      <div class="ref__item" id="i-root-reservoir-push" data-item="moonbitstack/moonrand::Reservoir::push">
+        <div class="ref__sig"><code><span class="nw">push(self : Reservoir[T]</span><wbr>, <span class="nw">r : R</span><wbr>, <span class="nw">item : T) -&gt; Unit</span></code></div>
+        <div class="ref__doc"><p>Observe one element from the stream.</p></div>
+      </div>
+      <div class="ref__item" id="i-root-reservoir-seen" data-item="moonbitstack/moonrand::Reservoir::seen">
+        <div class="ref__sig"><code><span class="nw">seen(self : Reservoir[T]) -&gt; Int64</span></code></div>
+        <div class="ref__doc"><p>Total number of items observed so far.</p></div>
+      </div>
+      <div class="ref__item" id="i-root-weightedreservoir-items" data-item="moonbitstack/moonrand::WeightedReservoir::items">
+        <div class="ref__sig"><code><span class="nw">items(self : WeightedReservoir[T]) -&gt; Array[T]</span></code></div>
+        <div class="ref__doc"><p>Snapshot of the currently retained weighted sample.</p></div>
+      </div>
+      <div class="ref__item" id="i-root-weightedreservoir-len" data-item="moonbitstack/moonrand::WeightedReservoir::len">
+        <div class="ref__sig"><code><span class="nw">len(self : WeightedReservoir[T]) -&gt; Int32</span></code></div>
+        <div class="ref__doc"><p>Current number of items stored.</p></div>
+      </div>
+      <div class="ref__item" id="i-root-weightedreservoir-new" data-item="moonbitstack/moonrand::WeightedReservoir::new">
+        <div class="ref__sig"><code><span class="nw">new(k : Int32) -&gt; WeightedReservoir[T]</span></code></div>
+        <div class="ref__doc"><p>Create a new <code>WeightedReservoir</code> holding up to <code>k</code> items.</p></div>
+      </div>
+      <div class="ref__item" id="i-root-weightedreservoir-push" data-item="moonbitstack/moonrand::WeightedReservoir::push">
+        <div class="ref__sig"><code><span class="nw">push(self : WeightedReservoir[T]</span><wbr>, <span class="nw">r : R</span><wbr>, <span class="nw">item : T</span><wbr>, <span class="nw">weight : Double) -&gt; Unit</span></code></div>
+        <div class="ref__doc"><p>Observe one element with non-negative <code>weight</code>. Zero-weight items are ignored and never enter the reservoir.</p></div>
+      </div>
+      <div class="ref__item" id="i-root-weightedreservoir-seen" data-item="moonbitstack/moonrand::WeightedReservoir::seen">
+        <div class="ref__sig"><code><span class="nw">seen(self : WeightedReservoir[T]) -&gt; Int64</span></code></div>
+        <div class="ref__doc"><p>Total number of items observed so far.</p></div>
       </div>
     </div>
     <p class="ref__label">type aliases</p>
@@ -324,7 +516,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
   <section class="ref__pkg" id="pkg-chacha">
     <header class="ref__pkgh">
       <p class="kicker">05 / stream ciphers</p>
-      <h2><code>moonbitstack/moonrand/chacha</code><small>24 items</small></h2>
+      <h2><code>moonbitstack/moonrand/chacha</code><small>36 items</small></h2>
       <p class="ref__intro">ARX ciphers run as generators; the twelve-round form is the default.</p>
     </header>
     <p class="ref__label">functions</p>
@@ -353,13 +545,29 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">next_u64(self) -&gt; UInt64</span></code></div>
         <div class="ref__doc"><p>The contract&#x27;s draw: one 64-bit word.</p></div>
       </div>
+      <div class="ref__item" id="i-chacha-chacha12-reseed" data-item="moonbitstack/moonrand/chacha::ChaCha12::reseed">
+        <div class="ref__sig"><code><span class="nw">reseed(self : ChaCha12</span><wbr>, <span class="nw">seed : BytesView) -&gt; Unit</span></code></div>
+        <div class="ref__doc"><p>Replace key material in place, wipe the buffered block, and reset the block counter to zero.</p></div>
+      </div>
       <div class="ref__item" id="i-chacha-chacha12-seed_size" data-item="moonbitstack/moonrand/chacha::ChaCha12::seed_size">
         <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
         <div class="ref__doc"><p>How many bytes a seed is.</p></div>
       </div>
+      <div class="ref__item" id="i-chacha-chacha12-set_stream" data-item="moonbitstack/moonrand/chacha::ChaCha12::set_stream">
+        <div class="ref__sig"><code><span class="nw">set_stream(self : ChaCha12</span><wbr>, <span class="nw">stream : UInt64) -&gt; Unit</span></code></div>
+        <div class="ref__doc"><p>Select an independent 64-bit stream ID stored in nonce words 0 and 1.</p></div>
+      </div>
+      <div class="ref__item" id="i-chacha-chacha12-stream_id" data-item="moonbitstack/moonrand/chacha::ChaCha12::stream_id">
+        <div class="ref__sig"><code><span class="nw">stream_id(self : ChaCha12) -&gt; UInt64</span></code></div>
+        <div class="ref__doc"><p>Current 64-bit stream ID from nonce words 0 and 1.</p></div>
+      </div>
       <div class="ref__item" id="i-chacha-chacha12-with_nonce" data-item="moonbitstack/moonrand/chacha::ChaCha12::with_nonce">
         <div class="ref__sig"><code><span class="nw">with_nonce(seed : BytesView</span><wbr>, <span class="nw">nonce0 : UInt32</span><wbr>, <span class="nw">nonce1 : UInt32</span><wbr>, <span class="nw">nonce2 : UInt32</span><wbr>, <span class="nw">ctr : UInt32) -&gt; ChaCha12</span></code></div>
         <div class="ref__doc"><p>Start from a seed, a 96-bit nonce in three words, and a block counter: one key can feed several streams that never meet.</p></div>
+      </div>
+      <div class="ref__item" id="i-chacha-chacha12-word_pos" data-item="moonbitstack/moonrand/chacha::ChaCha12::word_pos">
+        <div class="ref__sig"><code><span class="nw">word_pos(self : ChaCha12) -&gt; UInt64</span></code></div>
+        <div class="ref__doc"><p>Current offset in 32-bit keystream words since block counter zero.</p></div>
       </div>
       <div class="ref__item" id="i-chacha-chacha20-advance" data-item="moonbitstack/moonrand/chacha::ChaCha20::advance">
         <div class="ref__sig"><code><span class="nw">advance(self : ChaCha20</span><wbr>, <span class="nw">n : UInt64) -&gt; Unit</span></code></div>
@@ -385,17 +593,33 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">next_u64(self) -&gt; UInt64</span></code></div>
         <div class="ref__doc"><p>The contract&#x27;s draw: one 64-bit word.</p></div>
       </div>
+      <div class="ref__item" id="i-chacha-chacha20-reseed" data-item="moonbitstack/moonrand/chacha::ChaCha20::reseed">
+        <div class="ref__sig"><code><span class="nw">reseed(self : ChaCha20</span><wbr>, <span class="nw">seed : BytesView) -&gt; Unit</span></code></div>
+        <div class="ref__doc"><p>Replace key material in place, wipe the buffered block, and reset the block counter to zero.</p></div>
+      </div>
       <div class="ref__item" id="i-chacha-chacha20-seed_size" data-item="moonbitstack/moonrand/chacha::ChaCha20::seed_size">
         <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
         <div class="ref__doc"><p>How many bytes a seed is.</p></div>
+      </div>
+      <div class="ref__item" id="i-chacha-chacha20-set_stream" data-item="moonbitstack/moonrand/chacha::ChaCha20::set_stream">
+        <div class="ref__sig"><code><span class="nw">set_stream(self : ChaCha20</span><wbr>, <span class="nw">stream : UInt64) -&gt; Unit</span></code></div>
+        <div class="ref__doc"><p>Select an independent 64-bit stream ID stored in nonce words 0 and 1.</p></div>
+      </div>
+      <div class="ref__item" id="i-chacha-chacha20-stream_id" data-item="moonbitstack/moonrand/chacha::ChaCha20::stream_id">
+        <div class="ref__sig"><code><span class="nw">stream_id(self : ChaCha20) -&gt; UInt64</span></code></div>
+        <div class="ref__doc"><p>Current 64-bit stream ID from nonce words 0 and 1.</p></div>
       </div>
       <div class="ref__item" id="i-chacha-chacha20-with_nonce" data-item="moonbitstack/moonrand/chacha::ChaCha20::with_nonce">
         <div class="ref__sig"><code><span class="nw">with_nonce(seed : BytesView</span><wbr>, <span class="nw">nonce0 : UInt32</span><wbr>, <span class="nw">nonce1 : UInt32</span><wbr>, <span class="nw">nonce2 : UInt32</span><wbr>, <span class="nw">ctr : UInt32) -&gt; ChaCha20</span></code></div>
         <div class="ref__doc"><p>Start from a seed, a 96-bit nonce in three words, and a block counter: one key can feed several streams that never meet.</p></div>
       </div>
+      <div class="ref__item" id="i-chacha-chacha20-word_pos" data-item="moonbitstack/moonrand/chacha::ChaCha20::word_pos">
+        <div class="ref__sig"><code><span class="nw">word_pos(self : ChaCha20) -&gt; UInt64</span></code></div>
+        <div class="ref__doc"><p>Current offset in 32-bit keystream words since block counter zero.</p></div>
+      </div>
       <div class="ref__item" id="i-chacha-chacha8-advance" data-item="moonbitstack/moonrand/chacha::ChaCha8::advance">
         <div class="ref__sig"><code><span class="nw">advance(self : ChaCha8</span><wbr>, <span class="nw">n : UInt64) -&gt; Unit</span></code></div>
-        <div class="ref__doc"><p>Skip the next <code>n</code> 64-bit draws. The counter names the block, so this is a seek rather than a march: <code>advance</code> costs the same for one draw as for 2^40.</p></div>
+        <div class="ref__doc"><p>Skip the next <code>n</code> 64-bit draws in O(1) via the block counter.</p></div>
       </div>
       <div class="ref__item" id="i-chacha-chacha8-fill" data-item="moonbitstack/moonrand/chacha::ChaCha8::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
@@ -417,13 +641,29 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">next_u64(self) -&gt; UInt64</span></code></div>
         <div class="ref__doc"><p>The contract&#x27;s draw: one 64-bit word.</p></div>
       </div>
+      <div class="ref__item" id="i-chacha-chacha8-reseed" data-item="moonbitstack/moonrand/chacha::ChaCha8::reseed">
+        <div class="ref__sig"><code><span class="nw">reseed(self : ChaCha8</span><wbr>, <span class="nw">seed : BytesView) -&gt; Unit</span></code></div>
+        <div class="ref__doc"><p>Replace key material in place, wipe the buffered block, and reset the block counter to zero.</p></div>
+      </div>
       <div class="ref__item" id="i-chacha-chacha8-seed_size" data-item="moonbitstack/moonrand/chacha::ChaCha8::seed_size">
         <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
         <div class="ref__doc"><p>How many bytes a seed is.</p></div>
       </div>
+      <div class="ref__item" id="i-chacha-chacha8-set_stream" data-item="moonbitstack/moonrand/chacha::ChaCha8::set_stream">
+        <div class="ref__sig"><code><span class="nw">set_stream(self : ChaCha8</span><wbr>, <span class="nw">stream : UInt64) -&gt; Unit</span></code></div>
+        <div class="ref__doc"><p>Select an independent 64-bit stream ID stored in nonce words 0 and 1, invalidating any buffered keystream block.</p></div>
+      </div>
+      <div class="ref__item" id="i-chacha-chacha8-stream_id" data-item="moonbitstack/moonrand/chacha::ChaCha8::stream_id">
+        <div class="ref__sig"><code><span class="nw">stream_id(self : ChaCha8) -&gt; UInt64</span></code></div>
+        <div class="ref__doc"><p>Current 64-bit stream ID from nonce words 0 and 1.</p></div>
+      </div>
       <div class="ref__item" id="i-chacha-chacha8-with_nonce" data-item="moonbitstack/moonrand/chacha::ChaCha8::with_nonce">
         <div class="ref__sig"><code><span class="nw">with_nonce(seed : BytesView</span><wbr>, <span class="nw">nonce0 : UInt32</span><wbr>, <span class="nw">nonce1 : UInt32</span><wbr>, <span class="nw">nonce2 : UInt32</span><wbr>, <span class="nw">ctr : UInt32) -&gt; ChaCha8</span></code></div>
         <div class="ref__doc"><p>Start from a seed, a 96-bit nonce in three words, and a block counter: one key can feed several streams that never meet.</p></div>
+      </div>
+      <div class="ref__item" id="i-chacha-chacha8-word_pos" data-item="moonbitstack/moonrand/chacha::ChaCha8::word_pos">
+        <div class="ref__sig"><code><span class="nw">word_pos(self : ChaCha8) -&gt; UInt64</span></code></div>
+        <div class="ref__doc"><p>Current offset in 32-bit keystream words since block counter zero.</p></div>
       </div>
     </div>
   </section>
@@ -918,9 +1158,32 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
   <section class="ref__pkg" id="pkg-key">
     <header class="ref__pkgh">
       <p class="kicker">10 / splittable keys</p>
-      <h2><code>moonbitstack/moonrand/key</code><small>6 items</small></h2>
+      <h2><code>moonbitstack/moonrand/key</code><small>14 items</small></h2>
       <p class="ref__intro">Stateless Threefry-backed splittable parallel RNG keys.</p>
     </header>
+    <p class="ref__label">types</p>
+    <article class="ref__type" id="i-key-keyrng" data-item="moonbitstack/moonrand/key::KeyRng">
+      <header class="ref__head">
+        <h3><code>KeyRng</code></h3>
+        <span class="ref__implements">Rng</span>
+      </header>
+      <div class="ref__sig"><code><span class="nw">pub struct KeyRng</span></code></div>
+      <div class="ref__doc"><p>Lightweight <code>@contract.Rng</code> adapter over an immutable <code>Key</code> and local counter, bridging pure functional keys to every distribution and sampler.</p></div>
+      <div class="ref__methods">
+      <div class="ref__item" id="i-key-keyrng-fill" data-item="moonbitstack/moonrand/key::KeyRng::fill">
+        <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
+        <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
+      </div>
+      <div class="ref__item" id="i-key-keyrng-next_u32" data-item="moonbitstack/moonrand/key::KeyRng::next_u32">
+        <div class="ref__sig"><code><span class="nw">next_u32(Self) -&gt; UInt32</span></code></div>
+        <div class="ref__doc"><p>The contract&#x27;s draw: one 32-bit word.</p></div>
+      </div>
+      <div class="ref__item" id="i-key-keyrng-next_u64" data-item="moonbitstack/moonrand/key::KeyRng::next_u64">
+        <div class="ref__sig"><code><span class="nw">next_u64(self) -&gt; UInt64</span></code></div>
+        <div class="ref__doc"><p>The contract&#x27;s draw: one 64-bit word.</p></div>
+      </div>
+      </div>
+    </article>
     <p class="ref__label">functions</p>
     <div class="ref__list">
       <div class="ref__item" id="i-key-key-fold_in" data-item="moonbitstack/moonrand/key::Key::fold_in">
@@ -929,6 +1192,10 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
       </div>
       <div class="ref__item" id="i-key-key-hash_at" data-item="moonbitstack/moonrand/key::Key::hash_at">
         <div class="ref__sig"><code><span class="nw">hash_at(self : Key</span><wbr>, <span class="nw">index : UInt64) -&gt; UInt64</span></code></div>
+        <div class="ref__doc"><p>Part of the generator&#x27;s surface.</p></div>
+      </div>
+      <div class="ref__item" id="i-key-key-hash_at_with" data-item="moonbitstack/moonrand/key::Key::hash_at_with">
+        <div class="ref__sig"><code><span class="nw">hash_at_with(self : Key</span><wbr>, <span class="nw">index : UInt64</span><wbr>, <span class="nw">backend : Backend) -&gt; UInt64</span></code></div>
         <div class="ref__doc"><p>Part of the generator&#x27;s surface.</p></div>
       </div>
       <div class="ref__item" id="i-key-key-new" data-item="moonbitstack/moonrand/key::Key::new">
@@ -943,22 +1210,42 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">split_n(self : Key</span><wbr>, <span class="nw">n : Int32) -&gt; Array[Key]</span></code></div>
         <div class="ref__doc"><p>Part of the generator&#x27;s surface.</p></div>
       </div>
+      <div class="ref__item" id="i-key-key-to_rng" data-item="moonbitstack/moonrand/key::Key::to_rng">
+        <div class="ref__sig"><code><span class="nw">to_rng(self : Key) -&gt; KeyRng</span></code></div>
+        <div class="ref__doc"><p>Adapt <code>self</code> into a stateful <code>@contract.Rng</code> starting at counter zero.</p></div>
+      </div>
+      <div class="ref__item" id="i-key-key-to_rng_with" data-item="moonbitstack/moonrand/key::Key::to_rng_with">
+        <div class="ref__sig"><code><span class="nw">to_rng_with(self : Key</span><wbr>, <span class="nw">backend : Backend) -&gt; KeyRng</span></code></div>
+        <div class="ref__doc"><p>Adapt <code>self</code> into a stateful <code>@contract.Rng</code> backed by <code>backend</code>.</p></div>
+      </div>
       <div class="ref__item" id="i-key-key-uniform_f64" data-item="moonbitstack/moonrand/key::Key::uniform_f64">
         <div class="ref__sig"><code><span class="nw">uniform_f64(self : Key</span><wbr>, <span class="nw">index : UInt64) -&gt; Double</span></code></div>
         <div class="ref__doc"><p>Part of the generator&#x27;s surface.</p></div>
+      </div>
+      <div class="ref__item" id="i-key-key-with_backend" data-item="moonbitstack/moonrand/key::Key::with_backend">
+        <div class="ref__sig"><code><span class="nw">with_backend(seed : UInt64</span><wbr>, <span class="nw">backend : Backend) -&gt; Key</span></code></div>
+        <div class="ref__doc"><p>Create a <code>Key</code> using the specified counter-based cipher backend.</p></div>
       </div>
     </div>
   </section>
   <section class="ref__pkg" id="pkg-laws">
     <header class="ref__pkgh">
       <p class="kicker">11 / formal laws</p>
-      <h2><code>moonbitstack/moonrand/laws</code><small>5 items</small></h2>
+      <h2><code>moonbitstack/moonrand/laws</code><small>9 items</small></h2>
       <p class="ref__intro">Machine-checked Z3 invariants for splittable key arithmetic.</p>
     </header>
     <p class="ref__label">functions</p>
     <div class="ref__list">
+      <div class="ref__item" id="i-laws-law_alias_bucket_in_bounds" data-item="moonbitstack/moonrand/laws::law_alias_bucket_in_bounds">
+        <div class="ref__sig"><code><span class="nw">pub fn law_alias_bucket_in_bounds(n : Int32</span><wbr>, <span class="nw">idx : Int32</span><wbr>, <span class="nw">alias_idx : Int32) -&gt; Bool where</span></code></div>
+        <div class="ref__doc"><p>Part of the package&#x27;s surface.</p></div>
+      </div>
       <div class="ref__item" id="i-laws-law_counter_window_nonneg" data-item="moonbitstack/moonrand/laws::law_counter_window_nonneg">
         <div class="ref__sig"><code><span class="nw">pub fn law_counter_window_nonneg(start : Int32</span><wbr>, <span class="nw">count : Int32) -&gt; Bool where</span></code></div>
+        <div class="ref__doc"><p>Part of the package&#x27;s surface.</p></div>
+      </div>
+      <div class="ref__item" id="i-laws-law_feistel_bijection_domain" data-item="moonbitstack/moonrand/laws::law_feistel_bijection_domain">
+        <div class="ref__sig"><code><span class="nw">pub fn law_feistel_bijection_domain(n : Int32</span><wbr>, <span class="nw">i : Int32</span><wbr>, <span class="nw">a : Int32</span><wbr>, <span class="nw">b : Int32) -&gt; Bool where</span></code></div>
         <div class="ref__doc"><p>Part of the package&#x27;s surface.</p></div>
       </div>
       <div class="ref__item" id="i-laws-law_fold_distinct_tags" data-item="moonbitstack/moonrand/laws::law_fold_distinct_tags">
@@ -968,6 +1255,14 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
       <div class="ref__item" id="i-laws-law_index_offset_monotone" data-item="moonbitstack/moonrand/laws::law_index_offset_monotone">
         <div class="ref__sig"><code><span class="nw">pub fn law_index_offset_monotone(base : Int32</span><wbr>, <span class="nw">idx : Int32) -&gt; Bool where</span></code></div>
         <div class="ref__doc"><p>Part of the package&#x27;s surface.</p></div>
+      </div>
+      <div class="ref__item" id="i-laws-law_key_split_disjoint_domain" data-item="moonbitstack/moonrand/laws::law_key_split_disjoint_domain">
+        <div class="ref__sig"><code><span class="nw">pub fn law_key_split_disjoint_domain(k0 : Int32</span><wbr>, <span class="nw">k1 : Int32</span><wbr>, <span class="nw">tag0 : Int32</span><wbr>, <span class="nw">tag1 : Int32) -&gt; Bool where</span></code></div>
+        <div class="ref__doc"><p>Part of the package&#x27;s surface.</p></div>
+      </div>
+      <div class="ref__item" id="i-laws-law_lemire_threshold_safe" data-item="moonbitstack/moonrand/laws::law_lemire_threshold_safe">
+        <div class="ref__sig"><code><span class="nw">pub fn law_lemire_threshold_safe(bound : Int32</span><wbr>, <span class="nw">rem : Int32) -&gt; Bool where</span></code></div>
+        <div class="ref__doc"><p>Theorem set II: Lemire threshold safety, Feistel domain closure, alias bucket bounds, and disjoint key-split domains.</p></div>
       </div>
       <div class="ref__item" id="i-laws-law_split_count_nonneg" data-item="moonbitstack/moonrand/laws::law_split_count_nonneg">
         <div class="ref__sig"><code><span class="nw">pub fn law_split_count_nonneg(n : Int32) -&gt; Bool where</span></code></div>
@@ -1741,9 +2036,85 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
       </div>
     </div>
   </section>
+  <section class="ref__pkg" id="pkg-qmc">
+    <header class="ref__pkgh">
+      <p class="kicker">19 / </p>
+      <h2><code>moonbitstack/moonrand/qmc</code><small>14 items</small></h2>
+      <p class="ref__intro"></p>
+    </header>
+    <p class="ref__label">types</p>
+    <article class="ref__type" id="i-qmc-halton" data-item="moonbitstack/moonrand/qmc::Halton">
+      <header class="ref__head">
+        <h3><code>Halton</code></h3>
+        <span class="ref__implements"></span>
+      </header>
+      <div class="ref__sig"><code><span class="nw">pub struct Halton</span></code></div>
+      <div class="ref__doc"><p>Halton generator for up to 32 dimensions.</p></div>
+      <div class="ref__methods">
+      <div class="ref__item" id="i-qmc-halton-dim" data-item="moonbitstack/moonrand/qmc::Halton::dim">
+        <div class="ref__sig"><code><span class="nw">dim(self : Halton) -&gt; Int32</span></code></div>
+        <div class="ref__doc"><p>Dimension of generated points.</p></div>
+      </div>
+      <div class="ref__item" id="i-qmc-halton-fast_forward" data-item="moonbitstack/moonrand/qmc::Halton::fast_forward">
+        <div class="ref__sig"><code><span class="nw">fast_forward(self : Halton</span><wbr>, <span class="nw">target : UInt64) -&gt; Unit</span></code></div>
+        <div class="ref__doc"><p>Jump directly to index <code>target</code> in O(1).</p></div>
+      </div>
+      <div class="ref__item" id="i-qmc-halton-index" data-item="moonbitstack/moonrand/qmc::Halton::index">
+        <div class="ref__sig"><code><span class="nw">index(self : Halton) -&gt; UInt64</span></code></div>
+        <div class="ref__doc"><p>Index of the next point to be emitted.</p></div>
+      </div>
+      <div class="ref__item" id="i-qmc-halton-new" data-item="moonbitstack/moonrand/qmc::Halton::new">
+        <div class="ref__sig"><code><span class="nw">new(dim~ : Int32</span><wbr>, <span class="nw">scramble? : Bool</span><wbr>, <span class="nw">seed? : UInt64) -&gt; Halton</span></code></div>
+        <div class="ref__doc"><p>Construct a <code>dim</code>-dimensional Halton generator (<code>1 &lt;= dim &lt;= 32</code>).</p></div>
+      </div>
+      <div class="ref__item" id="i-qmc-halton-next_point" data-item="moonbitstack/moonrand/qmc::Halton::next_point">
+        <div class="ref__sig"><code><span class="nw">next_point(self : Halton) -&gt; Array[Double]</span></code></div>
+        <div class="ref__doc"><p>Return the next point in <code>[0, 1)^dim</code>.</p></div>
+      </div>
+      <div class="ref__item" id="i-qmc-halton-reset" data-item="moonbitstack/moonrand/qmc::Halton::reset">
+        <div class="ref__sig"><code><span class="nw">reset(self : Halton) -&gt; Unit</span></code></div>
+        <div class="ref__doc"><p>Reset back to index 0.</p></div>
+      </div>
+      </div>
+    </article>
+    <article class="ref__type" id="i-qmc-sobol" data-item="moonbitstack/moonrand/qmc::Sobol">
+      <header class="ref__head">
+        <h3><code>Sobol</code></h3>
+        <span class="ref__implements"></span>
+      </header>
+      <div class="ref__sig"><code><span class="nw">pub struct Sobol</span></code></div>
+      <div class="ref__doc"><p>Multi-dimensional Sobol&#x27; quasi-Monte Carlo low-discrepancy sequence using Joe-Kuo primitive polynomial degrees, coefficients, and initial direction numbers (dimensions 1..21), with optional Laine-Karras Owen nested uniform scrambling.</p><p>Sobol&#x27; generator state for up to 21 dimensions.</p></div>
+      <div class="ref__methods">
+      <div class="ref__item" id="i-qmc-sobol-dim" data-item="moonbitstack/moonrand/qmc::Sobol::dim">
+        <div class="ref__sig"><code><span class="nw">dim(self : Sobol) -&gt; Int32</span></code></div>
+        <div class="ref__doc"><p>Dimension of generated points.</p></div>
+      </div>
+      <div class="ref__item" id="i-qmc-sobol-fast_forward" data-item="moonbitstack/moonrand/qmc::Sobol::fast_forward">
+        <div class="ref__sig"><code><span class="nw">fast_forward(self : Sobol</span><wbr>, <span class="nw">target : UInt64) -&gt; Unit</span></code></div>
+        <div class="ref__doc"><p>Skip directly to point <code>target</code> in O(dim * 32) time via Gray code.</p></div>
+      </div>
+      <div class="ref__item" id="i-qmc-sobol-index" data-item="moonbitstack/moonrand/qmc::Sobol::index">
+        <div class="ref__sig"><code><span class="nw">index(self : Sobol) -&gt; UInt64</span></code></div>
+        <div class="ref__doc"><p>Index of the next point to be emitted.</p></div>
+      </div>
+      <div class="ref__item" id="i-qmc-sobol-new" data-item="moonbitstack/moonrand/qmc::Sobol::new">
+        <div class="ref__sig"><code><span class="nw">new(dim~ : Int32</span><wbr>, <span class="nw">scramble_seed? : UInt64) -&gt; Sobol</span></code></div>
+        <div class="ref__doc"><p>Construct a <code>dim</code>-dimensional Sobol&#x27; sequence generator (<code>1 &lt;= dim &lt;= 21</code>). When <code>scramble_seed</code> is provided, Owen nested uniform scrambling is enabled.</p></div>
+      </div>
+      <div class="ref__item" id="i-qmc-sobol-next_point" data-item="moonbitstack/moonrand/qmc::Sobol::next_point">
+        <div class="ref__sig"><code><span class="nw">next_point(self : Sobol) -&gt; Array[Double]</span></code></div>
+        <div class="ref__doc"><p>Return the next point in <code>[0, 1)^dim</code> using O(dim) Gray-code stepping.</p></div>
+      </div>
+      <div class="ref__item" id="i-qmc-sobol-reset" data-item="moonbitstack/moonrand/qmc::Sobol::reset">
+        <div class="ref__sig"><code><span class="nw">reset(self : Sobol) -&gt; Unit</span></code></div>
+        <div class="ref__doc"><p>Reset sequence back to index 0.</p></div>
+      </div>
+      </div>
+    </article>
+  </section>
   <section class="ref__pkg" id="pkg-sfc">
     <header class="ref__pkgh">
-      <p class="kicker">19 / SFC</p>
+      <p class="kicker">20 / SFC</p>
       <h2><code>moonbitstack/moonrand/sfc</code><small>7 items</small></h2>
       <p class="ref__intro">Chris Doty-Humphrey&#x27;s chaotic generator: three words, a counter, a carry.</p>
     </header>
@@ -1781,7 +2152,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
   </section>
   <section class="ref__pkg" id="pkg-splitmix">
     <header class="ref__pkgh">
-      <p class="kicker">20 / SplitMix</p>
+      <p class="kicker">21 / SplitMix</p>
       <h2><code>moonbitstack/moonrand/splitmix</code><small>8 items</small></h2>
       <p class="ref__intro">A counter through a finalizer: the seed expander, as a generator.</p>
     </header>
@@ -1823,7 +2194,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
   </section>
   <section class="ref__pkg" id="pkg-squares">
     <header class="ref__pkgh">
-      <p class="kicker">21 / squares</p>
+      <p class="kicker">22 / squares</p>
       <h2><code>moonbitstack/moonrand/squares</code><small>8 items</small></h2>
       <p class="ref__intro">Widynski&#x27;s Squares, and the middle-square family it descends from.</p>
     </header>
@@ -1865,12 +2236,60 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
   </section>
   <section class="ref__pkg" id="pkg-threefry">
     <header class="ref__pkgh">
-      <p class="kicker">22 / counter based</p>
-      <h2><code>moonbitstack/moonrand/threefry</code><small>33 items</small></h2>
+      <p class="kicker">23 / counter based</p>
+      <h2><code>moonbitstack/moonrand/threefry</code><small>45 items</small></h2>
       <p class="ref__intro">Random123&#x27;s Threefry: the same idea without a multiply.</p>
     </header>
     <p class="ref__label">functions</p>
     <div class="ref__list">
+      <div class="ref__item" id="i-threefry-threefry2x32_block" data-item="moonbitstack/moonrand/threefry::threefry2x32_block">
+        <div class="ref__sig"><code><span class="nw">pub fn threefry2x32_block(k0 : UInt32</span><wbr>, <span class="nw">k1 : UInt32</span><wbr>, <span class="nw">c0 : UInt32</span><wbr>, <span class="nw">c1 : UInt32) -&gt; (UInt32</span><wbr>, <span class="nw">UInt32)</span></code></div>
+        <div class="ref__doc"><p>Evaluate the stateless JAX-compatible <code>threefry2x32</code> block function on <code>(k0, k1)</code> and counter <code>(c0, c1)</code>.</p></div>
+      </div>
+      <div class="ref__item" id="i-threefry-threefry2x32-advance" data-item="moonbitstack/moonrand/threefry::Threefry2x32::advance">
+        <div class="ref__sig"><code><span class="nw">advance(self : Threefry2x32</span><wbr>, <span class="nw">n : UInt64) -&gt; Unit</span></code></div>
+        <div class="ref__doc"><p>Skip <code>n</code> 64-bit draws by stepping the counter.</p></div>
+      </div>
+      <div class="ref__item" id="i-threefry-threefry2x32-fill" data-item="moonbitstack/moonrand/threefry::Threefry2x32::fill">
+        <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
+        <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
+      </div>
+      <div class="ref__item" id="i-threefry-threefry2x32-fold_in" data-item="moonbitstack/moonrand/threefry::Threefry2x32::fold_in">
+        <div class="ref__sig"><code><span class="nw">fold_in(self : Threefry2x32</span><wbr>, <span class="nw">data : UInt64) -&gt; Threefry2x32</span></code></div>
+        <div class="ref__doc"><p>Fold integer <code>data</code> into the stream key, producing a new independent stream.</p></div>
+      </div>
+      <div class="ref__item" id="i-threefry-threefry2x32-from_seed" data-item="moonbitstack/moonrand/threefry::Threefry2x32::from_seed">
+        <div class="ref__sig"><code><span class="nw">from_seed(seed : BytesView) -&gt; Threefry2x32</span></code></div>
+        <div class="ref__doc"><p>Rebuild from a seed of seed_size bytes.</p></div>
+      </div>
+      <div class="ref__item" id="i-threefry-threefry2x32-new" data-item="moonbitstack/moonrand/threefry::Threefry2x32::new">
+        <div class="ref__sig"><code><span class="nw">new(seed : BytesView) -&gt; Threefry2x32</span></code></div>
+        <div class="ref__doc"><p>A generator keyed from eight bytes.</p></div>
+      </div>
+      <div class="ref__item" id="i-threefry-threefry2x32-next_u32" data-item="moonbitstack/moonrand/threefry::Threefry2x32::next_u32">
+        <div class="ref__sig"><code><span class="nw">next_u32(self) -&gt; UInt32</span></code></div>
+        <div class="ref__doc"><p>The contract&#x27;s draw: one 32-bit word.</p></div>
+      </div>
+      <div class="ref__item" id="i-threefry-threefry2x32-next_u64" data-item="moonbitstack/moonrand/threefry::Threefry2x32::next_u64">
+        <div class="ref__sig"><code><span class="nw">next_u64(self) -&gt; UInt64</span></code></div>
+        <div class="ref__doc"><p>The contract&#x27;s draw: one 64-bit word.</p></div>
+      </div>
+      <div class="ref__item" id="i-threefry-threefry2x32-seed_size" data-item="moonbitstack/moonrand/threefry::Threefry2x32::seed_size">
+        <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
+        <div class="ref__doc"><p>How many bytes a seed is.</p></div>
+      </div>
+      <div class="ref__item" id="i-threefry-threefry2x32-split" data-item="moonbitstack/moonrand/threefry::Threefry2x32::split">
+        <div class="ref__sig"><code><span class="nw">split(self : Threefry2x32) -&gt; (Threefry2x32</span><wbr>, <span class="nw">Threefry2x32)</span></code></div>
+        <div class="ref__doc"><p>Split <code>self</code> into two statistically independent parallel streams.</p></div>
+      </div>
+      <div class="ref__item" id="i-threefry-threefry2x32-stream" data-item="moonbitstack/moonrand/threefry::Threefry2x32::stream">
+        <div class="ref__sig"><code><span class="nw">stream(self : Threefry2x32</span><wbr>, <span class="nw">stream_id : UInt64) -&gt; Threefry2x32</span></code></div>
+        <div class="ref__doc"><p>Derive an independent parallel substream indexed by <code>stream_id</code>.</p></div>
+      </div>
+      <div class="ref__item" id="i-threefry-threefry2x32-with_key" data-item="moonbitstack/moonrand/threefry::Threefry2x32::with_key">
+        <div class="ref__sig"><code><span class="nw">with_key(k0 : UInt32</span><wbr>, <span class="nw">k1 : UInt32) -&gt; Threefry2x32</span></code></div>
+        <div class="ref__doc"><p>A generator with the key <code>k0</code>, <code>k1</code> and a zero counter.</p></div>
+      </div>
       <div class="ref__item" id="i-threefry-threefry2x64-advance" data-item="moonbitstack/moonrand/threefry::Threefry2x64::advance">
         <div class="ref__sig"><code><span class="nw">advance(self : Threefry2x64</span><wbr>, <span class="nw">n : UInt64) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Skip <code>n</code> 64-bit draws by stepping the counter.</p></div>
@@ -2007,7 +2426,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
   </section>
   <section class="ref__pkg" id="pkg-well">
     <header class="ref__pkgh">
-      <p class="kicker">23 / WELL</p>
+      <p class="kicker">24 / WELL</p>
       <h2><code>moonbitstack/moonrand/well</code><small>14 items</small></h2>
       <p class="ref__intro">Well-equidistributed long-period registers, 512 and 1024 bits.</p>
     </header>
@@ -2073,7 +2492,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
   </section>
   <section class="ref__pkg" id="pkg-xorshift">
     <header class="ref__pkgh">
-      <p class="kicker">24 / xorshift</p>
+      <p class="kicker">25 / xorshift</p>
       <h2><code>moonbitstack/moonrand/xorshift</code><small>35 items</small></h2>
       <p class="ref__intro">Marsaglia&#x27;s shifts, from 32 bits of state to XORWOW.</p>
     </header>
@@ -2223,8 +2642,8 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
   </section>
   <section class="ref__pkg" id="pkg-xoshiro">
     <header class="ref__pkgh">
-      <p class="kicker">25 / xoshiro</p>
-      <h2><code>moonbitstack/moonrand/xoshiro</code><small>81 items</small></h2>
+      <p class="kicker">26 / xoshiro</p>
+      <h2><code>moonbitstack/moonrand/xoshiro</code><small>95 items</small></h2>
       <p class="ref__intro">Vigna&#x27;s shift-register family, 128 and 256 and 512 bits of state.</p>
     </header>
     <p class="ref__label">functions</p>
@@ -2239,19 +2658,19 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
       </div>
       <div class="ref__item" id="i-xoshiro-xoroshiro128p-from_state" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro128p::from_state">
         <div class="ref__sig"><code><span class="nw">from_state(s : FixedArray[UInt64]) -&gt; Xoroshiro128p</span></code></div>
-        <div class="ref__doc"><p>A generator whose state is <code>s</code>, taken as given: 2 words, no expansion, so a published state reproduces the published stream.</p></div>
+        <div class="ref__doc"><p>Start from a state you already have, unchanged.</p></div>
       </div>
       <div class="ref__item" id="i-xoshiro-xoroshiro128p-jump" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro128p::jump">
         <div class="ref__sig"><code><span class="nw">jump(self : Xoroshiro128p) -&gt; Unit</span></code></div>
-        <div class="ref__doc"><p>Skip 2^64 draws.</p></div>
+        <div class="ref__doc"><p>A fixed distance ahead, by the reference polynomial.</p></div>
       </div>
       <div class="ref__item" id="i-xoshiro-xoroshiro128p-long_jump" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro128p::long_jump">
         <div class="ref__sig"><code><span class="nw">long_jump(self : Xoroshiro128p) -&gt; Unit</span></code></div>
-        <div class="ref__doc"><p>Skip 2^96 draws.</p></div>
+        <div class="ref__doc"><p>Further ahead than jump, the same way.</p></div>
       </div>
       <div class="ref__item" id="i-xoshiro-xoroshiro128p-new" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro128p::new">
         <div class="ref__sig"><code><span class="nw">new(seed : BytesView) -&gt; Xoroshiro128p</span></code></div>
-        <div class="ref__doc"><p>A generator seeded from 16 bytes, expanded through SplitMix64.</p></div>
+        <div class="ref__doc"><p>Seed it: the bytes go through SplitMix64, a short seed padded.</p></div>
       </div>
       <div class="ref__item" id="i-xoshiro-xoroshiro128p-next_u32" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro128p::next_u32">
         <div class="ref__sig"><code><span class="nw">next_u32(Self) -&gt; UInt32</span></code></div>
@@ -2275,19 +2694,19 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
       </div>
       <div class="ref__item" id="i-xoshiro-xoroshiro128pp-from_state" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro128pp::from_state">
         <div class="ref__sig"><code><span class="nw">from_state(s : FixedArray[UInt64]) -&gt; Xoroshiro128pp</span></code></div>
-        <div class="ref__doc"><p>A generator whose state is <code>s</code>, taken as given: 2 words, no expansion, so a published state reproduces the published stream.</p></div>
+        <div class="ref__doc"><p>Start from a state you already have, unchanged.</p></div>
       </div>
       <div class="ref__item" id="i-xoshiro-xoroshiro128pp-jump" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro128pp::jump">
         <div class="ref__sig"><code><span class="nw">jump(self : Xoroshiro128pp) -&gt; Unit</span></code></div>
-        <div class="ref__doc"><p>Skip 2^64 draws.</p></div>
+        <div class="ref__doc"><p>A fixed distance ahead, by the reference polynomial.</p></div>
       </div>
       <div class="ref__item" id="i-xoshiro-xoroshiro128pp-long_jump" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro128pp::long_jump">
         <div class="ref__sig"><code><span class="nw">long_jump(self : Xoroshiro128pp) -&gt; Unit</span></code></div>
-        <div class="ref__doc"><p>Skip 2^96 draws.</p></div>
+        <div class="ref__doc"><p>Further ahead than jump, the same way.</p></div>
       </div>
       <div class="ref__item" id="i-xoshiro-xoroshiro128pp-new" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro128pp::new">
         <div class="ref__sig"><code><span class="nw">new(seed : BytesView) -&gt; Xoroshiro128pp</span></code></div>
-        <div class="ref__doc"><p>A generator seeded from 16 bytes, expanded through SplitMix64.</p></div>
+        <div class="ref__doc"><p>Seed it: the bytes go through SplitMix64, a short seed padded.</p></div>
       </div>
       <div class="ref__item" id="i-xoshiro-xoroshiro128pp-next_u32" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro128pp::next_u32">
         <div class="ref__sig"><code><span class="nw">next_u32(Self) -&gt; UInt32</span></code></div>
@@ -2311,19 +2730,19 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
       </div>
       <div class="ref__item" id="i-xoshiro-xoroshiro128ss-from_state" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro128ss::from_state">
         <div class="ref__sig"><code><span class="nw">from_state(s : FixedArray[UInt64]) -&gt; Xoroshiro128ss</span></code></div>
-        <div class="ref__doc"><p>A generator whose state is <code>s</code>, taken as given: 2 words, no expansion, so a published state reproduces the published stream.</p></div>
+        <div class="ref__doc"><p>Start from a state you already have, unchanged.</p></div>
       </div>
       <div class="ref__item" id="i-xoshiro-xoroshiro128ss-jump" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro128ss::jump">
         <div class="ref__sig"><code><span class="nw">jump(self : Xoroshiro128ss) -&gt; Unit</span></code></div>
-        <div class="ref__doc"><p>Skip 2^64 draws.</p></div>
+        <div class="ref__doc"><p>A fixed distance ahead, by the reference polynomial.</p></div>
       </div>
       <div class="ref__item" id="i-xoshiro-xoroshiro128ss-long_jump" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro128ss::long_jump">
         <div class="ref__sig"><code><span class="nw">long_jump(self : Xoroshiro128ss) -&gt; Unit</span></code></div>
-        <div class="ref__doc"><p>Skip 2^96 draws.</p></div>
+        <div class="ref__doc"><p>Further ahead than jump, the same way.</p></div>
       </div>
       <div class="ref__item" id="i-xoshiro-xoroshiro128ss-new" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro128ss::new">
         <div class="ref__sig"><code><span class="nw">new(seed : BytesView) -&gt; Xoroshiro128ss</span></code></div>
-        <div class="ref__doc"><p>A generator seeded from 16 bytes, expanded through SplitMix64.</p></div>
+        <div class="ref__doc"><p>Seed it: the bytes go through SplitMix64, a short seed padded.</p></div>
       </div>
       <div class="ref__item" id="i-xoshiro-xoroshiro128ss-next_u32" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro128ss::next_u32">
         <div class="ref__sig"><code><span class="nw">next_u32(Self) -&gt; UInt32</span></code></div>
@@ -2337,6 +2756,62 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
         <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
         <div class="ref__doc"><p>How many bytes a seed is.</p></div>
       </div>
+      <div class="ref__item" id="i-xoshiro-xoroshiro64s-fill" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro64s::fill">
+        <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
+        <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
+      </div>
+      <div class="ref__item" id="i-xoshiro-xoroshiro64s-from_seed" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro64s::from_seed">
+        <div class="ref__sig"><code><span class="nw">from_seed(seed : BytesView) -&gt; Xoroshiro64s</span></code></div>
+        <div class="ref__doc"><p>Rebuild from a seed of seed_size bytes.</p></div>
+      </div>
+      <div class="ref__item" id="i-xoshiro-xoroshiro64s-from_state" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro64s::from_state">
+        <div class="ref__sig"><code><span class="nw">from_state(s : FixedArray[UInt32]) -&gt; Xoroshiro64s</span></code></div>
+        <div class="ref__doc"><p>Start from a state you already have, unchanged.</p></div>
+      </div>
+      <div class="ref__item" id="i-xoshiro-xoroshiro64s-new" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro64s::new">
+        <div class="ref__sig"><code><span class="nw">new(seed : BytesView) -&gt; Xoroshiro64s</span></code></div>
+        <div class="ref__doc"><p>Seed it: the bytes go through SplitMix64, a short seed padded.</p></div>
+      </div>
+      <div class="ref__item" id="i-xoshiro-xoroshiro64s-next_u32" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro64s::next_u32">
+        <div class="ref__sig"><code><span class="nw">next_u32(self) -&gt; UInt32</span></code></div>
+        <div class="ref__doc"><p>The contract&#x27;s draw: one 32-bit word.</p></div>
+      </div>
+      <div class="ref__item" id="i-xoshiro-xoroshiro64s-next_u64" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro64s::next_u64">
+        <div class="ref__sig"><code><span class="nw">next_u64(self) -&gt; UInt64</span></code></div>
+        <div class="ref__doc"><p>The contract&#x27;s draw: one 64-bit word.</p></div>
+      </div>
+      <div class="ref__item" id="i-xoshiro-xoroshiro64s-seed_size" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro64s::seed_size">
+        <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
+        <div class="ref__doc"><p>How many bytes a seed is.</p></div>
+      </div>
+      <div class="ref__item" id="i-xoshiro-xoroshiro64ss-fill" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro64ss::fill">
+        <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
+        <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
+      </div>
+      <div class="ref__item" id="i-xoshiro-xoroshiro64ss-from_seed" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro64ss::from_seed">
+        <div class="ref__sig"><code><span class="nw">from_seed(seed : BytesView) -&gt; Xoroshiro64ss</span></code></div>
+        <div class="ref__doc"><p>Rebuild from a seed of seed_size bytes.</p></div>
+      </div>
+      <div class="ref__item" id="i-xoshiro-xoroshiro64ss-from_state" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro64ss::from_state">
+        <div class="ref__sig"><code><span class="nw">from_state(s : FixedArray[UInt32]) -&gt; Xoroshiro64ss</span></code></div>
+        <div class="ref__doc"><p>Start from a state you already have, unchanged.</p></div>
+      </div>
+      <div class="ref__item" id="i-xoshiro-xoroshiro64ss-new" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro64ss::new">
+        <div class="ref__sig"><code><span class="nw">new(seed : BytesView) -&gt; Xoroshiro64ss</span></code></div>
+        <div class="ref__doc"><p>Seed it: the bytes go through SplitMix64, a short seed padded.</p></div>
+      </div>
+      <div class="ref__item" id="i-xoshiro-xoroshiro64ss-next_u32" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro64ss::next_u32">
+        <div class="ref__sig"><code><span class="nw">next_u32(self) -&gt; UInt32</span></code></div>
+        <div class="ref__doc"><p>The contract&#x27;s draw: one 32-bit word.</p></div>
+      </div>
+      <div class="ref__item" id="i-xoshiro-xoroshiro64ss-next_u64" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro64ss::next_u64">
+        <div class="ref__sig"><code><span class="nw">next_u64(self) -&gt; UInt64</span></code></div>
+        <div class="ref__doc"><p>The contract&#x27;s draw: one 64-bit word.</p></div>
+      </div>
+      <div class="ref__item" id="i-xoshiro-xoroshiro64ss-seed_size" data-item="moonbitstack/moonrand/xoshiro::Xoroshiro64ss::seed_size">
+        <div class="ref__sig"><code><span class="nw">seed_size() -&gt; Int32</span></code></div>
+        <div class="ref__doc"><p>How many bytes a seed is.</p></div>
+      </div>
       <div class="ref__item" id="i-xoshiro-xoshiro256p-fill" data-item="moonbitstack/moonrand/xoshiro::Xoshiro256p::fill">
         <div class="ref__sig"><code><span class="nw">fill(Self</span><wbr>, <span class="nw">FixedArray[Byte]) -&gt; Unit</span></code></div>
         <div class="ref__doc"><p>Fill a byte array from the stream.</p></div>
@@ -2347,7 +2822,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
       </div>
       <div class="ref__item" id="i-xoshiro-xoshiro256p-from_state" data-item="moonbitstack/moonrand/xoshiro::Xoshiro256p::from_state">
         <div class="ref__sig"><code><span class="nw">from_state(s : FixedArray[UInt64]) -&gt; Xoshiro256p</span></code></div>
-        <div class="ref__doc"><p>A generator whose state is <code>s</code>, taken as given: 4 words, no expansion, so a published state reproduces the published stream.</p></div>
+        <div class="ref__doc"><p>Start from a state you already have, unchanged.</p></div>
       </div>
       <div class="ref__item" id="i-xoshiro-xoshiro256p-jump" data-item="moonbitstack/moonrand/xoshiro::Xoshiro256p::jump">
         <div class="ref__sig"><code><span class="nw">jump(self : Xoshiro256p) -&gt; Unit</span></code></div>
@@ -2359,7 +2834,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
       </div>
       <div class="ref__item" id="i-xoshiro-xoshiro256p-new" data-item="moonbitstack/moonrand/xoshiro::Xoshiro256p::new">
         <div class="ref__sig"><code><span class="nw">new(seed : BytesView) -&gt; Xoshiro256p</span></code></div>
-        <div class="ref__doc"><p>A generator seeded from 32 bytes, expanded through SplitMix64.</p></div>
+        <div class="ref__doc"><p>Seed it: the bytes go through SplitMix64, a short seed padded.</p></div>
       </div>
       <div class="ref__item" id="i-xoshiro-xoshiro256p-next_u32" data-item="moonbitstack/moonrand/xoshiro::Xoshiro256p::next_u32">
         <div class="ref__sig"><code><span class="nw">next_u32(Self) -&gt; UInt32</span></code></div>
@@ -2383,7 +2858,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
       </div>
       <div class="ref__item" id="i-xoshiro-xoshiro256pp-from_state" data-item="moonbitstack/moonrand/xoshiro::Xoshiro256pp::from_state">
         <div class="ref__sig"><code><span class="nw">from_state(s : FixedArray[UInt64]) -&gt; Xoshiro256pp</span></code></div>
-        <div class="ref__doc"><p>A generator whose state is <code>s</code>, taken as given: 4 words, no expansion, so a published state reproduces the published stream.</p></div>
+        <div class="ref__doc"><p>Start from a state you already have, unchanged.</p></div>
       </div>
       <div class="ref__item" id="i-xoshiro-xoshiro256pp-jump" data-item="moonbitstack/moonrand/xoshiro::Xoshiro256pp::jump">
         <div class="ref__sig"><code><span class="nw">jump(self : Xoshiro256pp) -&gt; Unit</span></code></div>
@@ -2395,7 +2870,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
       </div>
       <div class="ref__item" id="i-xoshiro-xoshiro256pp-new" data-item="moonbitstack/moonrand/xoshiro::Xoshiro256pp::new">
         <div class="ref__sig"><code><span class="nw">new(seed : BytesView) -&gt; Xoshiro256pp</span></code></div>
-        <div class="ref__doc"><p>A generator seeded from 32 bytes, expanded through SplitMix64.</p></div>
+        <div class="ref__doc"><p>Seed it: the bytes go through SplitMix64, a short seed padded.</p></div>
       </div>
       <div class="ref__item" id="i-xoshiro-xoshiro256pp-next_u32" data-item="moonbitstack/moonrand/xoshiro::Xoshiro256pp::next_u32">
         <div class="ref__sig"><code><span class="nw">next_u32(Self) -&gt; UInt32</span></code></div>
@@ -2419,7 +2894,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
       </div>
       <div class="ref__item" id="i-xoshiro-xoshiro256ss-from_state" data-item="moonbitstack/moonrand/xoshiro::Xoshiro256ss::from_state">
         <div class="ref__sig"><code><span class="nw">from_state(s : FixedArray[UInt64]) -&gt; Xoshiro256ss</span></code></div>
-        <div class="ref__doc"><p>A generator whose state is <code>s</code>, taken as given: 4 words, no expansion, so a published state reproduces the published stream.</p></div>
+        <div class="ref__doc"><p>Start from a state you already have, unchanged.</p></div>
       </div>
       <div class="ref__item" id="i-xoshiro-xoshiro256ss-jump" data-item="moonbitstack/moonrand/xoshiro::Xoshiro256ss::jump">
         <div class="ref__sig"><code><span class="nw">jump(self : Xoshiro256ss) -&gt; Unit</span></code></div>
@@ -2431,7 +2906,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
       </div>
       <div class="ref__item" id="i-xoshiro-xoshiro256ss-new" data-item="moonbitstack/moonrand/xoshiro::Xoshiro256ss::new">
         <div class="ref__sig"><code><span class="nw">new(seed : BytesView) -&gt; Xoshiro256ss</span></code></div>
-        <div class="ref__doc"><p>A generator seeded from 32 bytes, expanded through SplitMix64.</p></div>
+        <div class="ref__doc"><p>Seed it: the bytes go through SplitMix64, a short seed padded.</p></div>
       </div>
       <div class="ref__item" id="i-xoshiro-xoshiro256ss-next_u32" data-item="moonbitstack/moonrand/xoshiro::Xoshiro256ss::next_u32">
         <div class="ref__sig"><code><span class="nw">next_u32(Self) -&gt; UInt32</span></code></div>
@@ -2455,7 +2930,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
       </div>
       <div class="ref__item" id="i-xoshiro-xoshiro512p-from_state" data-item="moonbitstack/moonrand/xoshiro::Xoshiro512p::from_state">
         <div class="ref__sig"><code><span class="nw">from_state(s : FixedArray[UInt64]) -&gt; Xoshiro512p</span></code></div>
-        <div class="ref__doc"><p>A generator whose state is <code>s</code>, taken as given: 8 words, no expansion, so a published state reproduces the published stream.</p></div>
+        <div class="ref__doc"><p>Start from a state you already have, unchanged.</p></div>
       </div>
       <div class="ref__item" id="i-xoshiro-xoshiro512p-jump" data-item="moonbitstack/moonrand/xoshiro::Xoshiro512p::jump">
         <div class="ref__sig"><code><span class="nw">jump(self : Xoshiro512p) -&gt; Unit</span></code></div>
@@ -2467,7 +2942,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
       </div>
       <div class="ref__item" id="i-xoshiro-xoshiro512p-new" data-item="moonbitstack/moonrand/xoshiro::Xoshiro512p::new">
         <div class="ref__sig"><code><span class="nw">new(seed : BytesView) -&gt; Xoshiro512p</span></code></div>
-        <div class="ref__doc"><p>A generator seeded from 64 bytes, expanded through SplitMix64.</p></div>
+        <div class="ref__doc"><p>Seed it: the bytes go through SplitMix64, a short seed padded.</p></div>
       </div>
       <div class="ref__item" id="i-xoshiro-xoshiro512p-next_u32" data-item="moonbitstack/moonrand/xoshiro::Xoshiro512p::next_u32">
         <div class="ref__sig"><code><span class="nw">next_u32(Self) -&gt; UInt32</span></code></div>
@@ -2491,7 +2966,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
       </div>
       <div class="ref__item" id="i-xoshiro-xoshiro512pp-from_state" data-item="moonbitstack/moonrand/xoshiro::Xoshiro512pp::from_state">
         <div class="ref__sig"><code><span class="nw">from_state(s : FixedArray[UInt64]) -&gt; Xoshiro512pp</span></code></div>
-        <div class="ref__doc"><p>A generator whose state is <code>s</code>, taken as given: 8 words, no expansion, so a published state reproduces the published stream.</p></div>
+        <div class="ref__doc"><p>Start from a state you already have, unchanged.</p></div>
       </div>
       <div class="ref__item" id="i-xoshiro-xoshiro512pp-jump" data-item="moonbitstack/moonrand/xoshiro::Xoshiro512pp::jump">
         <div class="ref__sig"><code><span class="nw">jump(self : Xoshiro512pp) -&gt; Unit</span></code></div>
@@ -2503,7 +2978,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
       </div>
       <div class="ref__item" id="i-xoshiro-xoshiro512pp-new" data-item="moonbitstack/moonrand/xoshiro::Xoshiro512pp::new">
         <div class="ref__sig"><code><span class="nw">new(seed : BytesView) -&gt; Xoshiro512pp</span></code></div>
-        <div class="ref__doc"><p>A generator seeded from 64 bytes, expanded through SplitMix64.</p></div>
+        <div class="ref__doc"><p>Seed it: the bytes go through SplitMix64, a short seed padded.</p></div>
       </div>
       <div class="ref__item" id="i-xoshiro-xoshiro512pp-next_u32" data-item="moonbitstack/moonrand/xoshiro::Xoshiro512pp::next_u32">
         <div class="ref__sig"><code><span class="nw">next_u32(Self) -&gt; UInt32</span></code></div>
@@ -2527,7 +3002,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
       </div>
       <div class="ref__item" id="i-xoshiro-xoshiro512ss-from_state" data-item="moonbitstack/moonrand/xoshiro::Xoshiro512ss::from_state">
         <div class="ref__sig"><code><span class="nw">from_state(s : FixedArray[UInt64]) -&gt; Xoshiro512ss</span></code></div>
-        <div class="ref__doc"><p>A generator whose state is <code>s</code>, taken as given: 8 words, no expansion, so a published state reproduces the published stream.</p></div>
+        <div class="ref__doc"><p>Start from a state you already have, unchanged.</p></div>
       </div>
       <div class="ref__item" id="i-xoshiro-xoshiro512ss-jump" data-item="moonbitstack/moonrand/xoshiro::Xoshiro512ss::jump">
         <div class="ref__sig"><code><span class="nw">jump(self : Xoshiro512ss) -&gt; Unit</span></code></div>
@@ -2539,7 +3014,7 @@ assert_true(x &gt;= 0.0 &amp;&amp; x &lt; 1.0)
       </div>
       <div class="ref__item" id="i-xoshiro-xoshiro512ss-new" data-item="moonbitstack/moonrand/xoshiro::Xoshiro512ss::new">
         <div class="ref__sig"><code><span class="nw">new(seed : BytesView) -&gt; Xoshiro512ss</span></code></div>
-        <div class="ref__doc"><p>A generator seeded from 64 bytes, expanded through SplitMix64.</p></div>
+        <div class="ref__doc"><p>Seed it: the bytes go through SplitMix64, a short seed padded.</p></div>
       </div>
       <div class="ref__item" id="i-xoshiro-xoshiro512ss-next_u32" data-item="moonbitstack/moonrand/xoshiro::Xoshiro512ss::next_u32">
         <div class="ref__sig"><code><span class="nw">next_u32(Self) -&gt; UInt32</span></code></div>

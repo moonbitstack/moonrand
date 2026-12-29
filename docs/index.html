@@ -12,7 +12,7 @@
 <div class="sheet">
 
   <header class="bar">
-    <div><img src="assets/logo.svg" alt="" width="22" height="22" style="vertical-align:-5px;margin-right:8px"><b data-zh="MoonRand">moonrand</b> <span class="bar__v"><span id="rev-value">0.4.0</span> · Apache-2.0</span></div>
+    <div><img src="assets/logo.svg" alt="" width="22" height="22" style="vertical-align:-5px;margin-right:8px"><b data-zh="MoonRand">moonrand</b> <span class="bar__v"><span id="rev-value">0.5.0</span> · Apache-2.0</span></div>
     <div class="r">
       <a href="https://moonbitstack.github.io/moonseed/" id="x-link" data-zh="moonseed · 取熵">moonseed · entropy</a>
       <a href="#what" data-zh="概览">overview</a>
@@ -176,7 +176,7 @@
       <div class="ins" id="api-table">
         <!-- api:begin -->
         <details class="ins__pkg" open>
-        <summary class="ins__grp"><span>moonbitstack/moonrand</span><i data-zh="函数三十五 · 别名一">35 functions · 1 alias</i></summary>
+        <summary class="ins__grp"><span>moonbitstack/moonrand</span><i data-zh="函数六十一 · 别名一">61 functions · 1 alias</i></summary>
         <div class="ins__rows">
         <div class="ins__row" data-item="bernoulli">
           <div class="ins__sig"><span class="nw">bernoulli(r : R</span><wbr>, <span class="nw">p~ : Double = 0.5) -&gt; Bool</span></div>
@@ -192,11 +192,7 @@
         </div>
         <div class="ins__row" data-item="cauchy">
           <div class="ins__sig"><span class="nw">cauchy(r : R</span><wbr>, <span class="nw">loc~ : Double = 0.0</span><wbr>, <span class="nw">scale~ : Double = 1.0) -&gt; Double</span></div>
-          <div class="ins__g" data-zh="A Cauchy draw: the location `loc` and the scale `scale`. Its mean and
-variance do not exist, so the median is the only centre it has — and a
-sample of it will surprise anyone who expects one.">A Cauchy draw: the location `loc` and the scale `scale`. Its mean and
-variance do not exist, so the median is the only centre it has — and a
-sample of it will surprise anyone who expects one.</div>
+          <div class="ins__g" data-zh="A Cauchy draw with location `loc` and scale `scale`.">A Cauchy draw with location `loc` and scale `scale`.</div>
         </div>
         <div class="ins__row" data-item="chi_squared">
           <div class="ins__sig"><span class="nw">chi_squared(r : R</span><wbr>, <span class="nw">df : Double) -&gt; Double</span></div>
@@ -207,7 +203,7 @@ sample of it will surprise anyone who expects one.</div>
           <div class="ins__g" data-zh="从中抽一个；数组为空则返回 None，不凭空造一个。">Take one, or None when there is nothing to take.</div>
         </div>
         <div class="ins__row" data-item="choices">
-          <div class="ins__sig"><span class="nw">choices(r : R</span><wbr>, <span class="nw">items : ArrayView[T]</span><wbr>, <span class="nw">k~ : Int32 = 1</span><wbr>, <span class="nw">weights? : ArrayView[Double]) -&gt; Array[T]</span></div>
+          <div class="ins__sig"><span class="nw">choices(r : R</span><wbr>, <span class="nw">items : ArrayView[T]</span><wbr>, <span class="nw">k~ : Int32 = 1</span><wbr>, <span class="nw">weights? : ArrayView[Double]</span><wbr>, <span class="nw">loc~ : SourceLoc) -&gt; Array[T]</span></div>
           <div class="ins__g" data-zh="有放回地抽 k 次；给了权重就按权重抽，权重全为零视同未给。">Take k with replacement; give weights and the draws follow them. All-zero weights are read as none.</div>
         </div>
         <div class="ins__row" data-item="dirichlet">
@@ -233,8 +229,8 @@ sample of it will surprise anyone who expects one.</div>
         <div class="ins__row" data-item="geometric">
           <div class="ins__sig"><span class="nw">geometric(r : R</span><wbr>, <span class="nw">p : Double) -&gt; Int64</span></div>
           <div class="ins__g" data-zh="The number of trials up to and including the first success, with success
-probability `p`: the support is 1, 2, 3, and the mean is `1/p`.">The number of trials up to and including the first success, with success
-probability `p`: the support is 1, 2, 3, and the mean is `1/p`.</div>
+probability `p`: support `1, 2, 3, ...`, mean `1/p`.">The number of trials up to and including the first success, with success
+probability `p`: support `1, 2, 3, ...`, mean `1/p`.</div>
         </div>
         <div class="ins__row" data-item="getrandbits">
           <div class="ins__sig"><span class="nw">getrandbits(r : R</span><wbr>, <span class="nw">k : Int32) -&gt; UInt64</span></div>
@@ -242,25 +238,69 @@ probability `p`: the support is 1, 2, 3, and the mean is `1/p`.</div>
         </div>
         <div class="ins__row" data-item="gumbel">
           <div class="ins__sig"><span class="nw">gumbel(r : R</span><wbr>, <span class="nw">loc~ : Double = 0.0</span><wbr>, <span class="nw">scale~ : Double = 1.0) -&gt; Double</span></div>
-          <div class="ins__g" data-zh="A Gumbel draw, the distribution of a maximum: location `loc`, scale
-`scale`, mean `loc + 0.5772 scale`.">A Gumbel draw, the distribution of a maximum: location `loc`, scale
-`scale`, mean `loc + 0.5772 scale`.</div>
+          <div class="ins__g" data-zh="A Gumbel draw with location `loc` and scale `scale`.">A Gumbel draw with location `loc` and scale `scale`.</div>
+        </div>
+        <div class="ins__row" data-item="haar_quat">
+          <div class="ins__sig"><span class="nw">haar_quat(r : R) -&gt; (Double</span><wbr>, <span class="nw">Double</span><wbr>, <span class="nw">Double</span><wbr>, <span class="nw">Double)</span></div>
+          <div class="ins__g" data-zh="Uniform random 3D rotation quaternion `(w, x, y, z)` under Haar measure on
+SO(3), using Shoemake&#x27;s subgroup algorithm.">Uniform random 3D rotation quaternion `(w, x, y, z)` under Haar measure on
+SO(3), using Shoemake&#x27;s subgroup algorithm.</div>
+        </div>
+        <div class="ins__row" data-item="hypergeometric">
+          <div class="ins__sig"><span class="nw">hypergeometric(r : R</span><wbr>, <span class="nw">ngood : Int64</span><wbr>, <span class="nw">nbad : Int64</span><wbr>, <span class="nw">nsample : Int64) -&gt; Int64</span></div>
+          <div class="ins__g" data-zh="Number of good items drawn without replacement in `nsample` draws from an
+urn with `ngood` good items and `nbad` bad items.">Number of good items drawn without replacement in `nsample` draws from an
+urn with `ngood` good items and `nbad` bad items.</div>
+        </div>
+        <div class="ins__row" data-item="iter_alias">
+          <div class="ins__sig"><span class="nw">iter_alias(r : R</span><wbr>, <span class="nw">table : AliasTable) -&gt; Iter[Int32]</span></div>
+          <div class="ins__g" data-zh="Infinite lazy stream of category indices from an `AliasTable`.">Infinite lazy stream of category indices from an `AliasTable`.</div>
+        </div>
+        <div class="ins__row" data-item="iter_gauss">
+          <div class="ins__sig"><span class="nw">iter_gauss(r : R</span><wbr>, <span class="nw">mu~ : Double = 0.0</span><wbr>, <span class="nw">sigma~ : Double = 1.0) -&gt; Iter[Double]</span></div>
+          <div class="ins__g" data-zh="Infinite lazy stream of normal `N(mu, sigma^2)` samples (Ziggurat).">Infinite lazy stream of normal `N(mu, sigma^2)` samples (Ziggurat).</div>
+        </div>
+        <div class="ins__row" data-item="iter_randint">
+          <div class="ins__sig"><span class="nw">iter_randint(r : R</span><wbr>, <span class="nw">lo : Int64</span><wbr>, <span class="nw">hi : Int64) -&gt; Iter[Int64]</span></div>
+          <div class="ins__g" data-zh="Infinite lazy stream of unbiased integers in closed `[lo, hi]`.">Infinite lazy stream of unbiased integers in closed `[lo, hi]`.</div>
+        </div>
+        <div class="ins__row" data-item="iter_u64">
+          <div class="ins__sig"><span class="nw">iter_u64(r : R) -&gt; Iter[UInt64]</span></div>
+          <div class="ins__g" data-zh="Lazy sampling iterators returning standard `Iter[T]` with zero intermediate
+array allocation.
+
+Infinite lazy stream of raw 64-bit words from `r`.">Lazy sampling iterators returning standard `Iter[T]` with zero intermediate
+array allocation.
+
+Infinite lazy stream of raw 64-bit words from `r`.</div>
+        </div>
+        <div class="ins__row" data-item="iter_uniform">
+          <div class="ins__sig"><span class="nw">iter_uniform(r : R</span><wbr>, <span class="nw">a : Double</span><wbr>, <span class="nw">b : Double) -&gt; Iter[Double]</span></div>
+          <div class="ins__g" data-zh="Infinite lazy stream of uniform `Double` values in `[a, b)`.">Infinite lazy stream of uniform `Double` values in `[a, b)`.</div>
         </div>
         <div class="ins__row" data-item="laplace">
           <div class="ins__sig"><span class="nw">laplace(r : R</span><wbr>, <span class="nw">loc~ : Double = 0.0</span><wbr>, <span class="nw">scale~ : Double = 1.0) -&gt; Double</span></div>
-          <div class="ins__g" data-zh="A Laplace draw: the two-sided exponential, centred on `loc`, as wide as
-`scale`, with variance `2 scale^2`.">A Laplace draw: the two-sided exponential, centred on `loc`, as wide as
-`scale`, with variance `2 scale^2`.</div>
+          <div class="ins__g" data-zh="A Laplace draw with location `loc` and scale `scale`.">A Laplace draw with location `loc` and scale `scale`.</div>
         </div>
         <div class="ins__row" data-item="logistic">
           <div class="ins__sig"><span class="nw">logistic(r : R</span><wbr>, <span class="nw">loc~ : Double = 0.0</span><wbr>, <span class="nw">scale~ : Double = 1.0) -&gt; Double</span></div>
-          <div class="ins__g" data-zh="A logistic draw with location `loc` and scale `scale`: the log-odds of one
-uniform, which is what the distribution is.">A logistic draw with location `loc` and scale `scale`: the log-odds of one
-uniform, which is what the distribution is.</div>
+          <div class="ins__g" data-zh="A logistic draw with location `loc` and scale `scale`.">A logistic draw with location `loc` and scale `scale`.</div>
         </div>
         <div class="ins__row" data-item="lognormvariate">
           <div class="ins__sig"><span class="nw">lognormvariate(r : R</span><wbr>, <span class="nw">mu~ : Double = 0.0</span><wbr>, <span class="nw">sigma~ : Double = 1.0) -&gt; Double</span></div>
           <div class="ins__g" data-zh="一次对数正态抽样：先取正态，再取指数。">One lognormal draw: a normal draw, exponentiated.</div>
+        </div>
+        <div class="ins__row" data-item="multinomial">
+          <div class="ins__sig"><span class="nw">multinomial(r : R</span><wbr>, <span class="nw">n : Int64</span><wbr>, <span class="nw">probs : ArrayView[Double]) -&gt; Array[Int64]</span></div>
+          <div class="ins__g" data-zh="Multinomial count vector from `n` independent trials with category
+probabilities `probs` (automatically normalized if their sum differs from 1).">Multinomial count vector from `n` independent trials with category
+probabilities `probs` (automatically normalized if their sum differs from 1).</div>
+        </div>
+        <div class="ins__row" data-item="negative_binomial">
+          <div class="ins__sig"><span class="nw">negative_binomial(r : R</span><wbr>, <span class="nw">n : Double</span><wbr>, <span class="nw">p : Double) -&gt; Int64</span></div>
+          <div class="ins__g" data-zh="Number of failures before observing `n` successes with success probability
+`p` (via Gamma-Poisson mixture).">Number of failures before observing `n` successes with success probability
+`p` (via Gamma-Poisson mixture).</div>
         </div>
         <div class="ins__row" data-item="normalvariate">
           <div class="ins__sig"><span class="nw">normalvariate(r : R</span><wbr>, <span class="nw">mu~ : Double = 0.0</span><wbr>, <span class="nw">sigma~ : Double = 1.0) -&gt; Double</span></div>
@@ -273,6 +313,10 @@ uniform, which is what the distribution is.</div>
         <div class="ins__row" data-item="permutation">
           <div class="ins__sig"><span class="nw">permutation(r : R</span><wbr>, <span class="nw">n : Int32) -&gt; Array[Int32]</span></div>
           <div class="ins__g" data-zh="0 到 n-1 的一个随机顺序：洗牌的索引，不必先有数组。">0 to n - 1 in a random order: the indices of a shuffle, without an array to shuffle.</div>
+        </div>
+        <div class="ins__row" data-item="permute_index">
+          <div class="ins__sig"><span class="nw">permute_index(i : Int64</span><wbr>, <span class="nw">n : Int64</span><wbr>, <span class="nw">seed : UInt64) -&gt; Int64</span></div>
+          <div class="ins__g" data-zh="One-shot format-preserving random index permutation of `i` in `[0, n)`.">One-shot format-preserving random index permutation of `i` in `[0, n)`.</div>
         </div>
         <div class="ins__row" data-item="poisson">
           <div class="ins__sig"><span class="nw">poisson(r : R</span><wbr>, <span class="nw">mu : Double) -&gt; Int64</span></div>
@@ -291,17 +335,15 @@ uniform, which is what the distribution is.</div>
           <div class="ins__g" data-zh="[0, 1) 之间的实数，五十三位精度，取法与 Python 的 random() 相同。">A real in [0, 1) with exactly fifty-three bits, the same draw as Python&#x27;s random().</div>
         </div>
         <div class="ins__row" data-item="randrange">
-          <div class="ins__sig"><span class="nw">randrange(r : R</span><wbr>, <span class="nw">stop : Int64</span><wbr>, <span class="nw">start~ : Int64 = 0</span><wbr>, <span class="nw">step? : Int64) -&gt; Int64</span></div>
+          <div class="ins__sig"><span class="nw">randrange(r : R</span><wbr>, <span class="nw">stop : Int64</span><wbr>, <span class="nw">start~ : Int64 = 0</span><wbr>, <span class="nw">step? : Int64</span><wbr>, <span class="nw">loc~ : SourceLoc) -&gt; Int64</span></div>
           <div class="ins__g" data-zh="左闭右开的整数，起点和步长可选。范围为空或步长为零则中止。">An integer, right end excluded, with an optional start and step. An empty range or a zero step aborts.</div>
         </div>
         <div class="ins__row" data-item="rayleigh">
           <div class="ins__sig"><span class="nw">rayleigh(r : R</span><wbr>, <span class="nw">scale~ : Double = 1.0) -&gt; Double</span></div>
-          <div class="ins__g" data-zh="A Rayleigh draw with scale `scale`: the length of a two-dimensional normal
-vector whose components have that standard deviation.">A Rayleigh draw with scale `scale`: the length of a two-dimensional normal
-vector whose components have that standard deviation.</div>
+          <div class="ins__g" data-zh="A Rayleigh draw with scale `scale`.">A Rayleigh draw with scale `scale`.</div>
         </div>
         <div class="ins__row" data-item="sample">
-          <div class="ins__sig"><span class="nw">sample(r : R</span><wbr>, <span class="nw">items : ArrayView[T]</span><wbr>, <span class="nw">k : Int32</span><wbr>, <span class="nw">weights? : ArrayView[Double]) -&gt; Array[T]</span></div>
+          <div class="ins__sig"><span class="nw">sample(r : R</span><wbr>, <span class="nw">items : ArrayView[T]</span><wbr>, <span class="nw">k : Int32</span><wbr>, <span class="nw">weights? : ArrayView[Double]</span><wbr>, <span class="nw">loc~ : SourceLoc) -&gt; Array[T]</span></div>
           <div class="ins__g" data-zh="不放回地抽 k 个，互不重复。给了权重就按剩余元素的比例逐个占位。">Take k without replacement, no repeats. With weights, each place is filled from what is left in proportion.</div>
         </div>
         <div class="ins__row" data-item="seeded">
@@ -320,9 +362,29 @@ vector whose components have that standard deviation.</div>
           <div class="ins__sig"><span class="nw">triangular(r : R</span><wbr>, <span class="nw">low~ : Double = 0.0</span><wbr>, <span class="nw">high~ : Double = 1.0</span><wbr>, <span class="nw">mode? : Double) -&gt; Double</span></div>
           <div class="ins__g" data-zh="一次三角分布抽样，峰在 mode；不给则取中点。">One triangular draw peaking at mode, the midpoint when it is not given.</div>
         </div>
+        <div class="ins__row" data-item="truncated_normal">
+          <div class="ins__sig"><span class="nw">truncated_normal(r : R</span><wbr>, <span class="nw">mu~ : Double = 0.0</span><wbr>, <span class="nw">sigma~ : Double = 1.0</span><wbr>, <span class="nw">low~ : Double</span><wbr>, <span class="nw">high~ : Double) -&gt; Double</span></div>
+          <div class="ins__g" data-zh="A normal draw `N(mu, sigma^2)` strictly truncated to `[low, high]`.
+Handles extreme tails (such as `[4.0, 6.0]`) efficiently via Robert&#x27;s
+exponential proposal without naive rejection stalls.">A normal draw `N(mu, sigma^2)` strictly truncated to `[low, high]`.
+Handles extreme tails (such as `[4.0, 6.0]`) efficiently via Robert&#x27;s
+exponential proposal without naive rejection stalls.</div>
+        </div>
+        <div class="ins__row" data-item="u32_below">
+          <div class="ins__sig"><span class="nw">u32_below(r : R</span><wbr>, <span class="nw">bound : UInt32</span><wbr>, <span class="nw">loc~ : SourceLoc) -&gt; UInt32</span></div>
+          <div class="ins__g" data-zh="Part of the package&#x27;s surface.">Part of the package&#x27;s surface.</div>
+        </div>
+        <div class="ins__row" data-item="u64_below">
+          <div class="ins__sig"><span class="nw">u64_below(r : R</span><wbr>, <span class="nw">bound : UInt64</span><wbr>, <span class="nw">loc~ : SourceLoc) -&gt; UInt64</span></div>
+          <div class="ins__g" data-zh="Part of the package&#x27;s surface.">Part of the package&#x27;s surface.</div>
+        </div>
         <div class="ins__row" data-item="uniform">
           <div class="ins__sig"><span class="nw">uniform(r : R</span><wbr>, <span class="nw">a : Double</span><wbr>, <span class="nw">b : Double) -&gt; Double</span></div>
           <div class="ins__g" data-zh="[low, high) 上的均匀实数。low 比 high 大也照收，两端自行调换。">Anywhere in [low, high), equally thick. Reversed ends are taken as given.</div>
+        </div>
+        <div class="ins__row" data-item="unit_sphere">
+          <div class="ins__sig"><span class="nw">unit_sphere(r : R</span><wbr>, <span class="nw">dim : Int32) -&gt; Array[Double]</span></div>
+          <div class="ins__g" data-zh="Uniformly distributed unit vector on the `(dim - 1)`-sphere `S^{dim-1}`.">Uniformly distributed unit vector on the `(dim - 1)`-sphere `S^{dim-1}`.</div>
         </div>
         <div class="ins__row" data-item="vonmisesvariate">
           <div class="ins__sig"><span class="nw">vonmisesvariate(r : R</span><wbr>, <span class="nw">mu : Double</span><wbr>, <span class="nw">kappa : Double) -&gt; Double</span></div>
@@ -332,13 +394,63 @@ vector whose components have that standard deviation.</div>
           <div class="ins__sig"><span class="nw">weibullvariate(r : R</span><wbr>, <span class="nw">alpha : Double</span><wbr>, <span class="nw">beta : Double) -&gt; Double</span></div>
           <div class="ins__g" data-zh="一次威布尔抽样，尺度为 alpha，形状为 beta。">One Weibull draw, scale alpha, shape beta.</div>
         </div>
+        <div class="ins__row" data-item="zipf">
+          <div class="ins__sig"><span class="nw">zipf(r : R</span><wbr>, <span class="nw">n : Int64</span><wbr>, <span class="nw">s : Double) -&gt; Int64</span></div>
+          <div class="ins__g" data-zh="Bounded Zipf (power-law) draw on `{1, 2, ..., n}` with exponent `s &gt; 0`.">Bounded Zipf (power-law) draw on `{1, 2, ..., n}` with exponent `s &gt; 0`.</div>
+        </div>
+        <div class="ins__row" data-item="Reservoir::is_full">
+          <div class="ins__sig"><span class="nw">pub fn[T] Reservoir : : is_full(self : Reservoir[T]) -&gt; Bool</span></div>
+          <div class="ins__g" data-zh="Whether the reservoir has reached capacity `k`.">Whether the reservoir has reached capacity `k`.</div>
+        </div>
+        <div class="ins__row" data-item="Reservoir::items">
+          <div class="ins__sig"><span class="nw">pub fn[T] Reservoir : : items(self : Reservoir[T]) -&gt; Array[T]</span></div>
+          <div class="ins__g" data-zh="Snapshot of the currently retained sample.">Snapshot of the currently retained sample.</div>
+        </div>
+        <div class="ins__row" data-item="Reservoir::len">
+          <div class="ins__sig"><span class="nw">pub fn[T] Reservoir : : len(self : Reservoir[T]) -&gt; Int32</span></div>
+          <div class="ins__g" data-zh="Current number of items stored in the reservoir.">Current number of items stored in the reservoir.</div>
+        </div>
+        <div class="ins__row" data-item="Reservoir::new">
+          <div class="ins__sig"><span class="nw">pub fn[T] Reservoir : : new(k : Int32) -&gt; Reservoir[T]</span></div>
+          <div class="ins__g" data-zh="Create a new `Reservoir` holding up to `k` uniformly sampled items.">Create a new `Reservoir` holding up to `k` uniformly sampled items.</div>
+        </div>
+        <div class="ins__row" data-item="Reservoir::push">
+          <div class="ins__sig"><span class="nw">pub fn[R : @contract.Rng</span><wbr>, <span class="nw">T] Reservoir : : push(self : Reservoir[T]</span><wbr>, <span class="nw">r : R</span><wbr>, <span class="nw">item : T) -&gt; Unit</span></div>
+          <div class="ins__g" data-zh="Observe one element from the stream.">Observe one element from the stream.</div>
+        </div>
+        <div class="ins__row" data-item="Reservoir::seen">
+          <div class="ins__sig"><span class="nw">pub fn[T] Reservoir : : seen(self : Reservoir[T]) -&gt; Int64</span></div>
+          <div class="ins__g" data-zh="Total number of items observed so far.">Total number of items observed so far.</div>
+        </div>
+        <div class="ins__row" data-item="WeightedReservoir::items">
+          <div class="ins__sig"><span class="nw">pub fn[T] WeightedReservoir : : items(self : WeightedReservoir[T]) -&gt; Array[T]</span></div>
+          <div class="ins__g" data-zh="Snapshot of the currently retained weighted sample.">Snapshot of the currently retained weighted sample.</div>
+        </div>
+        <div class="ins__row" data-item="WeightedReservoir::len">
+          <div class="ins__sig"><span class="nw">pub fn[T] WeightedReservoir : : len(self : WeightedReservoir[T]) -&gt; Int32</span></div>
+          <div class="ins__g" data-zh="Current number of items stored.">Current number of items stored.</div>
+        </div>
+        <div class="ins__row" data-item="WeightedReservoir::new">
+          <div class="ins__sig"><span class="nw">pub fn[T] WeightedReservoir : : new(k : Int32) -&gt; WeightedReservoir[T]</span></div>
+          <div class="ins__g" data-zh="Create a new `WeightedReservoir` holding up to `k` items.">Create a new `WeightedReservoir` holding up to `k` items.</div>
+        </div>
+        <div class="ins__row" data-item="WeightedReservoir::push">
+          <div class="ins__sig"><span class="nw">pub fn[R : @contract.Rng</span><wbr>, <span class="nw">T] WeightedReservoir : : push(self : WeightedReservoir[T]</span><wbr>, <span class="nw">r : R</span><wbr>, <span class="nw">item : T</span><wbr>, <span class="nw">weight : Double) -&gt; Unit</span></div>
+          <div class="ins__g" data-zh="Observe one element with non-negative `weight`. Zero-weight items are
+ignored and never enter the reservoir.">Observe one element with non-negative `weight`. Zero-weight items are
+ignored and never enter the reservoir.</div>
+        </div>
+        <div class="ins__row" data-item="WeightedReservoir::seen">
+          <div class="ins__sig"><span class="nw">pub fn[T] WeightedReservoir : : seen(self : WeightedReservoir[T]) -&gt; Int64</span></div>
+          <div class="ins__g" data-zh="Total number of items observed so far.">Total number of items observed so far.</div>
+        </div>
         <div class="ins__row" data-item="StdRng">
           <div class="ins__sig"><span class="nw">pub type StdRng = @chacha.ChaCha12 ///| /// A `StdRng` seeded from `seed`</span><wbr>, <span class="nw">reproducible for the same seed. pub fn seeded(seed : BytesView) -&gt; StdRng</span></div>
           <div class="ins__g" data-zh="默认生成器的别名。换掉这一行，全库的默认算法随之改变。">The default generator&#x27;s name. Change this line and the whole library follows.</div>
         </div>
         </div>
         </details>
-        <p class="ins__foot"><a href="api.html" data-zh="参考页 · 全部 555 项，25 个包">The reference: all 555 items, 25 packages</a></p>
+        <p class="ins__foot"><a href="api.html" data-zh="参考页 · 全部 662 项，26 个包">The reference: all 662 items, 26 packages</a></p>
         <!-- api:end -->
       </div>
     </div>

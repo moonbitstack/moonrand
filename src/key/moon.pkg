@@ -1,3 +1,9 @@
 import {
+  "moonbitstack/moonrand/contract",
   "moonbitstack/moonrand/threefry",
+  "moonbitstack/moonrand/philox",
 }
+
+import {
+  "moonbitlang/core/json",
+} for "test"

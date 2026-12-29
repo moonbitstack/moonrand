@@ -49,6 +49,28 @@ pub fn Xoroshiro128ss::seed_size() -> Int32
 pub impl @contract.Rng for Xoroshiro128ss
 pub impl @contract.Seeded for Xoroshiro128ss
 
+type Xoroshiro64s
+pub fn Xoroshiro64s::fill(Self, FixedArray[Byte]) -> Unit
+pub fn Xoroshiro64s::from_seed(BytesView) -> Self
+pub fn Xoroshiro64s::from_state(FixedArray[UInt32]) -> Self
+pub fn Xoroshiro64s::new(BytesView) -> Self
+pub fn Xoroshiro64s::next_u32(Self) -> UInt32
+pub fn Xoroshiro64s::next_u64(Self) -> UInt64
+pub fn Xoroshiro64s::seed_size() -> Int32
+pub impl @contract.Rng for Xoroshiro64s
+pub impl @contract.Seeded for Xoroshiro64s
+
+type Xoroshiro64ss
+pub fn Xoroshiro64ss::fill(Self, FixedArray[Byte]) -> Unit
+pub fn Xoroshiro64ss::from_seed(BytesView) -> Self
+pub fn Xoroshiro64ss::from_state(FixedArray[UInt32]) -> Self
+pub fn Xoroshiro64ss::new(BytesView) -> Self
+pub fn Xoroshiro64ss::next_u32(Self) -> UInt32
+pub fn Xoroshiro64ss::next_u64(Self) -> UInt64
+pub fn Xoroshiro64ss::seed_size() -> Int32
+pub impl @contract.Rng for Xoroshiro64ss
+pub impl @contract.Seeded for Xoroshiro64ss
+
 type Xoshiro256p
 pub fn Xoshiro256p::fill(Self, FixedArray[Byte]) -> Unit
 pub fn Xoshiro256p::from_seed(BytesView) -> Self

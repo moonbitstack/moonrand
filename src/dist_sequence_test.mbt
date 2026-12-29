@@ -14,15 +14,15 @@ test "sampling_sequence_is_pinned" {
     @moonrand.uniform(rng, -2.0, 3.0).to_string(),
     "-0.011185712204859755",
   )
-  assert_eq(@moonrand.randint(rng, -5L, 5L), -3L)
-  assert_eq(@moonrand.randrange(rng, 10L, start=2L), 8L)
-  assert_eq(@moonrand.getrandbits(rng, 17), 57796UL)
-  assert_eq(@moonrand.choice(rng, ["a", "b", "c", "d"]), Some("b"))
-  assert_eq(@moonrand.choices(rng, ["a", "b", "c"], k=3), ["c", "b", "b"])
-  assert_eq(@moonrand.sample(rng, ["a", "b", "c", "d"], 3), ["a", "c", "b"])
+  assert_eq(@moonrand.randint(rng, -5L, 5L), 4L)
+  assert_eq(@moonrand.randrange(rng, 10L, start=2L), 7L)
+  assert_eq(@moonrand.getrandbits(rng, 17), 75942UL)
+  assert_eq(@moonrand.choice(rng, ["a", "b", "c", "d"]), Some("a"))
+  assert_eq(@moonrand.choices(rng, ["a", "b", "c"], k=3), ["b", "a", "c"])
+  assert_eq(@moonrand.sample(rng, ["a", "b", "c", "d"], 3), ["a", "d", "c"])
   let deck = ["a", "b", "c", "d", "e"]
   @moonrand.shuffle(rng, deck)
-  assert_eq(deck, ["e", "c", "b", "d", "a"])
+  assert_eq(deck, ["e", "b", "a", "c", "d"])
 }
 
 ///|

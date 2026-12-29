@@ -2,11 +2,19 @@
 package "moonbitstack/moonrand/laws"
 
 // Values
+pub fn law_alias_bucket_in_bounds(Int32, Int32, Int32) -> Bool
+
 pub fn law_counter_window_nonneg(Int32, Int32) -> Bool
+
+pub fn law_feistel_bijection_domain(Int32, Int32, Int32, Int32) -> Bool
 
 pub fn law_fold_distinct_tags(Int32, Int32) -> Bool
 
 pub fn law_index_offset_monotone(Int32, Int32) -> Bool
+
+pub fn law_key_split_disjoint_domain(Int32, Int32, Int32, Int32) -> Bool
+
+pub fn law_lemire_threshold_safe(Int32, Int32) -> Bool
 
 pub fn law_split_count_nonneg(Int32) -> Bool
 

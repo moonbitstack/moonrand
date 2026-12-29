@@ -19,7 +19,8 @@ pub fn[R : @contract.Rng] chi_squared(R, Double) -> Double
 
 pub fn[R : @contract.Rng, T] choice(R, ArrayView[T]) -> T?
 
-pub fn[R : @contract.Rng, T] choices(R, ArrayView[T], k? : Int32, weights? : ArrayView[Double]) -> Array[T]
+#callsite(autofill(loc))
+pub fn[R : @contract.Rng, T] choices(R, ArrayView[T], k? : Int32, weights? : ArrayView[Double], loc~ : SourceLoc) -> Array[T]
 
 pub fn[R : @contract.Rng] dirichlet(R, ArrayView[Double]) -> Array[Double]
 
@@ -37,17 +38,37 @@ pub fn[R : @contract.Rng] getrandbits(R, Int32) -> UInt64
 
 pub fn[R : @contract.Rng] gumbel(R, loc? : Double, scale? : Double) -> Double
 
+pub fn[R : @contract.Rng] haar_quat(R) -> (Double, Double, Double, Double)
+
+pub fn[R : @contract.Rng] hypergeometric(R, Int64, Int64, Int64) -> Int64
+
+pub fn[R : @contract.Rng] iter_alias(R, AliasTable) -> Iter[Int32]
+
+pub fn[R : @contract.Rng] iter_gauss(R, mu? : Double, sigma? : Double) -> Iter[Double]
+
+pub fn[R : @contract.Rng] iter_randint(R, Int64, Int64) -> Iter[Int64]
+
+pub fn[R : @contract.Rng] iter_u64(R) -> Iter[UInt64]
+
+pub fn[R : @contract.Rng] iter_uniform(R, Double, Double) -> Iter[Double]
+
 pub fn[R : @contract.Rng] laplace(R, loc? : Double, scale? : Double) -> Double
 
 pub fn[R : @contract.Rng] logistic(R, loc? : Double, scale? : Double) -> Double
 
 pub fn[R : @contract.Rng] lognormvariate(R, mu? : Double, sigma? : Double) -> Double
 
+pub fn[R : @contract.Rng] multinomial(R, Int64, ArrayView[Double]) -> Array[Int64]
+
+pub fn[R : @contract.Rng] negative_binomial(R, Double, Double) -> Int64
+
 pub fn[R : @contract.Rng] normalvariate(R, mu? : Double, sigma? : Double) -> Double
 
 pub fn[R : @contract.Rng] paretovariate(R, Double) -> Double
 
 pub fn[R : @contract.Rng] permutation(R, Int32) -> Array[Int32]
+
+pub fn permute_index(Int64, Int64, UInt64) -> Int64
 
 pub fn[R : @contract.Rng] poisson(R, Double) -> Int64
 
@@ -57,11 +78,13 @@ pub fn[R : @contract.Rng] randint(R, Int64, Int64) -> Int64
 
 pub fn[R : @contract.Rng] random(R) -> Double
 
-pub fn[R : @contract.Rng] randrange(R, Int64, start? : Int64, step? : Int64) -> Int64
+#callsite(autofill(loc))
+pub fn[R : @contract.Rng] randrange(R, Int64, start? : Int64, step? : Int64, loc~ : SourceLoc) -> Int64
 
 pub fn[R : @contract.Rng] rayleigh(R, scale? : Double) -> Double
 
-pub fn[R : @contract.Rng, T] sample(R, ArrayView[T], Int32, weights? : ArrayView[Double]) -> Array[T]
+#callsite(autofill(loc))
+pub fn[R : @contract.Rng, T] sample(R, ArrayView[T], Int32, weights? : ArrayView[Double], loc~ : SourceLoc) -> Array[T]
 
 pub fn seeded(BytesView) -> @chacha.ChaCha12
 
@@ -71,15 +94,89 @@ pub fn[R : @contract.Rng] student_t(R, Double) -> Double
 
 pub fn[R : @contract.Rng] triangular(R, low? : Double, high? : Double, mode? : Double) -> Double
 
+pub fn[R : @contract.Rng] truncated_normal(R, mu? : Double, sigma? : Double, low~ : Double, high~ : Double) -> Double
+
+#callsite(autofill(loc))
+pub fn[R : @contract.Rng] u32_below(R, UInt32, loc~ : SourceLoc) -> UInt32
+
+#callsite(autofill(loc))
+pub fn[R : @contract.Rng] u64_below(R, UInt64, loc~ : SourceLoc) -> UInt64
+
 pub fn[R : @contract.Rng] uniform(R, Double, Double) -> Double
+
+pub fn[R : @contract.Rng] unit_sphere(R, Int32) -> Array[Double]
 
 pub fn[R : @contract.Rng] vonmisesvariate(R, Double, Double) -> Double
 
 pub fn[R : @contract.Rng] weibullvariate(R, Double, Double) -> Double
 
+pub fn[R : @contract.Rng] zipf(R, Int64, Double) -> Int64
+
 // Errors
 
 // Types and methods
+pub struct AliasTable {
+  prob : FixedArray[Double]
+  alias_idx : FixedArray[Int32]
+  n : Int32
+}
+pub fn AliasTable::len(Self) -> Int32
+pub fn AliasTable::new(ArrayView[Double]) -> Self
+pub fn[R : @contract.Rng] AliasTable::sample(Self, R) -> Int32
+pub fn[R : @contract.Rng] AliasTable::sample_n(Self, R, Int32) -> Array[Int32]
+
+pub struct Permuter {
+  n : Int64
+  a : Int64
+  b : Int64
+  seed : UInt64
+  rounds : Int32
+}
+pub fn Permuter::forward(Self, Int64) -> Int64
+pub fn Permuter::inverse(Self, Int64) -> Int64
+pub fn Permuter::len(Self) -> Int64
+pub fn Permuter::new(n~ : Int64, seed~ : UInt64, rounds? : Int32) -> Self
+
+pub struct Reservoir[T] {
+  k : Int32
+  buf : Array[T]
+  mut seen : Int64
+  mut w : Double
+  mut next_skip : Int64
+  mut init_w : Bool
+}
+pub fn[T] Reservoir::is_full(Self[T]) -> Bool
+pub fn[T] Reservoir::items(Self[T]) -> Array[T]
+pub fn[T] Reservoir::len(Self[T]) -> Int32
+pub fn[T] Reservoir::new(Int32) -> Self[T]
+pub fn[R : @contract.Rng, T] Reservoir::push(Self[T], R, T) -> Unit
+pub fn[T] Reservoir::seen(Self[T]) -> Int64
+
+pub struct WeightedReservoir[T] {
+  k : Int32
+  buf : Array[T]
+  keys : Array[Double]
+  mut seen : Int64
+  mut min_idx : Int32
+}
+pub fn[T] WeightedReservoir::items(Self[T]) -> Array[T]
+pub fn[T] WeightedReservoir::len(Self[T]) -> Int32
+pub fn[T] WeightedReservoir::new(Int32) -> Self[T]
+pub fn[R : @contract.Rng, T] WeightedReservoir::push(Self[T], R, T, Double) -> Unit
+pub fn[T] WeightedReservoir::seen(Self[T]) -> Int64
+
+pub struct WeightedTree {
+  weights : FixedArray[Double]
+  tree : FixedArray[Double]
+  n : Int32
+  mut total : Double
+}
+pub fn WeightedTree::len(Self) -> Int32
+pub fn WeightedTree::new(ArrayView[Double]) -> Self
+pub fn[R : @contract.Rng] WeightedTree::sample(Self, R) -> Int32
+pub fn WeightedTree::total_weight(Self) -> Double
+pub fn WeightedTree::update(Self, Int32, Double) -> Unit
+pub fn WeightedTree::weight_at(Self, Int32) -> Double
 
 // Type aliases
 pub using @chacha {type ChaCha12 as StdRng}

@@ -1,0 +1,39 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonrand/qmc"
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Halton {
+  dim : Int32
+  perms : Array[FixedArray[Int32]]
+  scramble : Bool
+  mut idx : UInt64
+}
+pub fn Halton::dim(Self) -> Int32
+pub fn Halton::fast_forward(Self, UInt64) -> Unit
+pub fn Halton::index(Self) -> UInt64
+pub fn Halton::new(dim~ : Int32, scramble? : Bool, seed? : UInt64) -> Self
+pub fn Halton::next_point(Self) -> Array[Double]
+pub fn Halton::reset(Self) -> Unit
+
+pub struct Sobol {
+  dim : Int32
+  dirs : Array[FixedArray[UInt32]]
+  state : FixedArray[UInt32]
+  scramble : FixedArray[UInt32]
+  do_scramble : Bool
+  mut idx : UInt64
+}
+pub fn Sobol::dim(Self) -> Int32
+pub fn Sobol::fast_forward(Self, UInt64) -> Unit
+pub fn Sobol::index(Self) -> UInt64
+pub fn Sobol::new(dim~ : Int32, scramble_seed? : UInt64) -> Self
+pub fn Sobol::next_point(Self) -> Array[Double]
+pub fn Sobol::reset(Self) -> Unit
+
+// Type aliases
+
+// Traits
